@@ -1,0 +1,32 @@
+
+    <ng-template [ngIf]="readonly">
+      <span class="label">{{label}}</span>
+      <span class="span-form-readonly-value">{{readOnlyValue || '-'}}</span>
+    </ng-template>
+
+    <ng-template [ngIf]="!readonly">
+      <div *ngIf="showLabel" class="oneLiner">
+        <label [class.required]="required" for="{{uniqueId}}">{{label}}</label>
+        <inz-tooltip [helpText]="helpText"></inz-tooltip>
+      </div>
+      <mat-form-field>
+        <mat-select 
+          [value]="value"
+          (selectionChange)="selectionChange.emit($event)"
+          [id]="uniqueId"
+          [required]="required"
+          [placeholder]="placeholderText"
+          [aria-label]="label"
+          [attr.showError]="showError">
+          <mat-option
+            *ngFor="let opt of options"
+            [value]="opt.id">
+            {{opt.name}}
+          </mat-option>
+        </mat-select>
+        <span *ngIf="showError" class="errorMessage">
+          {{errorMessage}}
+        </span>
+      </mat-form-field>
+    </ng-template>
+  

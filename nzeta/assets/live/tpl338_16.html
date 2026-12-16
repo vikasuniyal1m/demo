@@ -1,0 +1,478 @@
+
+<ng-template #qPrvHolder>
+  <inz-radio-group [id]="FIELD.qPrvHolder"
+                   [label]="formFields[FIELD.qPrvHolder].text"
+                   [options]="defaultRadioOptions"
+                   [readonly]="readonly"
+                   [controlNamePrefix]="FIELD.qPrvHolder"
+                   [inputModel]="getFormValue(FIELD.qPrvHolder)"
+                   (inputModelChange)="updateFormValue(FIELD.qPrvHolder, $event)"
+                   [required]="formFields[FIELD.qPrvHolder].required"
+                   [showError]="shouldShowValidationError(FIELD.qPrvHolder)"
+                   [errorMessage]="getValidationRuleHint(FIELD.qPrvHolder)"
+                   [helpText]="formFields[FIELD.qPrvHolder].helpText">
+  </inz-radio-group>
+</ng-template>
+
+<ng-template #qCruise>
+  <inz-radio-group [id]="FIELD.qCruise"
+                    [label]="formFields[FIELD.qCruise].text"
+                    [options]="defaultRadioOptions"
+                    [readonly]="readonly"
+                    [controlNamePrefix]="FIELD.qCruise"
+                    [inputModel]="getFormValue(FIELD.qCruise)"
+                    (inputModelChange)="updateFormValue(FIELD.qCruise, $event)"
+                    [required]="formFields[FIELD.qCruise].required"
+                    [showError]="shouldShowValidationError(FIELD.qCruise)"
+                    [errorMessage]="getValidationRuleHint(FIELD.qCruise)"
+                    [helpText]="formFields[FIELD.qCruise].helpText">
+  </inz-radio-group>
+</ng-template>
+
+<ng-template #qTransit>
+  <inz-radio-group [id]="FIELD.qTransit"
+                   [label]="transitRadioLabel"
+                   [options]="transitRadioOptions"
+                   [readonly]="readonly"
+                   [controlNamePrefix]="FIELD.qTransit"
+                   [inputModel]="getFormValue(FIELD.qTransit)"
+                   (inputModelChange)="updateFormValue(FIELD.qTransit, $event)"
+                   [required]="formFields[FIELD.qTransit].required"
+                   [showError]="shouldShowValidationError(FIELD.qTransit)"
+                   [errorMessage]="getValidationRuleHint(FIELD.qTransit)"
+                   [guidanceMarkdown]="transitRadioGuidance"
+                   [helpText]="formFields[FIELD.qTransit].helpText">
+  </inz-radio-group>
+</ng-template>
+
+<ng-template #qAmericanSamoa>
+  <inz-radio-group [id]="FIELD.qAmericanSamoa"
+                   [label]="formFields[FIELD.qAmericanSamoa].text"
+                   [options]="defaultRadioOptions"
+                   [readonly]="readonly"
+                   [controlNamePrefix]="FIELD.qAmericanSamoa"
+                   [inputModel]="getFormValue(FIELD.qAmericanSamoa)"
+                   (inputModelChange)="updateFormValue(FIELD.qAmericanSamoa, $event)"
+                   [required]="formFields[FIELD.qAmericanSamoa].required"
+                   [showError]="shouldShowValidationError(FIELD.qAmericanSamoa)"
+                   [errorMessage]="getValidationRuleHint(FIELD.qAmericanSamoa)"
+                   [helpText]="formFields[FIELD.qAmericanSamoa].helpText">
+  </inz-radio-group>
+</ng-template>
+
+<ng-template #qMethodOfArrival>
+  <inz-radio-group [id]="FIELD.qMethodOfArrival"
+                    [label]="formFields[FIELD.qMethodOfArrival].text"
+                    [options]="methodOfArrivalRadioOptions"
+                    [readonly]="readonly"
+                    [controlNamePrefix]="FIELD.qMethodOfArrival"
+                    [inputModel]="getFormValue(FIELD.qMethodOfArrival)"
+                    (inputModelChange)="updateFormValue(FIELD.qMethodOfArrival, $event)"
+                    [required]="formFields[FIELD.qMethodOfArrival].required"
+                    [showError]="shouldShowValidationError(FIELD.qMethodOfArrival)"
+                    [errorMessage]="getValidationRuleHint(FIELD.qMethodOfArrival)"
+                    [helpText]="formFields[FIELD.qMethodOfArrival].helpText">
+  </inz-radio-group>
+</ng-template>
+
+<ng-template #qAustralianVisaType>
+  <inz-radio-group [id]="FIELD.qAustralianVisaType"
+                    [label]="formFields[FIELD.qAustralianVisaType].text"
+                    [options]="australianVisaTypeRadioOptions"
+                    [readonly]="readonly"
+                    [controlNamePrefix]="FIELD.qAustralianVisaType"
+                    [inputModel]="getFormValue(FIELD.qAustralianVisaType)"
+                    (inputModelChange)="updateFormValue(FIELD.qAustralianVisaType, $event)"
+                    [required]="formFields[FIELD.qAustralianVisaType].required"
+                    [showError]="shouldShowValidationError(FIELD.qAustralianVisaType)"
+                    [errorMessage]="getValidationRuleHint(FIELD.qAustralianVisaType)"
+                    [guidanceMarkdown]="australianVisaTypeRadioGuidance"
+                    [helpText]="formFields[FIELD.qAustralianVisaType].helpText">
+  </inz-radio-group>
+</ng-template>
+
+<ng-template #qArrivingDirectlyFromAustralia>
+  <inz-radio-group [id]="FIELD.qArrivingDirectlyFromAustralia"
+                    [label]="formFields[FIELD.qArrivingDirectlyFromAustralia].text"
+                    [options]="defaultRadioOptions"
+                    [readonly]="readonly"
+                    [controlNamePrefix]="FIELD.qArrivingDirectlyFromAustralia"
+                    [inputModel]="getFormValue(FIELD.qArrivingDirectlyFromAustralia)"
+                    (inputModelChange)="updateFormValue(FIELD.qArrivingDirectlyFromAustralia, $event)"
+                    [required]="formFields[FIELD.qArrivingDirectlyFromAustralia].required"
+                    [showError]="shouldShowValidationError(FIELD.qArrivingDirectlyFromAustralia)"
+                    [errorMessage]="getValidationRuleHint(FIELD.qArrivingDirectlyFromAustralia)"
+                    [helpText]="formFields[FIELD.qArrivingDirectlyFromAustralia].helpText">
+  </inz-radio-group>
+</ng-template>
+
+<ng-template #prvHolderAdvice>
+  <mat-expansion-panel *ngIf="!readonly">
+    <mat-expansion-panel-header>
+      <mat-panel-title>{{i18nStrings.getItem(FIELD.etaGuidanceLabel)?.prvHolderAdvicePanel?.title | translate}}</mat-panel-title>
+    </mat-expansion-panel-header>
+    <inz-markdown [data]="i18nStrings.getItem(FIELD.etaGuidanceLabel)?.prvHolderAdvicePanel?.content | translate" />
+    <a class="inz-external-link" href="https://online.immi.gov.au/evo/firstParty" target="_blank" rel="noopener noreferrer">
+      <span class="material-icons external-link-icon" aria-hidden="true">open_in_new</span>
+      {{i18nStrings.getItem(FIELD.etaGuidanceLabel)?.externalLinkCaptions?.vevoCheckExternalLinkText | translate}}
+    </a>
+  </mat-expansion-panel>
+</ng-template>
+
+<ng-template #qNonPrvHolderWarning>
+  <inz-alert [alertType]="alertType.warning">
+    <ng-container *ngIf="isTransitVisaWaiverNationality; else nonPrvHolderVisaRequiredWarning">
+      <inz-markdown [data]="i18nStrings.getItem(FIELD.etaGuidanceLabel)?.nonPrvHolderTransitVisaWaiverWarning?.content | translate" />
+    </ng-container>
+    <ng-template #nonPrvHolderVisaRequiredWarning>
+      <inz-markdown [data]="i18nStrings.getItem(FIELD.etaGuidanceLabel)?.nonPrvHolderVisaRequiredWarning?.content | translate" />
+    </ng-template>
+  </inz-alert>
+</ng-template>
+
+<ng-template #australianVisaAdvice>
+  <ng-container *ngIf="!readonly">
+    <mat-expansion-panel>
+      <mat-expansion-panel-header>
+        <mat-panel-title>{{i18nStrings.getItem(FIELD.etaGuidanceLabel)?.howToCheckAustralianVisaPanel?.title | translate}}</mat-panel-title>
+      </mat-expansion-panel-header>
+      <inz-markdown [data]="i18nStrings.getItem(FIELD.etaGuidanceLabel)?.howToCheckAustralianVisaPanel?.content | translate" />
+      <a class="inz-external-link" href="https://online.immi.gov.au/evo/firstParty" target="_blank" rel="noopener noreferrer">
+        <span class="material-icons external-link-icon" aria-hidden="true">open_in_new</span>
+        {{i18nStrings.getItem(FIELD.etaGuidanceLabel)?.externalLinkCaptions?.vevoCheckExternalLinkText | translate}}
+      </a>
+    </mat-expansion-panel>
+    <div>
+      <inz-markdown [data]="australianVisaAdviceContentMarkdown" />
+      <a class="inz-external-link" href="https://www.immigration.govt.nz/process-to-apply/find-a-visa-tool/" target="_blank" rel="noopener noreferrer">
+        <span class="material-icons external-link-icon" aria-hidden="true">open_in_new</span>
+        {{i18nStrings.getItem(FIELD.etaGuidanceLabel)?.externalLinkCaptions?.applyForVisaExternalLinkText | translate}}
+      </a>
+    </div>
+  </ng-container>
+</ng-template>
+
+<ng-template #australianTemporaryVisaAdvice>
+  <ng-container *ngIf="!readonly">
+    <inz-markdown [data]="i18nStrings.getItem(FIELD.etaGuidanceLabel)?.australianTemporaryVisaAdvice?.content | translate" />
+    <mat-drawer-container role="region" [hasBackdrop]="true">
+      <mat-drawer #fullAustralianTemporaryVisaList mode="over" position="end" class="dock">
+        <button matIconButton aria-label="close panel button" (click)="showFullAustralianTemporaryVisaList($event, false)">
+          <mat-icon class="banner__close-icon" aria-label="close panel icon">close</mat-icon>
+        </button>
+        <inz-markdown [data]="i18nStrings.getItem(FIELD.etaGuidanceLabel)?.fullAustralianTemporaryVisaList?.content | translate" />
+        <a class="inz-external-link" href="https://www.immigration.govt.nz/process-to-apply/find-a-visa-tool/" target="_blank" rel="noopener noreferrer">
+          <span class="material-icons external-link-icon" aria-hidden="true">open_in_new</span>
+          {{i18nStrings.getItem(FIELD.etaGuidanceLabel)?.externalLinkCaptions?.applyForVisaExternalLinkText | translate}}
+        </a>
+      </mat-drawer>
+      <mat-drawer-content role="region">
+        <p>
+          <a href="about:blank" target="_blank" rel="noopener noreferrer" (click)="showFullAustralianTemporaryVisaList($event)">
+            {{i18nStrings.getItem(FIELD.etaGuidanceLabel)?.fullAustralianTemporaryVisaList?.activatorText | translate}}
+          </a>
+        </p>
+      </mat-drawer-content>
+    </mat-drawer-container>
+  </ng-container>
+</ng-template>
+
+<ng-template #validAustralianTemporaryVisaAdvice>
+  <ng-container *ngIf="!readonly">
+    <inz-markdown [data]="i18nStrings.getItem(FIELD.etaGuidanceLabel)?.validAustralianTemporaryVisaAdvice?.content | translate" />
+  </ng-container>
+</ng-template>
+
+<ng-template #unknownTravelPlansAdvice>
+  <mat-expansion-panel *ngIf="!readonly">
+    <mat-expansion-panel-header>
+      <mat-panel-title>{{i18nStrings.getItem(FIELD.etaGuidanceLabel)?.unknownTravelPlansAdvicePanel?.title | translate}}</mat-panel-title>
+    </mat-expansion-panel-header>
+    <inz-markdown [data]="i18nStrings.getItem(FIELD.etaGuidanceLabel)?.unknownTravelPlansAdvicePanel?.content | translate" />
+    <a class="inz-external-link" href="https://www.immigration.govt.nz/process-to-apply/find-a-visa-tool/" target="_blank" rel="noopener noreferrer">
+      <span class="material-icons external-link-icon" aria-hidden="true">open_in_new</span>
+      {{ i18nStrings.getItem(FIELD.etaGuidanceLabel)?.externalLinkCaptions?.applyForVisaExternalLinkText | translate }}
+    </a>
+  </mat-expansion-panel>
+</ng-template>
+
+<ng-template #qPrvHolderConfirmed>
+  <inz-alert *ngIf="!readonly"
+             [alertType]="alertType.confirm"
+             [titleMarkdown]="i18nStrings.getItem(FIELD.etaGuidanceLabel)?.qPrvHolderConfirmed?.title">
+    <inz-markdown [data]="i18nStrings.getItem(FIELD.etaGuidanceLabel)?.qPrvHolderConfirmed?.content | translate" />
+    <p *ngIf="!getFormValue(FIELD.qPrvHolderConfirmed)"><inz-markdown [data]="i18nStrings.getItem(FIELD.etaGuidanceLabel)?.qPrvHolderConfirmed?.direction | translate" /></p>
+    <mat-expansion-panel>
+      <mat-expansion-panel-header>
+        <mat-panel-title>{{i18nStrings.getItem(FIELD.etaGuidanceLabel)?.qPrvHolderTravelFacilityAdvicePanel?.title | translate}}</mat-panel-title>
+      </mat-expansion-panel-header>
+      <inz-markdown [data]="i18nStrings.getItem(FIELD.etaGuidanceLabel)?.qPrvHolderTravelFacilityAdvicePanel?.content | translate" />
+      <a class="inz-external-link" href="https://online.immi.gov.au/evo/firstParty" target="_blank" rel="noopener noreferrer">
+        <span class="material-icons external-link-icon" aria-hidden="true">open_in_new</span>
+        {{i18nStrings.getItem(FIELD.etaGuidanceLabel)?.externalLinkCaptions?.vevoCheckExternalLinkText | translate}}
+      </a>
+    </mat-expansion-panel>
+    <button *ngIf="!getFormValue(FIELD.qPrvHolderConfirmed)"
+            (click)="updateFormValue(FIELD.qPrvHolderConfirmed, true)" 
+            class="default inz-style-button-secondary"
+            mat-raised-button>
+      {{FIELD.btnConfirm | translate}}
+    </button>
+  </inz-alert>
+  <span *ngIf="shouldShowValidationError(FIELD.qPrvHolderConfirmed)" class="errorMessage">
+    {{getValidationRuleHint(FIELD.qPrvHolderConfirmed)}}
+  </span>
+</ng-template>
+
+<ng-template #qSeaConfirmed>
+  <inz-alert *ngIf="!readonly"
+             [alertType]="alertType.confirm"
+             [titleMarkdown]="i18nStrings.getItem(FIELD.etaGuidanceLabel)?.qSeaConfirmed?.title">
+    <inz-markdown [data]="i18nStrings.getItem(FIELD.etaGuidanceLabel)?.qSeaConfirmed?.content | translate" />
+    <ng-container *ngIf="!getFormValue(FIELD.qSeaConfirmed)">
+      <p><inz-markdown [data]="i18nStrings.getItem(FIELD.etaGuidanceLabel)?.qSeaConfirmed?.direction | translate" /></p>
+      <button (click)="updateFormValue(FIELD.qSeaConfirmed, true)" 
+              class="default inz-style-button-secondary"
+              mat-raised-button>
+        {{FIELD.btnConfirm | translate}}
+      </button>
+    </ng-container>
+  </inz-alert>
+  <span *ngIf="shouldShowValidationError(FIELD.qSeaConfirmed)" class="errorMessage">
+    {{getValidationRuleHint(FIELD.qSeaConfirmed)}}
+  </span>
+</ng-template>
+
+<ng-template #qTransitConfirmed>
+  <inz-alert *ngIf="!readonly"
+             [alertType]="alertType.confirm"
+             [titleMarkdown]="i18nStrings.getItem(FIELD.etaGuidanceLabel)?.qTransitConfirmed?.title">
+    <ng-container *ngIf="isVisaWaiver || isTransitVisaWaiverNationality; else visaRequiredTransitConfirmed">
+      <inz-markdown [data]="i18nStrings.getItem(FIELD.etaGuidanceLabel)?.qTransitConfirmed?.content | translate" />
+    </ng-container>
+    <ng-template #visaRequiredTransitConfirmed>
+      <inz-markdown [data]="i18nStrings.getItem(FIELD.etaGuidanceLabel)?.qTransitConfirmed?.visaRequiredContent | translate" />
+    </ng-template>
+    <ng-container *ngIf="!getFormValue(FIELD.qTransitConfirmed)">
+      <ng-container *ngIf="isEligibleForAusVisaProgramme; else confirmTransitInstructionForNonAusVisa">
+        <inz-markdown [data]="i18nStrings.getItem(FIELD.etaGuidanceLabel)?.qTransitConfirmed?.eligibleForAusVisaProgrammeDirection | translate" />
+      </ng-container>
+      <ng-template #confirmTransitInstructionForNonAusVisa>
+        <inz-markdown [data]="i18nStrings.getItem(FIELD.etaGuidanceLabel)?.qTransitConfirmed?.direction | translate" />
+      </ng-template>
+      <button (click)="updateFormValue(FIELD.qTransitConfirmed, true)" 
+              class="default inz-style-button-secondary"
+              mat-raised-button>
+        {{FIELD.btnConfirm | translate}}
+      </button>
+    </ng-container>
+  </inz-alert>
+  <span *ngIf="shouldShowValidationError(FIELD.qTransitConfirmed)" class="errorMessage">
+    {{getValidationRuleHint(FIELD.qTransitConfirmed)}}
+  </span>
+</ng-template>
+
+<ng-template #qMethodOfArrivalAirVisitConfirmed>
+  <inz-alert *ngIf="!readonly"
+             [alertType]="alertType.confirm"
+             [titleMarkdown]="i18nStrings.getItem(FIELD.etaGuidanceLabel)?.qMethodOfArrivalAirVisitConfirmed?.title">
+    <inz-markdown [data]="i18nStrings.getItem(FIELD.etaGuidanceLabel)?.qMethodOfArrivalAirVisitConfirmed?.content | translate" />
+    <ng-container *ngIf="!getFormValue(FIELD.qMethodOfArrivalAirVisitConfirmed)">
+      <inz-markdown [data]="i18nStrings.getItem(FIELD.etaGuidanceLabel)?.qMethodOfArrivalAirVisitConfirmed?.direction | translate" />
+      <button (click)="updateFormValue(FIELD.qMethodOfArrivalAirVisitConfirmed, true)" 
+              class="default inz-style-button-secondary"
+              mat-raised-button>
+        {{FIELD.btnConfirm | translate}}
+      </button>
+    </ng-container>
+  </inz-alert>
+  <span *ngIf="shouldShowValidationError(FIELD.qMethodOfArrivalAirVisitConfirmed)" class="errorMessage">
+    {{getValidationRuleHint(FIELD.qMethodOfArrivalAirVisitConfirmed)}}
+  </span>
+</ng-template>
+
+<ng-template #qValidAustralianTemporaryVisaConfirmed>
+  <inz-radio-group [id]="FIELD.qValidAustralianTemporaryVisaConfirmed"
+                    [label]="formFields[FIELD.qValidAustralianTemporaryVisaConfirmed].text"
+                    [options]="defaultRadioOptions"
+                    [readonly]="readonly"
+                    [controlNamePrefix]="FIELD.qValidAustralianTemporaryVisaConfirmed"
+                    [inputModel]="getFormValue(FIELD.qValidAustralianTemporaryVisaConfirmed)"
+                    (inputModelChange)="updateFormValue(FIELD.qValidAustralianTemporaryVisaConfirmed, $event)"
+                    [required]="formFields[FIELD.qValidAustralianTemporaryVisaConfirmed].required"
+                    [showError]="shouldShowValidationError(FIELD.qValidAustralianTemporaryVisaConfirmed)"
+                    [errorMessage]="getValidationRuleHint(FIELD.qValidAustralianTemporaryVisaConfirmed)"
+                    [helpText]="formFields[FIELD.qValidAustralianTemporaryVisaConfirmed].helpText">
+  </inz-radio-group>
+</ng-template>
+
+<ng-template #qMeetsAustralianVisaRequirementsConfirmed>
+  <inz-alert *ngIf="!readonly"
+             [alertType]="alertType.confirm"
+             [titleMarkdown]="i18nStrings.getItem(FIELD.etaGuidanceLabel)?.qMeetsAustralianVisaRequirementsConfirmed?.title">
+    <inz-markdown [data]="i18nStrings.getItem(FIELD.etaGuidanceLabel)?.qMeetsAustralianVisaRequirementsConfirmed?.content | translate" />
+    <ng-container *ngIf="!getFormValue(FIELD.qMeetsAustralianVisaRequirementsConfirmed)">
+      <inz-markdown [data]="i18nStrings.getItem(FIELD.etaGuidanceLabel)?.qMeetsAustralianVisaRequirementsConfirmed?.direction | translate" />
+    </ng-container>
+    <inz-markdown [data]="i18nStrings.getItem(FIELD.etaGuidanceLabel)?.qMeetsAustralianVisaRequirementsConfirmed?.additionalContent | translate" />
+    <ng-container *ngIf="!getFormValue(FIELD.qMeetsAustralianVisaRequirementsConfirmed)">
+      <button (click)="updateFormValue(FIELD.qMeetsAustralianVisaRequirementsConfirmed, true)" 
+              class="default inz-style-button-secondary"
+              mat-raised-button>
+        {{FIELD.btnConfirm | translate}}
+      </button>
+    </ng-container>
+  </inz-alert>
+  <span *ngIf="shouldShowValidationError(FIELD.qMeetsAustralianVisaRequirementsConfirmed)" class="errorMessage">
+    {{getValidationRuleHint(FIELD.qMeetsAustralianVisaRequirementsConfirmed)}}
+  </span>
+</ng-template>
+
+
+<form [formGroup]="formGroup">
+  <inz-form-section [text]="titleText"
+                    [instructionsMarkdown]="instructionsMarkdown"
+                    [canEdit]="canEdit"
+                    [readonly]="readonly"
+                    (onEdit)="onEditClick($event)"
+                    (onCancel)="onCancelClick($event)"
+                    (onSave)="onSaveClick($event)">
+
+    <div *ngIf="!isEligibleForAusVisaProgramme; else ausVisaExperience"
+         class="container-padding-bottom">
+
+      <ng-container *ngIf="isVisaWaiver; else visaRequiredFlow">
+        <ng-container *ngTemplateOutlet="qTransit">
+        </ng-container>
+        <ng-container *ngIf="getFormValue(FIELD.qTransit) !== undefined">
+          <ng-container *ngTemplateOutlet="qPrvHolder">
+          </ng-container>
+        </ng-container>
+        <ng-container *ngIf="getFormValue(FIELD.qPrvHolder) === false && getFormValue(FIELD.qTransit) === true">
+          <div *ngTemplateOutlet="qTransitConfirmed">
+          </div>
+        </ng-container>
+        <ng-container *ngIf="getFormValue(FIELD.qPrvHolder) === true">
+          <div *ngTemplateOutlet="qPrvHolderConfirmed">
+          </div>
+        </ng-container>
+        <ng-container *ngIf="getFormValue(FIELD.qTransit) !== undefined">
+          <ng-container *ngTemplateOutlet="prvHolderAdvice">
+          </ng-container>
+        </ng-container>
+        <ng-container *ngIf="isUsa && getFormValue(FIELD.qPrvHolder) === false && getFormValue(FIELD.qTransit) === false">
+          <ng-container *ngTemplateOutlet="qAmericanSamoa">
+          </ng-container>
+        </ng-container>
+      </ng-container>
+
+      <ng-template #visaRequiredFlow>
+        <ng-container *ngTemplateOutlet="qPrvHolder">
+        </ng-container>
+        <ng-container *ngIf="getFormValue(FIELD.qPrvHolder) === true">
+          <div *ngTemplateOutlet="qPrvHolderConfirmed">
+          </div>
+        </ng-container>
+        <ng-container *ngIf="getFormValue(FIELD.qPrvHolder) === false">
+          <div *ngTemplateOutlet="qNonPrvHolderWarning">
+          </div>
+        </ng-container>
+        <ng-container *ngTemplateOutlet="prvHolderAdvice">
+        </ng-container>
+        <ng-container *ngIf="getFormValue(FIELD.qPrvHolder) === false">
+          <ng-container *ngTemplateOutlet="qCruise">
+          </ng-container>
+          <ng-container *ngIf="getFormValue(FIELD.qCruise) === false">
+            <ng-container *ngTemplateOutlet="qTransit">
+            </ng-container>
+            <ng-container *ngIf="getFormValue(FIELD.qTransit) === true">
+              <div *ngTemplateOutlet="qTransitConfirmed">
+              </div>
+            </ng-container>
+          </ng-container>
+        </ng-container>
+
+        <inz-alert [alertType]="alertType.stop" *ngIf="showHardStop">
+          <span [innerHTML]="'ineligibleEligibilityAction' | translate"></span>
+        </inz-alert>
+      </ng-template>
+    </div>
+
+    <ng-template #ausVisaExperience>
+      <ng-container *ngTemplateOutlet="qMethodOfArrival">
+      </ng-container>
+      <ng-container *ngIf="getFormValue(FIELD.qMethodOfArrival) === CAPTURE_METHOD_OF_ARRIVAL.airVisit">
+        <div *ngTemplateOutlet="qMethodOfArrivalAirVisitConfirmed">
+        </div>
+        <ng-container *ngIf="getFormValue(FIELD.qMethodOfArrivalAirVisitConfirmed) === true">
+          <hr />
+          <ng-container *ngTemplateOutlet="qAustralianVisaType">
+          </ng-container>
+          <ng-container *ngTemplateOutlet="australianVisaAdvice">
+          </ng-container>
+          <ng-container *ngIf="getFormValue(FIELD.qAustralianVisaType) === CAPTURE_AUSTRALIAN_VISA_TYPE.temporary">
+            <hr />
+            <ng-container *ngTemplateOutlet="qValidAustralianTemporaryVisaConfirmed">
+            </ng-container>
+            <ng-container *ngTemplateOutlet="australianTemporaryVisaAdvice">
+            </ng-container>
+            <inz-alert id="australianTemporaryVisaWarning" [alertType]="alertType.warning" *ngIf="!readonly">
+              <inz-markdown [data]="i18nStrings.getItem(FIELD.etaGuidanceLabel)?.qAustralianVisaType?.warningIfTemporary | translate" />
+            </inz-alert>
+            <ng-container *ngIf="getFormValue(FIELD.qValidAustralianTemporaryVisaConfirmed) === true">
+              <hr />
+              <ng-container *ngTemplateOutlet="qArrivingDirectlyFromAustralia">
+              </ng-container>
+              <ng-container *ngTemplateOutlet="validAustralianTemporaryVisaAdvice">
+              </ng-container>
+              <ng-container *ngIf="getFormValue(FIELD.qArrivingDirectlyFromAustralia) === true">
+                <div *ngTemplateOutlet="qMeetsAustralianVisaRequirementsConfirmed">
+                </div>
+              </ng-container>
+              <ng-container *ngTemplateOutlet="unknownTravelPlansAdvice">
+              </ng-container>
+            </ng-container>
+          </ng-container>
+          <ng-container *ngIf="getFormValue(FIELD.qAustralianVisaType) === CAPTURE_AUSTRALIAN_VISA_TYPE.permanentResident">
+            <div *ngTemplateOutlet="qPrvHolderConfirmed">
+            </div>
+          </ng-container>
+        </ng-container>
+
+        <inz-alert [alertType]="alertType.stop" *ngIf="showHardStop">
+          <span [innerHTML]="'ineligibleEligibilityAction' | translate"></span>
+        </inz-alert>
+      </ng-container>
+      <ng-container *ngIf="getFormValue(FIELD.qMethodOfArrival) === CAPTURE_METHOD_OF_ARRIVAL.airTransit">
+        <ng-container *ngTemplateOutlet="qPrvHolder">
+        </ng-container>
+        <ng-container *ngIf="getFormValue(FIELD.qPrvHolder) === false">
+          <div *ngTemplateOutlet="qTransitConfirmed">
+          </div>
+        </ng-container>
+        <ng-container *ngIf="getFormValue(FIELD.qPrvHolder) === true">
+          <div *ngTemplateOutlet="qPrvHolderConfirmed">
+          </div>
+        </ng-container>
+        <ng-container *ngTemplateOutlet="prvHolderAdvice">
+        </ng-container>
+      </ng-container>
+      <ng-container *ngIf="getFormValue(FIELD.qMethodOfArrival) === CAPTURE_METHOD_OF_ARRIVAL.sea">
+        <ng-container *ngTemplateOutlet="qPrvHolder">
+        </ng-container>
+        <ng-container *ngIf="getFormValue(FIELD.qPrvHolder) === false">
+          <div *ngTemplateOutlet="qSeaConfirmed">
+          </div>
+        </ng-container>
+        <ng-container *ngIf="getFormValue(FIELD.qPrvHolder) === true">
+          <div *ngTemplateOutlet="qPrvHolderConfirmed">
+          </div>
+        </ng-container>
+        <ng-container *ngTemplateOutlet="prvHolderAdvice">
+        </ng-container>
+      </ng-container>
+    </ng-template>
+
+    <ng-content></ng-content>
+  </inz-form-section>
+</form>

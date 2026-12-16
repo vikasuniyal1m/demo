@@ -1,0 +1,12 @@
+<div class="footer-container">
+  <div class="empty-spacer"></div>
+  <div class="footer">
+      <span [ngClass]="{'hideGuidanceText': hideGuidanceText}">
+          Select CONFIRM to continue with your application. Select GO BACK to amend any of the information in your application.
+      </span>
+    <div>
+      <ng-content></ng-content>
+    </div>
+  </div>
+  <div class="empty-spacer"></div>
+</div>

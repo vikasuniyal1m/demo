@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>RealMe – Create a RealMe login</title>
+  <link rel="shortcut icon" href="https://config.realme.govt.nz/b2c-ui/images/icons/favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="../login/assets/bundle.css">
+  <style>
+    .rm-simple{max-width:36rem;margin:2rem auto;padding:0 1.25rem 3rem}
+    .rm-simple h1{font-size:1.75rem;margin:0 0 1rem}
+    .rm-simple label{display:block;font-weight:600;margin:.75rem 0 .35rem}
+    .rm-simple input{width:100%;box-sizing:border-box;padding:.65rem .75rem;border:1px solid #c8c8c8;font:inherit}
+    .rm-simple button{margin-top:1rem;background:#d64309;color:#fff;border:0;padding:.75rem 1.25rem;font-weight:700;cursor:pointer}
+    .rm-msg{margin-top:1rem;padding:.75rem 1rem;background:#d4f1cc;display:none}
+    .rm-msg.show{display:block}
+  </style>
+</head>
+<body>
+  <div id="header">
+    <header class="banner cobranding"><div class="inner">
+      <img src="https://config.realme.govt.nz/b2c-ui/images/icons/realme-header-logo-dark.png" alt="RealMe" class="realme-logo">
+    </div></header>
+    <div class="banner-message info"><div class="inner">
+      <a href="../login/" class="return-link">Go back to Log in</a>
+    </div></div>
+  </div>
+  <main class="rm-simple">
+    <h1>Create a RealMe login</h1>
+    <p>You'll be able to access a range of services with a single username and password. This is a clone — no real account is created.</p>
+    <form id="f">
+      <label for="email">Email address</label>
+      <input id="email" type="email" required autocomplete="email">
+      <label for="username">Choose a username</label>
+      <input id="username" type="text" required autocomplete="username">
+      <label for="password">Choose a password</label>
+      <input id="password" type="password" required autocomplete="new-password">
+      <button type="submit">Create login</button>
+    </form>
+    <p id="msg" class="rm-msg" role="status"></p>
+  </main>
+  <script>
+    document.getElementById('f').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var m = document.getElementById('msg');
+      m.textContent = 'Demo account created. You can now Log in with those details.';
+      m.classList.add('show');
+      setTimeout(function () { location.href = '../login/'; }, 1200);
+    });
+  </script>
+</body>
+</html>

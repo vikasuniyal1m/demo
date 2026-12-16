@@ -1,0 +1,25 @@
+<inz-form-section [showHeader]="true" [text]="labels.header" *ngFor="let item of result">
+  <div class="result-box">
+    <div class="col-header label">{{labels.referenceNumber | translate}}</div>
+    <div class="col-content label">{{item.etaReferenceNumber}}</div>
+    <div class="col-header label">{{labels.status | translate}}</div>
+    <div class="col-content label">{{item.etaStatus}}</div>
+    <div *ngIf="!item.hideEtaExpiry" class="result-row">
+      <div class="col-header label">{{labels.expiryDate | translate}}</div>
+      <div class="col-content label">{{item.etaExpiryDate}}</div>
+    </div>
+    <div *ngIf="!item.hideConditions" class="result-row">
+      <div class="col-header label">{{labels.conditions | translate}}</div>
+      <div class="col-content label" [innerHTML]="item.conditions"></div>
+    </div>
+    <div class="col-header label">{{labels.passportNumber | translate}}</div>
+    <div class="col-content label">{{item.passportNumber}}</div>
+    <div class="col-header label">{{labels.passportExpiryDate | translate}}</div>
+    <div class="col-content label">{{item.passportExpiryDate}}</div>
+  </div>
+  <div *ngIf="item.showPassportExpiryError">
+    <inz-alert [alertType]="alertType.stop">
+      {{passportExpiryErrorMessage}}
+    </inz-alert>
+  </div>
+</inz-form-section>

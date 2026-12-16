@@ -1,0 +1,39 @@
+
+    <div class="text-input-container">
+      <ng-template [ngIf]="readonly">
+        <span class="label">{{label | translate}}</span>
+        <span class="span-form-readonly-value" [innerHtml]="inputModel"></span>
+        <ng-content select=".readonly-content"></ng-content>
+      </ng-template>
+
+      <ng-template [ngIf]="!readonly">
+        <div class="oneLiner">
+          <label [class.required]="required" for="{{controlId}}">{{label | translate}}</label>
+          <inz-tooltip [helpText]="helpText | translate" [showWider]="showWiderTooltip"></inz-tooltip>
+        </div>
+        <mat-form-field>
+          <div class="input-wrapper" [attr.showError]="showError">
+            <input
+              #input
+              [ngModel]="inputModel"
+              (ngModelChange)="oninputModelChange(input.value, 'onchange')"
+              (blur)="oninputModelChange(input.value, 'onblur')"
+              (contextmenu)="onRightClick()"
+              (paste)="onPaste()"
+              placeholder={{placeholder}}
+              [id]="controlId"
+              [name]="controlId"
+              maxlength="256"
+              [readonly]="readonly"
+              [required]="required"
+              [maxlength]="maxLength"
+              matInput>
+          </div>
+          <span *ngIf="showError" class="errorMessage">
+            {{errorMessage}}
+          </span>
+          <ng-content select=".input-content"></ng-content>
+        </mat-form-field>
+      </ng-template>
+    </div>
+  

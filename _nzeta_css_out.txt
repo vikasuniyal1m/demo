@@ -1,0 +1,23 @@
+﻿wrote 8253
+locale around ic#t=this.propDecorators={title:[{type:t.pde}],isTitleForWholePage:[{type:t.pde}],isSecondaryPage:[{type:t.pde}],showRequiredFieldsIndicator:[{type:t.pde}]}};_t=(0,i.Cg)([(0,t.uAl)({selector:"inz-locale-toggle",imports:[Qe.h],template:'
+    <section>
+      <div class="wrapper" [class.hasPageTitle]="isTitleForWholePage">
+        <div class="locale-switcher">
+          <span class="locale-label locale-en" [class.active]="currentLang() === 'en'">English</span>
+          <mat-slide-toggle 
+            class="locale-switch" 
+            color="primary" 
+            hideIcon="true"
+            [checked]="currentLang() === 'zh-CN'"
+            (change)="toggleLocale($event.checked)">
+          </mat-slide-toggle>
+          <span class="locale-label locale-zh-CN" [class.active]="currentLang() === 'zh-CN'">\u7b80\u4f53\u4e2d\u6587</span>
+        </div>
+        <div *ngIf="showRequiredFieldsIndicator" class="content" id="requiredFieldAlert">
+          <span>*</span>
+       
+
+Request around -1
+
+qEtaHolder contexts:
+--- s:[b.N.required("etavr028")]},qEtaHolder:{required:!0,validators:[]},qExemptPhotoText:{maxLength:500,required:!0,validators:[b.N.required("etavr029")]},qExemptPhotoReason:{required:!1,validators:[]}},getItem(y,h=I.hc.capture){retu

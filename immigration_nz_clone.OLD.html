@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Immigration New Zealand Clone</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@400;600;700&display=swap');
+        body { font-family: 'Source Sans Pro', sans-serif; }
+        .bg-navy { background-color: #00264d; }
+        .text-navy { color: #00264d; }
+        .bg-wave { 
+            background-image: url('https://www.immigration.govt.nz/_resources/themes/app/dist/images/mangopare.svg');
+            background-position: right top;
+            background-repeat: no-repeat;
+            background-size: contain;
+        }
+        .hero-title { font-size: 3rem; line-height: 1.1; }
+        .bg-tag { background-color: #e1eff6; color: #005a8d; }
+    </style>
+</head>
+<body class="bg-white text-[#2d3748]">
+
+    <header class="w-full border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
+            <a href="/" class="header__logo" aria-label="Immigration New Zealand">
+                <!-- Combined Icon and Text SVG - Updated with transparent background -->
+                <svg width="250" height="60" viewBox="0 0 250 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <g fill="#1E222C">
+                        <!-- Icon Path -->
+                        <path d="M11.048 47.597c.128-.157 2.79 10.759 17.607 8.895-2.904-7.11-11.958-11.766-14.055-11.897.398-.314 3.008-2.29 3.43-2.531-.564 1.923 7.939 9.954 14.511 7.73-1.75-5.441-8.97-10.039-10.836-10.11.782-.406 1.564-1.04 2.379-1.433-.43 1.033 5.822 7.253 12.503 6.756.064-3.224-7.169-9.385-8.566-8.895.666-.36 1.686-.968 1.994-1.125.949 2.224 7.117 6.972 11.362 6.194-3.475-7.476-7.9-7.92-7.938-7.927 1.173-.569 1.872-.929 2.084-1.027.012 2.008 6.085 6.534 10.323 5.475-.86-3.33-4.2-6.573-7.476-6.88l2.237-1.08c-.346.628 4.79 4.984 9.65 4.709-2.346-5.795-5.565-5.919-6.72-6.141.655-.301 1.367-.7 2.053-1.066.275.739 2.923 4.565 9.33 3.597-1.617-3.532-4.996-4.71-6.772-4.834.91-.549 1.59-.778 2.25-1.157.456.536 2.052 3.983 8.554 2.727-1.378-3.348-4.36-4.146-5.527-4.375.552-.34 1.2-.7 1.635-.962.436.766 3.745 3.179 7.316 2.172-.686-2.021-3.218-3.231-5.488-3.31a40.698 40.698 0 0 0 1.898-1.327c.327.785 2.27 2.668 6.784 1.406-1.45-2.884-5.156-2.531-5.194-2.512.891-.673 1.148-.909 1.846-1.458.07.033 2.161 3.002 5.816.935-1.103-1.707-2.725-2.616-4.405-2.165.494-.497.917-.857 1.327-1.327-.16.431 2.719 1.975 5.252-.027-1.212-1.196-2.54-1.497-3.982-1.406.288-.425.372-.392.757-.909 0 0 2.263 1.72 4.405-.418-1.745-1.322-3.764-.478-3.77-.478l.826-1.295c.366.49 2.809.962 3.662-.7-.706-.693-2.898-.457-3.13-.294.071-.065.27-.543.398-.798 4.52.563 2.975-4.794 1.956-7.809-17.037 26.384-39.697 7.718-67.41 24.304-1.295 3.427-1.763 7.004-1.423 10.732.038.367.032.654.18 1.485-.052.255.307 2.296 1.044 4.565.545 1.615 1.161 2.701 1.84 4.369.405-.307.866-.66 1.18-.942-1.237-1.792-5.405-12.655-.23-18.993 4.911-.085 5.47 14.212 4.648 15.73.032 0 2.283-1.544 3.155-2.093-1.051-.425-4.77-12.852 1.436-18.012 0 0 5.534 2.158 3.232 15.265.943-.628 2.264-1.197 3.565-1.877-.705-1.25-4.488-10.635 1.565-15.533 3.257 1.36 3.09 11.615 1.814 13.852 1.046-.497 2.168-1.092 3.213-1.576-1.911-.896-1.764-10.543 1.455-13.172 3.585 3.433 2.713 9.202 1.815 11.726 0 0 2.712-1.144 2.693-1.138-2.135-4.1-1.141-9.064 1.141-11.02 1.75 1.145 2.232 4.447 1.43 9.921.763-.313 1.2-.542 1.95-.824-.469-.902-1.7-6.488 1.455-9.496 2.821 1.367 1.821 7.58 1.61 8.215.025-.046 1.654-.654 1.628-.707-.551-1.21-.943-5.808 1.66-8.025 1.033.752 2.123 2.845 1.142 6.809.603-.301 1.257-.563 1.872-.85-.878-1.001-.243-5.037 1.084-6.652 1.59.713 2.27 4.205 1.7 5.363.397-.203.91-.458 1.557-.83-.506-.818-.673-4.579.885-5.606 1.526 1.066 1.372 3.82 1.315 4.435.436-.288 1.712-.955 1.686-.975-.84-.765-1.244-3.29.564-4.813 1.571.353 1.603 3.348 1.469 3.544a49.183 49.183 0 0 0 2.084-1.497c-1.443-.32-1.276-2.682-.494-3.728.955.202 1.628.791 1.943 2.53.372-.346 1.25-1.072 1.52-1.392-.873-.072-1.963-2.002-.616-3.27.404.17 1.648.706 1.77 2.073.179-.13.833-.975.942-1.125-.596-.222-1.27-2.073-.648-2.884.828-.079 1.559 1.06 1.674 1.537l.808-1.197c-.462-.386-1.424-1.498-.577-2.472.93.045 1.263.765 1.462 1.438-9.388 18.738-47.283 21.95-67.057 44.48 0 0-2.059 2.192-2.059 3.238v7.607h.398c1-2.858 4.2-10.131 10.638-15.442M83.1-.003c-2.225.052-3.995 1.949-3.943 4.212.05 2.263 1.91 4.068 4.142 4.009 2.231-.052 4-1.942 3.943-4.212-.058-2.27-1.917-4.068-4.148-4.01h.006Zm3.668 4.022c.044 1.995-1.514 3.67-3.476 3.715-1.968.046-3.603-1.543-3.654-3.532-.052-2.001 1.506-3.669 3.475-3.715 1.962-.045 3.603 1.537 3.655 3.532Z"></path>
+                        <!-- Text Path -->
+                        <path d="M82.69 3.274v-.491h-2.123v.49h.789v2.525h.526V3.274h.808Zm2.95 2.524V2.783h-.546l-.872 1.714-.865-1.714h-.533v3.015h.532V3.83l.629 1.263h.487l.622-1.263V5.8h.545Zm108.414 34.644h-5.098V26.066h5.098c1.564 0 2.847.478 3.738 1.38 1.449 1.485 1.443 3.297 1.43 5.213v1.073c0 1.981.025 3.845-1.43 5.33-.891.903-2.18 1.38-3.738 1.38Zm-2.251-2.603h2.001c.885 0 1.519-.268 1.994-.857.5-.621.577-1.622.577-3.787s-.083-3.047-.577-3.662c-.481-.589-1.109-.857-1.994-.857h-2.001v9.163Zm-56.124 2.603h-9.323v-9.62c0-.962-.013-2.878.436-3.604.487-.766 1.109-1.152 2.327-1.152h6.566v2.603h-5.072c-.353 0-.737.079-1.026.367-.282.287-.378.863-.378 1.242v1.603h5.514v2.61h-5.514v3.335h6.476v2.603l-.006.013ZM91.263 26.066h-9.324v9.628c0 .961-.019 2.877.43 3.597.487.772 1.11 1.15 2.328 1.15h6.572V37.84h-5.072c-.36 0-.744-.079-1.026-.36-.282-.294-.372-.87-.372-1.249v-1.602h5.514v-2.603H84.8v-3.342h6.476v-2.604l-.013-.013Zm69.063 11.773v2.603h-9.188V27.924c.013-.91-.263-1.328-.917-1.727l-.032-.013s-.019-.033-.019-.052c0-.04.025-.066.058-.066h1.673c1.116 0 2.02.354 2.084 3.1v8.673h6.341Zm-81.298 2.603h-2.526l-5.437-8.594v8.594h-2.847V26.066h2.52l5.437 8.581v-8.58h2.853v14.375Zm104.145-7.933v-4.86c-.052-.745-.231-1.144-.815-1.445l-.032-.013s-.019-.033-.019-.053c0-.039.026-.065.058-.065h1.641c1.321-.052 1.988.955 2.013 3.008V40.45h-2.526l-5.437-8.594v8.594h-2.847V26.073h2.526l5.431 8.58v-2.138l.007-.006Zm-14.056-5.036c-.314-.942-.878-1.413-1.686-1.407h-1.045l-5.123 14.376h2.981l.84-2.518h4.873l.827 2.518h2.982l-4.642-12.97h-.007Zm-3.231 7.979 1.68-4.932 1.622 4.932h-3.302Zm-20.859-7.98c-.314-.941-.878-1.412-1.686-1.406h-1.045l-5.13 14.376h2.975l.847-2.518h4.873l.827 2.518h2.975l-4.636-12.97Zm-3.231 7.98 1.686-4.932 1.622 4.932h-3.308Zm-43.525-.576 2.501-8.81h2.135l2.5 8.81 2.136-8.81h2.975l-3.783 14.376h-2.366l-2.527-8.49-2.526 8.49h-2.372l-3.232-12.329c-.308-1.203-.66-1.595-1.456-1.916l-.032-.013s-.025-.033-.025-.052c0-.04.025-.072.057-.072h1.885c1.353.013 2.155.674 2.456 1.988l1.661 6.822.013.006Zm24.994-5.036c.532-.942.898-2.093.93-2.989v-.785h-9.054v2.603h5.655l-5.912 9.451v2.322h9.311v-2.603h-5.938l5.002-7.999h.006ZM129.35 46.224c-.257-.766-.712-1.145-1.372-1.145h-.853l-4.168 11.694h2.424l.686-2.054h3.969l.667 2.054h2.424l-3.777-10.55Zm-2.629 6.494 1.366-4.01 1.321 4.01h-2.687Zm-19.538 3.996c-1.205 0-2.231-.425-3.058-1.269-1.116-1.138-1.116-2.524-1.116-4.44v-.315c0-1.916 0-3.296 1.116-4.44.834-.85 1.834-1.27 3.058-1.27 1.494 0 2.399.387 3.469 1.479l.039.033-1.552 1.582-.032-.039c-.641-.654-1.09-.961-1.917-.961-.552 0-1.039.209-1.366.588-.404.458-.526.93-.526 3.179 0 2.25.129 2.74.526 3.192.321.372.802.575 1.366.575.603 0 1.077-.203 1.462-.628.391-.438.474-1.066.474-1.524v-.353h-1.981v-1.962h4.27v1.688c0 1.74-.295 2.733-1.051 3.538-.834.883-1.898 1.334-3.168 1.334l-.013.013Zm-23.352.052H81.51V50.18l-2.09 4.232H77.86l-2.11-4.238v6.592h-2.314V45.08H75.7l2.944 6.2 2.917-6.2h2.27v11.687Zm12.67 0h-2.315V50.18l-2.09 4.232h-1.565l-2.103-4.238v6.592h-2.32V45.08h2.269l2.937 6.2 2.917-6.2h2.27v11.687Zm54.958-.052c-1.251 0-2.27-.419-3.117-1.288-1.135-1.158-1.135-2.558-1.135-4.5v-.314c0-1.942 0-3.342 1.135-4.5.847-.863 1.866-1.282 3.117-1.282 1.25 0 2.25.419 3.097 1.282 1.147 1.171 1.147 2.603 1.147 4.578v.157c0 1.976 0 3.408-1.147 4.579-.847.863-1.86 1.288-3.097 1.288Zm0-9.764c-.565 0-1.071.215-1.398.601-.411.465-.532.948-.532 3.224 0 2.277.121 2.754.532 3.218.327.386.833.602 1.398.602.564 0 1.051-.216 1.385-.602.416-.47.545-.98.545-3.224 0-2.243-.129-2.753-.545-3.224-.334-.386-.821-.602-1.385-.602v.007Zm-13.793 9.816h-2.321v-9.568h-2.969v-2.119h8.259v2.119h-2.969v9.568Zm28.81 0h-2.059l-4.424-6.985v6.985h-2.315V45.08h2.052l4.424 6.978V45.08h2.322v11.687ZM98.643 48.14v-1.557c.013-.739-.212-1.079-.75-1.4l-.026-.013s-.013-.026-.013-.039c0-.032.02-.052.051-.052h1.36c.91 0 1.654.314 1.699 2.55v9.144h-2.321V48.14Zm-29.508 0v-1.557c.012-.739-.212-1.079-.75-1.4l-.026-.013s-.013-.026-.013-.039c0-.032.02-.052.051-.052h1.36c.916 0 1.654.314 1.699 2.55v9.144h-2.322V48.14Zm73.584 0v-1.557c.013-.739-.212-1.079-.75-1.4l-.026-.013s-.013-.026-.013-.039c0-.032.02-.052.045-.052h1.36c.91 0 1.654.314 1.699 2.55v9.144h-2.321V48.14h.006Zm-20.647 8.626h-2.68l-2.219-4.623h-1.513v4.623h-2.321V45.072h4.501c2.2 0 3.738 1.478 3.738 3.598 0 1.425-.769 2.57-2.051 3.073l2.545 5.023Zm-6.418-6.612h2.039c.936 0 1.564-.595 1.564-1.478s-.628-1.478-1.564-1.478h-2.039v2.956Z"></path>
+                    </g>
+                </svg>
+            </a>
+            <div class="flex items-center space-x-6 font-semibold">
+                <a href="#" class="hover:underline">Process to apply</a>
+                <a href="#" class="hover:underline">For employers</a>
+                <button class="bg-[#0074b7] text-white px-5 py-2 rounded font-bold hover:bg-[#005a8d]">Login</button>
+            </div>
+        </div>
+        <nav class="max-w-7xl mx-auto px-4 py-3 flex items-center space-x-8">
+            <a href="#" class="text-xl font-bold flex items-center">Visit <span class="font-normal text-gray-500 ml-1">Toro</span></a>
+            <a href="#" class="text-xl font-bold flex items-center">Study <span class="font-normal text-gray-500 ml-1">Ako</span></a>
+            <a href="#" class="text-xl font-bold flex items-center">Work <span class="font-normal text-gray-500 ml-1">Mahi</span></a>
+            <a href="#" class="text-xl font-bold flex items-center">Live <span class="font-normal text-gray-500 ml-1">Ora</span></a>
+            <a href="#" class="text-xl font-bold flex items-center">About us</a>
+        </nav>
+    </header>
+
+    <main class="main">
+        <section class="hero bg-navy bg-wave w-full py-24 text-white">
+            <div class="max-w-7xl mx-auto px-4">
+                <p class="mb-4 font-semibold text-lg">Immigration New Zealand</p>
+                <h1 class="hero-title font-bold max-w-3xl">Apply now to visit, study, work or live in New Zealand</h1>
+            </div>
+        </section>
+
+        <section class="bg-white py-8 border-b border-gray-200">
+            <div class="max-w-7xl mx-auto px-4">
+                <div class="bg-white p-6 shadow-xl rounded-lg border border-gray-100 flex flex-col md:flex-row items-center gap-4 -mt-24 relative z-20">
+                    <div class="flex-1 w-full">
+                        <label class="block text-sm font-semibold text-gray-600 mb-1">Search for visas</label>
+                        <input type="text" placeholder="e.g. Work visa" class="w-full border border-gray-300 rounded-md p-3 focus:ring-2 focus:ring-[#0074b7] outline-none">
+                    </div>
+                    <div class="w-full md:w-auto pt-4 md:pt-6">
+                        <button class="bg-[#0074b7] text-white px-8 py-3 rounded-md font-bold hover:bg-[#005a8d] w-full md:w-auto transition">Search</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-16 bg-[#f3f4f6]">
+            <div class="max-w-7xl mx-auto px-4">
+                <div class="flex justify-between items-center mb-8">
+                    <h2 class="text-3xl font-bold text-[#2d3748]">Latest announcements</h2>
+                    <button class="bg-[#0074b7] text-white px-6 py-2 rounded font-bold hover:bg-[#005a8d]">All announcements</button>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Card 1 -->
+                    <div class="bg-white p-8 border border-gray-200">
+                        <p class="text-sm text-gray-500 mb-2">9 Jul 2026</p>
+                        <h3 class="font-bold text-xl mb-4 text-[#2d3748]">Improvements to the Pathway Student Visa to better support international students</h3>
+                        <p class="text-gray-700 mb-6">The Government is making new changes to the Pathway Student Visa (PSV). This will give international students more flexibility in their study plans.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-tag px-3 py-1 text-sm font-semibold rounded">Announcement</span>
+                            <span class="bg-tag px-3 py-1 text-sm font-semibold rounded">Visa holders and applicants</span>
+                        </div>
+                    </div>
+                    <!-- Card 2 -->
+                    <div class="bg-white p-8 border border-gray-200">
+                        <p class="text-sm text-gray-500 mb-2">7 Jul 2026</p>
+                        <h3 class="font-bold text-xl mb-4 text-[#2d3748]">Employer sentenced after demanding tens of thousands of dollars from migrant worker</h3>
+                        <p class="text-gray-700 mb-6">A Palmerston North company director who demanded tens of thousands of dollars from a migrant worker while employing her has today been sentenced...</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-tag px-3 py-1 text-sm font-semibold rounded">Media release</span>
+                            <span class="bg-tag px-3 py-1 text-sm font-semibold rounded">Compliance</span>
+                        </div>
+                    </div>
+                    <!-- Card 3 -->
+                    <div class="bg-white p-8 border border-gray-200">
+                        <p class="text-sm text-gray-500 mb-2">6 Jul 2026</p>
+                        <h3 class="font-bold text-xl mb-4 text-[#2d3748]">Business Investor Work Visa updates to unlock wider investment opportunities</h3>
+                        <p class="text-gray-700 mb-6">New changes to the Business Investor Work Visa will expand how and where business people can invest, making it easier to engage with New Zealand businesses.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-tag px-3 py-1 text-sm font-semibold rounded">Announcement</span>
+                            <span class="bg-tag px-3 py-1 text-sm font-semibold rounded">Invest or start a business</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-16 bg-[#0074b7] text-white overflow-hidden relative">
+            <div class="max-w-7xl mx-auto px-4 relative z-10">
+                <h2 class="text-4xl font-bold mb-6">Find a visa</h2>
+                <div class="flex items-center text-xl">
+                    <span class="mr-4">I would like a New Zealand visa to</span>
+                    <div class="relative">
+                        <select class="appearance-none bg-transparent border-b-2 border-white px-2 py-1 outline-none cursor-pointer font-bold pr-8">
+                            <option class="text-gray-800">select</option>
+                            <option class="text-gray-800">Visit</option>
+                            <option class="text-gray-800">Study</option>
+                            <option class="text-gray-800">Work</option>
+                            <option class="text-gray-800">Live</option>
+                        </select>
+                        <svg class="w-4 h-4 absolute right-0 top-3 pointer-events-none" fill="currentColor" viewBox="0 0 20 20"><path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"></path></svg>
+                    </div>
+                </div>
+            </div>
+            <div class="absolute right-0 bottom-0 opacity-20 pointer-events-none">
+                <svg width="600" height="400" viewBox="0 0 600 400" fill="white">
+                    <path d="M600 400C500 400 400 300 400 200C400 100 500 0 600 0V400Z" />
+                </svg>
+            </div>
+        </section>
+
+        <section class="py-16 max-w-7xl mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Visit Card -->
+                <div class="border border-gray-200 shadow-sm hover:shadow-md transition">
+                    <div class="h-64 bg-gray-300 relative overflow-hidden">
+                        <img src="https://www.immigration.govt.nz/assets/Images/Home/VISIT_5HAY5041Travis-HaytoTravis-HAYTO-copy.jpg" alt="Visit" class="w-full h-full object-cover">
+                        <div class="absolute bottom-4 left-4 text-white">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold mb-3">Visit</h3>
+                        <p class="text-gray-600">Find visitor visas to visit Aotearoa New Zealand on holiday, business or a working holiday.</p>
+                    </div>
+                </div>
+                <!-- Study Card -->
+                <div class="border border-gray-200 shadow-sm hover:shadow-md transition">
+                    <div class="h-64 bg-gray-300 relative overflow-hidden">
+                        <img src="https://www.immigration.govt.nz/assets/Images/Home/STUDY_Ara_Education_3H3A5156.jpg" alt="Study" class="w-full h-full object-cover">
+                        <div class="absolute bottom-4 left-4 text-white">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold mb-3">Study</h3>
+                        <p class="text-gray-600">Find study visas to study in Aotearoa New Zealand. Education providers – learn about getting approval to be an approved education provider.</p>
+                    </div>
+                </div>
+                <!-- Work Card -->
+                <div class="border border-gray-200 shadow-sm hover:shadow-md transition">
+                    <div class="h-64 bg-gray-300 relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&q=80&w=800" alt="Work" class="w-full h-full object-cover">
+                        <div class="absolute bottom-4 left-4 text-white">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold mb-3">Work</h3>
+                        <p class="text-gray-600">Find visas and information about working in Aotearoa New Zealand. Employers – learn about hiring people from overseas and getting accredited.</p>
+                    </div>
+                </div>
+                <!-- Live Card -->
+                <div class="border border-gray-200 shadow-sm hover:shadow-md transition">
+                    <div class="h-64 bg-gray-300 relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&q=80&w=800" alt="Live" class="w-full h-full object-cover">
+                        <div class="absolute bottom-4 left-4 text-white">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold mb-3">Live</h3>
+                        <p class="text-gray-600">Find visas to live in Aotearoa New Zealand. Get information about living here permanently and what life in Aotearoa is like.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-16 bg-gray-50 border-t border-gray-200">
+            <div class="max-w-7xl mx-auto px-4">
+                <h2 class="text-3xl font-bold text-[#2d3748] mb-12 text-center">Steps to apply</h2>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-[#0074b7] text-white rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4">1</div>
+                        <h4 class="font-bold text-lg mb-2">Check eligibility</h4>
+                        <p class="text-sm text-gray-600">Use our online tools to see which visa is right for you.</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-[#0074b7] text-white rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4">2</div>
+                        <h4 class="font-bold text-lg mb-2">Prepare documents</h4>
+                        <p class="text-sm text-gray-600">Gather all required supporting evidence and identification.</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-[#0074b7] text-white rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4">3</div>
+                        <h4 class="font-bold text-lg mb-2">Submit application</h4>
+                        <p class="text-sm text-gray-600">Complete your application online through our secure portal.</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-[#0074b7] text-white rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4">4</div>
+                        <h4 class="font-bold text-lg mb-2">Track progress</h4>
+                        <p class="text-sm text-gray-600">Check the status of your application anytime online.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer bg--dark-blue">
+    <div class="container sb__container">
+      <div class="footer__primary">
+        <div class="visa-lookup column">
+          <div class="visa-lookup__header"> Visa lookup </div>
+          <form onsubmit="return false;">
+            <div class="field">
+              <label for="visa-lookup-input" class="sr-only">Search for a visa</label>
+              <div dir="auto" class="v-select vs--single vs--searchable v-select--outline" data-visa-select data-visa-nav>
+                <div id="vs3__combobox" class="vs__dropdown-toggle" role="combobox" aria-expanded="false" aria-owns="vs3__listbox" aria-label="">
+                  <div class="vs__selected-options">
+                    <div class="vs__input-box">
+                      <input class="vs__search" placeholder="Visa lookup" id="visa-lookup-input" aria-autocomplete="list" aria-labelledby="vs3__combobox" aria-controls="vs3__listbox" type="search" autocomplete="off" aria-expanded="false" role="combobox" value="" readonly>
+                    </div>
+                  </div>
+                  <div class="vs__actions">
+                    <button type="button" class="vs__clear" title="Clear Selected" aria-label="Clear Selected" style="display: none;"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"><path fill="#888888" d="M19 6.41L17.59 5L12 10.59L6.41 5L5 6.41L10.59 12L5 17.59L6.41 19L12 13.41L17.59 19L19 17.59L13.41 12z"></path></svg></button>
+                    <span role="presentation" class="vs__open-indicator"><svg aria-hidden="true" focusable="false" width="12" height="9" viewBox="0 0 12 9" xmlns="http://www.w3.org/2000/svg" aria-label="Open dropdown"><path d="M9.004 5.228 6.008 8.5 3.004 5.22A412.023 412.023 0 0 1 0 1.92c0-.01.289-.333.642-.719L1.284.5l2.358 2.575a255.804 255.804 0 0 0 2.374 2.576c.01 0 1.072-1.153 2.363-2.562L10.724.527l.638.696c.35.384.638.705.638.715 0 .01-1.348 1.49-2.996 3.29Z"></path></svg></span>
+                    <div class="vs__spinner" style="display: none;" aria-hidden="true">Loading...</div>
+                  </div>
+                </div>
+                <ul id="vs3__listbox" role="listbox" class="vs__dropdown-menu">
+                  <li class="vs__dropdown-option" role="option" data-href="visas/visitor-visa/">Visitor Visa</li>
+                  <li class="vs__dropdown-option" role="option" data-href="visas/new-zealand-electronic-travel-authority-nzeta/">New Zealand Electronic Travel Authority (NZeTA)</li>
+                  <li class="vs__dropdown-option" role="option" data-href="visas/business-visitor-visa/">Business Visitor Visa</li>
+                  <li class="vs__dropdown-option" role="option" data-href="visas/transit-visa/">Transit Visa</li>
+                  <li class="vs__dropdown-option" role="option" data-href="work/visas-for-working-in-new-zealand/">Accredited Employer Work Visa</li>
+                  <li class="vs__dropdown-option" role="option" data-href="work/working-holiday-visas/">Working Holiday Visa</li>
+                  <li class="vs__dropdown-option" role="option" data-href="live/resident-visas-to-live-in-new-zealand/">Skilled Migrant Category Resident Visa</li>
+                  <li class="vs__dropdown-option" role="option" data-href="study/study-visas/">Student Visa</li>
+                  <li class="vs__dropdown-option" role="option" data-href="study/after-you-finish-your-study/">Post Study Work Visa</li>
+                  <li class="vs__dropdown-option" role="option" data-href="live/resident-visas-to-live-in-new-zealand/">Partner of a New Zealander Resident Visa</li>
+                  <li class="vs__dropdown-option" role="option" data-href="work/visas-for-working-in-new-zealand/">Partner of a Worker Work Visa</li>
+                  <li class="vs__dropdown-option" role="option" data-href="study/study-visas/">Partner of a Student Work Visa</li>
+                  <li class="vs__dropdown-option" role="option" data-href="study/study-visas/">Dependent Child Student Visa</li>
+                  <li class="vs__dropdown-option" role="option" data-href="live/resident-visas-to-live-in-new-zealand/">Dependent Child Resident Visa</li>
+                  <li class="vs__dropdown-option" role="option" data-href="work/visas-for-working-in-new-zealand/">Care Workforce Work Visa</li>
+                  <li class="vs__dropdown-option" role="option" data-href="work/visas-for-working-in-new-zealand/">Specific Purpose Work Visa</li>
+                  <li class="vs__dropdown-option" role="option" data-href="work/visas-for-investing-and-doing-business-in-new-zealand/">Entrepreneur Work Visa</li>
+                  <li class="vs__dropdown-option" role="option" data-href="work/visas-for-investing-and-doing-business-in-new-zealand/">Active Investor Plus Visa</li>
+                  <li class="vs__dropdown-option" role="option" data-href="live/resident-visas-to-live-in-new-zealand/">Parent Resident Visa</li>
+                  <li class="vs__dropdown-option" role="option" data-href="visas/visitor-visa/">Parent and Grandparent Visitor Visa</li>
+                  <li class="vs__dropdown-option" role="option" data-href="visas/visitor-visa/">Culturally Arranged Marriage Visitor Visa</li>
+                  <li class="vs__dropdown-option" role="option" data-href="visas/visitor-visa/">Group Visitor Visa</li>
+                  <li class="vs__dropdown-option" role="option" data-href="work/visas-for-working-in-new-zealand/">Recognised Seasonal Employer (RSE) Limited Visa</li>
+                  <li class="vs__dropdown-option" role="option" data-href="live/refugees-and-asylum-seeker-information/">Refugee Quota Resident Visa</li>
+                </ul>
+              </div>
+            </div>
+          </form>
+        </div>
+        <div class="footer__link-wrapper">
+          <div class="footer__links column">
+            <div class="list-header">Find and compare visas</div>
+            <ul class="footer__items"><li class="footer__item"><a class="link" href="visit/">Visit</a></li><li class="footer__item"><a class="link" href="work/">Work</a></li><li class="footer__item"><a class="link" href="study/">Study</a></li><li class="footer__item"><a class="link" href="live/">Live</a></li><li class="footer__item"><a class="link" href="visas/visitor-visa/">All visas</a></li></ul>
+          </div>
+          <div class="footer__links column">
+            <div class="list-header">Popular information</div>
+            <ul class="footer__items"><li class="footer__item"><a class="link" href="contact-us/">Contact us</a></li><li class="footer__item"><a class="link" href="live/resident-visas-to-live-in-new-zealand/">Residence</a></li><li class="footer__item"><a class="link" href="process-to-apply/#waiting">Checking your application</a></li><li class="footer__item"><a class="link" href="process-to-apply/#applying">Applying for a visa</a></li><li class="footer__item"><a class="link" href="process-to-apply/#applying">Documents and proof</a></li></ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer__logos">
+        <div class="footer__logo-column">
+          <span class="footer__logo-column--item womens-refuge--mobile"></span>
+          <span class="footer__logo-column--item">
+            <a href="https://www.mbie.govt.nz/" class="mbie-logo-link" title="Ministry of Business, Innovation and Employment - " target="_blank" rel="noreferrer" data-not-external-icon>
+              <span class="sr-only" lang="mi">Hīkina Whakatutuki</span>
+              <img src="assets/mbie-logo.svg" alt="Ministry of Business, Innovation and Employment" width="261" height="50">
+            </a>
+          </span>
+          <span class="footer__logo-column--item womens-refuge--tablet-plus">
+            <a href="#" id="womens-refuge-shield-button" aria-label="Women’s Refuge Shielded Site">
+              <img src="assets/womens-refuge-shield.png" alt="Women’s Refuge Shielded Site" width="48" height="48">
+            </a>
+          </span>
+        </div>
+        <div class="footer__logo-column">
+          <span class="logo__nz-govt--wrapper">
+            <a href="https://www.govt.nz/" class="logo__nz-govt" target="_blank" rel="noreferrer" data-not-external-icon>
+              <span class="sr-only">New Zealand Government / <span lang="mi">Te Kāwanatanga o Aotearoa</span></span>
+              <img src="assets/nz-govt-logo.svg" alt="New Zealand Government" width="209" height="35">
+            </a>
+          </span>
+        </div>
+      </div>
+      <div class="footer__quick-links">
+        <div class="footer__links">
+          <ul class="footer__items">
+            <li class="footer__item"><a class="link" href="about-us/glossary/">Glossary</a></li><li class="footer__item"><a class="link" href="about-us/about-this-site/accessibility/">Accessibility</a></li><li class="footer__item"><a class="link" href="about-us/about-this-site/privacy-statement/">Privacy</a></li><li class="footer__item"><a class="link" href="about-us/about-this-site/using-our-website-and-online-tools/terms-of-use-of-our-online-systems/">Terms of use</a></li><li class="footer__item"><a class="link" href="about-us/about-this-site/copyright/">Copyright</a></li>
+            <li class="footer__item"><a href="#" class="link" data-cookie-prefs>Cookie preferences</a></li>
+          </ul>
+        </div>
+        <p class="footer__copyright">Crown copyright © 2026</p>
+      </div>
+    </div>
+  </footer>
+    </main>
+
+</body>
+</html>

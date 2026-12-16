@@ -1,0 +1,130 @@
+﻿hero--homepage bg--wave">
+        
+        <div class="hero__content">
+            <div class="container">
+                <div class="hero__text-wrapper">
+                    
+                    
+                        <p class="hero__eyebrow">Immigration New Zealand</p>
+                    
+
+                    
+                    <h1 class="hero__title" tabindex="-1">
+                        <span class="hero__title-main">Apply now to visit, study, work or live in New Zealand</span>
+
+                        
+                    </h1>
+
+                    
+                </div>
+            </div>
+
+            
+            
+                <span class="hero__pattern"></span>
+            
+        </div>
+
+    </section>
+
+
+<div class="home-page__elemental" >
+    
+    
+	   <section class="block bg newsannouncementsblock bg--grey">
+    <div class="container block__container" id="e3346">
+        
+    
+        <div class="news-announcements-block">
+            <div class="news-announcements-block__heading-wrapper">
+                
+                
+                    <h2 class="news-announcements-block__title">
+                        Latest announcements
+                    </h2>
+                
+
+                
+                
+                    <a href="/about-us/news-centre/" class="btn news-announcements-block__listing-link">
+                        All announcements
+                    </a>
+                
+            </div>
+
+            
+            <ul class="news-announcements-block__list">
+                
+                    <li class="news-announcements-block__list-item">
+                        <a
+                            href="/about-us/news-centre/improvements-to-the-pathway-student-visa/"
+                            class="tile tile--news-announcements">
+                            
+                            
+                                <span class="tile__date">
+                                    9 Jul 2026
+                                </span>
+                            
+
+                            
+                            
+                                <h3 class="tile__title">
+                                    Improvements to the Pathway Student Visa to better support international students
+                                </h3>
+                            
+
+                            
+                            
+                                <span class="tile__summary">
+                                    The Government is making new changes to the Pathway Student Visa (PSV). This will give international students more flexibility in their study plans.
+                                </span>
+                            
+
+                            
+                            <ul class="tile__terms">
+                                
+                                    <li class="tile__term">
+                                        <news-topic-tag
+                                            topic-filter="news_type_id"
+                                            topic-id="23"
+                                            topic-name="Announcement"
+                                            listing-page-link="/about-us/news-centre/?news_type_id=23">
+                                        </news-topic-tag>
+                                    </li>
+                                
+
+                                
+                                    <li class="tile__term">
+                                        <news-topic-tag
+                                            topic-id="46"
+                                            topic-name="Visa holders and applicants"
+                                            listing-page-link="/about-us/news-centre/?topic_ids=46">
+                                        </news-topic-tag>
+                                    </li>
+                                
+                            </ul>
+                        </a>
+                    </li>
+                
+                    <li class="news-announcements-block__list-item">
+                        <a
+                            href="/about-us/news-centre/employer-sentenced-after-demanding-tens-of-thousands-of-dollars-from-migrant-worker/"
+                            class="tile tile--news-announcements">
+                            
+                            
+                                <span class="tile__date">
+                                    7 Jul 2026
+                                </span>
+                            
+
+                            
+                            
+                                <h3 class="tile__title">
+                                    Employer sentenced after demanding tens of thousands of dollars from migrant worker
+                                </h3>
+                            
+
+                            
+                            
+                                <span class="tile__summary">
+                       

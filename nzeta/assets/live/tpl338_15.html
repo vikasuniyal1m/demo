@@ -1,0 +1,65 @@
+<inz-locale-toggle *ngIf="readonly === false" [title]="'appInfoServiceGuidance'" [showRequiredFieldsIndicator]="true"
+  [isTitleForWholePage]="false">
+  <p class="span-form-readonly-value">
+    {{'applicationDetailsExplanation' | translate}}
+  </p>
+</inz-locale-toggle>
+
+<form [formGroup]="formGroup">
+  <inz-form-section [showHeader]="false">
+    <inz-select-autocomplete [id]="FIELD.qCitizenship" [label]="formFields[FIELD.qCitizenship].text"
+      [options]="nationalityList" [value]="getFormValue(FIELD.qCitizenship)" [controlNamePrefix]="FIELD.qCitizenship"
+      [readonly]="readonly" [required]="formFields[FIELD.qCitizenship].required"
+      (selectionChange)="onNationalityChanged($event)" [showError]="shouldShowValidationError(FIELD.qCitizenship)"
+      [errorMessage]="getValidationRuleHint(FIELD.qCitizenship)" [helpText]="formFields[FIELD.qCitizenship].helpText">
+    </inz-select-autocomplete>
+
+    <ng-template [ngIf]="selectedNationality != null && !isAustraliaOrNzNational">
+      <inz-select-autocomplete [id]="FIELD.qIssuingCountry" [label]="formFields[FIELD.qIssuingCountry].text"
+        [readonly]="readonly" [required]="formFields[FIELD.qIssuingCountry].required"
+        [options]="passportIssuingCountryList" [value]="getFormValue(FIELD.qIssuingCountry)"
+        (selectionChange)="onIssuerCountryChanged($event)"
+        [showError]="shouldShowValidationError(FIELD.qIssuingCountry)"
+        [errorMessage]="getValidationRuleHint(FIELD.qIssuingCountry)"
+        [adviceText]="formFields[FIELD.qIssuingCountry].adviceText"
+        [exampleText]="formFields[FIELD.qIssuingCountry].exampleText"
+        [withBadge]="true"
+        [showClearButton]="true"
+        [clearButtonText]="formFields[FIELD.qIssuingCountry].clearText">
+      </inz-select-autocomplete>
+
+      <inz-alert [alertType]="alertType.warning" *ngIf="showNationalityIssuerMismatchWarning">
+        {{ 'qNationalityIssuerMismatchWarning' | translate }}
+      </inz-alert>
+
+      <inz-text-input #passportNumberInput [id]="FIELD.qPassportNumber" [label]="formFields[FIELD.qPassportNumber].text"
+        [readonly]="readonly" [required]="formFields[FIELD.qPassportNumber].required"
+        [maxLength]="formFields[FIELD.qPassportNumber].maxLength" [inputModel]="getFormValue(FIELD.qPassportNumber)"
+        (inputModelBlur)="OnUpdateFormValue(FIELD.qPassportNumber, $event)" changeDetection="onblur"
+        [showError]="shouldShowValidationError(FIELD.qPassportNumber)"
+        [errorMessage]="getValidationRuleHint(FIELD.qPassportNumber)"
+        [helpText]="formFields[FIELD.qPassportNumber].helpText">
+      </inz-text-input>
+
+      <inz-date-picker [id]="FIELD.qPassportExpiryDate" [readonly]="readonly"
+        [controlNamePrefix]="FIELD.qPassportExpiryDate" [dateType]="dateType.passportExpiry"
+        [required]="formFields[FIELD.qPassportExpiryDate].required" [label]="formFields[FIELD.qPassportExpiryDate].text"
+        [inputModel]="getFormValue(FIELD.qPassportExpiryDate)"
+        (inputModelChange)="OnUpdateFormValue(FIELD.qPassportExpiryDate, $event)"
+        [showError]="shouldShowValidationError(FIELD.qPassportExpiryDate)"
+        [errorMessage]="getValidationRuleHint(FIELD.qPassportExpiryDate)"
+        [helpText]="formFields[FIELD.qPassportExpiryDate].helpText">
+      </inz-date-picker>
+    </ng-template>
+
+    <inz-alert [alertType]="alertType.stop" *ngIf="showHardStop">
+      {{eligibleMessage | translate}}
+    </inz-alert>
+
+    <inz-alert [alertType]="alertType.stop" *ngIf="showEarlyHardStop">
+      <span [innerHTML]="'kuwaitArticle17PassportGuidance' | translate"></span>
+    </inz-alert>
+
+  </inz-form-section>
+
+</form>

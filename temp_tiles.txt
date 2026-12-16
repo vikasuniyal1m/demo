@@ -1,0 +1,88 @@
+﻿tile-block__list visa-tile-block__list--4">
+                
+                    
+                        <li class="visa-tile-block__list-item">
+                            <a
+                                href="/visas/visitor-visa/"
+                                class="tile tile--visa">
+
+                                
+                                
+                                    <h3 class="tile__title">
+                                        Visitor Visa
+                                    </h3>
+                                
+
+                                
+                                
+                                    <span class="tile__summary">
+                                        People travelling on a passport from some countries must apply for a Visitor Visa to visit New Zealand. You can stay for up to either 6 months or 9 months. You cannot work, but you can study for up toâ€¦
+                                    </span>
+                                
+                            </a>
+                        </li>
+                    
+                
+                    
+                        <li class="visa-tile-block__list-item">
+                            <a
+                                href="/visas/new-zealand-electronic-travel-authority-nzeta/"
+                                class="tile tile--visa">
+
+                                
+                                
+                                    <h3 class="tile__title">
+                                        New Zealand Electronic Travel Authority (NZeTA)
+                                    </h3>
+                                
+
+                                
+                                
+                                    <span class="tile__summary">
+                                        Some people can use an NZeTA to travel to New Zealand without applying for a visa first. This depends on your passport, how you are travelling and if you are visiting or only transiting.
+                                    </span>
+                                
+                            </a>
+                        </li>
+                    
+                
+                    
+                        <li class="visa-tile-block__list-item">
+                            <a
+                                href="/visas/business-visitor-visa/"
+                                class="tile tile--visa">
+
+                                
+                                
+                                    <h3 class="tile__title">
+                                        Business Visitor Visa
+                                    </h3>
+                                
+
+                                
+                                
+                                    <span class="tile__summary">
+                                        Apply for this visa if you want to visit New Zealand for business reasons. You must have enough money to live on while you are here or have the financial support of your employer.
+                                    </span>
+                                
+                            </a>
+                        </li>
+                    
+                
+                    
+                        <li class="visa-tile-block__list-item">
+                            <a
+                                href="/visas/transit-visa/"
+                                class="tile tile--visa">
+
+                                
+                                
+                                    <h3 class="tile__title">
+                                        Transit Visa
+                                    </h3>
+                                
+
+                                
+                                
+                                    <span class="tile__summary">
+                                        If you are passing through Auckland International Airport you must have a Transit Visa unless you alread

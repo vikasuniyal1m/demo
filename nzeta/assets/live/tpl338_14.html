@@ -1,0 +1,126 @@
+<form >
+             
+    <re-captcha #recaptcha="reCaptcha" 
+                size="invisible" 
+                name="captcha" 
+                required 
+                (resolved)="$event && createDraftAndUploadFaceImage($event, 'Upload')">
+    </re-captcha>
+    
+    <inz-form-section
+        [showHeader]="false">
+        
+        <h3 class="extraBottomPadding" [innerHTML]="pageText.uploadPhotoHelpText | translate"></h3>
+        
+        <div 
+            *ngIf="showAlert">
+            
+            <inz-alert 
+                [alertType]="showAlertType"
+                [showAlertTypeText]="false">
+                <h3>
+                    <span 
+                        *ngIf="isError" 
+                        [innerHTML]="pageText.photoApiErrorMessageFirstLine | translate" 
+                        class="whiteFont">
+                    </span>
+                    <ul>
+                        <ng-container *ngFor="let item of showAlertMessage">                            
+                                <li *ngIf="isError">
+                                    <span *ngIf="isHttpError(item); else nonHttpError"
+                                        [innerHTML]="item | translate"
+                                        class="whiteFont">
+                                    </span>
+                                    <ng-template #nonHttpError>
+                                        <span [innerHTML]="item"
+                                            class="whiteFont">
+                                        </span>
+                                    </ng-template>
+                                </li>
+                            <span 
+                                    *ngIf="!isError"
+                                    [innerHTML]="item.html | translate"
+                                    class="whiteFont"></span>
+                        </ng-container>                    
+                    </ul>
+                    <span 
+                        *ngIf="isError" 
+                        [innerHTML]="pageText.photoApiErrorMessageLineEnd | translate" 
+                        class="whiteFont">
+                    </span>
+                </h3>
+            </inz-alert>
+            
+        </div>
+
+        <div class="flex-container">
+            <div class="dropzone" 
+                 inzEtaUploadFile 
+                 (fileDropped)="fileHandler($event)"
+                 *ngIf="showUpload">
+
+                <input 
+                    type="file" 
+                    #fileDropRef 
+                    id="fileDropRef" 
+                    multiple 
+                    (change)="fileHandler($event)" />
+
+                <img src="/assets/images/upload_file.png" alt="" crossorigin="anonymous" />
+                
+                <h3 
+                    [innerHTML]="pageText.uploadPhotoDropZoneHelp | translate"></h3>
+                
+                <h3 class="warning" 
+                    [innerHTML]="pageText.uploadPhotoDropZoneWarning | translate"></h3>
+                
+            </div>
+
+            <inz-eta-show-photo 
+                class="showPhotoComponent"
+                [imageUrl]="sanitizedImageUrl"               
+                *ngIf="!showUpload && isUploadSelected">
+            </inz-eta-show-photo>
+
+        </div>
+        
+        <inz-eta-exemption-notification class="u-margin-top-30" *ngIf="showExempt && isUploadSelected" [text]="pageText.exemptionInfoText | translate"></inz-eta-exemption-notification>
+        
+        <label 
+            id="btnFileUpload"
+            class="mat-raised-button mat-accent inz-style-button-primary" 
+            for="fileDropRef"
+            *ngIf="showUpload">
+
+            <span 
+                class="mat-button-wrapper" 
+                [innerHTML]="pageText.uploadPhotoButton | translate">
+            </span>
+        </label>
+
+        <div class="uploadFooter" *ngIf="!showUpload">
+            <button id="btn-photo-upload-another"
+                (click)="onTakeAnotherPhotoClick($event)" 
+                class="default inz-style-button-secondary"
+                mat-raised-button>
+                {{ pageText.uploadAnotherPhotoButton | translate }}
+            </button>
+            <button id="btn-photo-review" mat-raised-button 
+                color="accent"
+                (click)="onNextScreenClick($event)" 
+                [disabled]="!reCaptchaPassed && isUploadButtonClicked"
+                *ngIf="showReviewAndSubmit">
+                {{ pageText.reviewAndConfirmButton | translate }}
+            </button>
+            <button id="btn-photo-exempt"
+                (click)="onPhotoExemptClick($event)" 
+                mat-raised-button 
+                color="accent"
+                *ngIf="showExempt">
+                {{ pageText.requestExemptionButton | translate }}
+            </button>
+        </div>
+
+    </inz-form-section>
+
+</form>

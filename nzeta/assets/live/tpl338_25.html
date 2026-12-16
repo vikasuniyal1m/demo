@@ -1,0 +1,64 @@
+<ng-template [ngIf]="readonly">
+  <span class="label">{{ label | translate }}</span>
+  <span class="span-form-readonly-value">{{ readOnlyValue || "-" }}</span>
+</ng-template>
+
+<ng-template [ngIf]="!readonly">
+  <div class="layout">
+    <div *ngIf="showLabel" class="oneLiner">
+      <label [class.required]="required" for="{{ uniqueId }}" (click)="onToggleSelect()">{{ label | translate }}</label>
+      <inz-tooltip [helpText]="helpText | translate"></inz-tooltip>
+    </div>
+    <div *ngIf="!!adviceText" class="oneLiner advice">
+      <label for="{{ uniqueId }}" (click)="onToggleSelect()">{{ adviceText | translate }}</label>
+    </div>
+    <mat-form-field [class.hideArrow]="showClearButton && !!optionCtrl.value">
+      <mat-select [value]="value" (selectionChange)="onModelChanged(optionCtrl.value)"
+        (keydown.delete)="onClear($event)" [id]="uniqueId" [required]="required"
+        [placeholder]="placeholderText | translate" [attr.showError]="showError" [formControl]="optionCtrl"
+        #singleSelect>
+        <mat-option class="ngx-search">
+          <mat-icon class="search" *ngIf="!optionFilterCtrl.value">search</mat-icon>
+
+          <ngx-mat-select-search [formControl]="optionFilterCtrl"
+            [placeholderLabel]="'autocompleteSearchPlaceholder' | translate"
+            [noEntriesFoundLabel]="'autocompleteNoResultsMessage' | translate" [searching]="false"
+            [clearSearchInput]="true" [preventHomeEndKeyPropagation]="true"
+            [disableScrollToActiveOnOptionsChanged]="true" ariaLabel="Dropdown search" (keyup.enter)="onEnter()">
+          </ngx-mat-select-search>
+        </mat-option>
+        <mat-option *ngFor="let opt of filteredOptions | async" [value]="opt.id">
+          <ng-container *ngIf="withBadge; else noBadge">
+            <span class="optionContent">
+              <span>{{ opt.name }}</span>
+              <span class="badge" *ngIf="opt.code" aria-hidden="true">{{ opt.displayCode || opt.code }}</span>
+            </span>
+          </ng-container>
+
+          <ng-template #noBadge>{{ opt.name }}</ng-template>
+        </mat-option>
+
+        <mat-select-trigger *ngIf="(withBadge || showClearButton) && !!optionCtrl.value" class="clearableSelectTrigger">
+          <ng-container *ngIf="withBadge; else noBadge">
+            <div>
+              <span class="badge" *ngIf="selectedOption.code">{{ selectedOption.displayCode || selectedOption.code
+                }}</span>
+              <span>{{ selectedOption.name }}</span>
+            </div>
+          </ng-container>
+
+          <ng-template #noBadge>{{ selectedOption.name }}</ng-template>
+
+          <button class="clear" *ngIf="showClearButton" (click)="onClear($event)" type="button"
+            [attr.aria-label]="clearButtonText | translate">\xd7</button>
+        </mat-select-trigger>
+      </mat-select>
+      <span *ngIf="showError" class="errorMessage">
+        {{errorMessage}}
+      </span>
+    </mat-form-field>
+  </div>
+  <aside *ngIf="!!exampleText">
+    <inz-markdown [data]="exampleText | translate" />
+  </aside>
+</ng-template>

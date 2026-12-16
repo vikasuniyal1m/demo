@@ -1,0 +1,98 @@
+/* RealMe clone – small overrides so local pages stay readable without full Wagtail JS */
+.rm-subnav {
+  background: #fff;
+  border-top: 1px solid #e9e5e4;
+  border-bottom: 1px solid #e9e5e4;
+}
+.rm-subnav ul {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0.75rem 1.5rem 1rem;
+  max-width: 1200px;
+  display: grid;
+  gap: 0.35rem;
+}
+.rm-subnav a {
+  color: #222;
+  font-weight: 600;
+  text-decoration: none;
+}
+.rm-subnav a:hover { color: #d64309; text-decoration: underline; }
+
+.rm-inner-page {
+  padding: 2rem 0 3.5rem;
+  min-height: 55vh;
+}
+.rm-inner-page h1 {
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  margin: 0.25rem 0 1rem;
+  color: #222;
+}
+.rm-lead { font-size: 1.125rem; max-width: 42rem; color: #303334; }
+.rm-breadcrumb { font-size: 0.9rem; color: #555; margin-bottom: 1rem; }
+.rm-breadcrumb a { color: #d64309; }
+.rm-related { margin: 1.5rem 0; padding-left: 1.25rem; }
+.rm-related a { color: #d64309; font-weight: 600; }
+.rm-clone-note {
+  margin-top: 2rem;
+  padding: 0.85rem 1rem;
+  background: #f3f3f3;
+  border-left: 4px solid #ff2c00;
+  font-size: 0.95rem;
+  max-width: 42rem;
+}
+.rm-login-form {
+  max-width: 28rem;
+  margin-top: 1.5rem;
+  display: grid;
+  gap: 1rem;
+}
+.rm-field label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+.rm-field input {
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid #d1d1d1;
+  border-radius: 2px;
+  font: inherit;
+}
+.rm-form-note { font-size: 0.9rem; color: #555; margin: 0; }
+.rm-msg {
+  padding: 0.75rem 1rem;
+  border-radius: 2px;
+  display: none;
+}
+.rm-msg.is-ok { display: block; background: #d4f1cc; color: #1a3d12; }
+.rm-msg.is-err { display: block; background: #fde8ea; color: #7a0010; }
+
+.button {
+  display: inline-block;
+  padding: 0.65rem 1.25rem;
+  font-weight: 700;
+  text-decoration: none;
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+  border-radius: 2px;
+  margin-right: 0.5rem;
+  margin-top: 0.35rem;
+}
+.button--primary { background: #ff2c00; color: #fff; }
+.button--primary:hover { background: #d64309; }
+.button--secondary { background: #fff; color: #222; border: 1px solid #d1d1d1; }
+
+.footer__copy { margin-top: 1rem; color: #555; }
+
+/* Ensure header logo text fallback if icon font missing */
+.header__logo .u-sr-only-fallback {
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: #ff2c00;
+}
+
+@media (max-width: 767px) {
+  .rm-inner-page { padding: 1.25rem 0 2.5rem; }
+}

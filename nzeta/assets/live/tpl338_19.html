@@ -1,0 +1,53 @@
+<ng-template [ngIf]="readonly">
+  <span class="label">{{label | translate}}</span>
+  <span class="span-form-readonly-value">{{readOnlyDateValue}}</span>
+</ng-template>
+
+<ng-template [ngIf]="!readonly">
+  <div class="oneLiner">
+    <label [class.required]="required" for="{{controlNamePrefix}}_day" (click)="onToggleDay()">{{label | translate}}</label>
+    <inz-tooltip [helpText]="helpText | translate"></inz-tooltip>
+  </div>
+  <div class="input-wrapper">
+    <inz-select-autocomplete
+      id="{{controlNamePrefix}}_day"
+      [label]="FIELD.day"
+      [options]="dayOptions"
+      [value]="selectedDay"
+      [readonly]="readonly"
+      [placeholderText]="FIELD.day"
+      [showError]="showError"
+      [showLabel]="false"
+      (selectionChange)="onSelectionChange($event, FIELD.day)"
+      #day>
+    </inz-select-autocomplete>
+
+    <inz-select-autocomplete
+      id="{{controlNamePrefix}}_month"
+      [label]="FIELD.month"
+      [options]="monthOptions"
+      [value]="selectedMonth"
+      [readonly]="readonly"
+      [placeholderText]="FIELD.month"
+      [showError]="showError"
+      [showLabel]="false"
+      (selectionChange)="onSelectionChange($event, FIELD.month)">
+    </inz-select-autocomplete>
+
+    <inz-select-autocomplete
+      id="{{controlNamePrefix}}_year"
+      [label]="FIELD.year"
+      [options]="yearOptions"
+      [value]="selectedYear"
+      [placeholderText]="FIELD.year"
+      [showError]="showError"
+      [readonly]="readonly"
+      [showLabel]="false"
+      (selectionChange)="onSelectionChange($event, FIELD.year)">
+    </inz-select-autocomplete>
+
+  </div>
+  <span *ngIf="showError" class="errorMessage">
+    {{errorMessage}}
+  </span>
+</ng-template>

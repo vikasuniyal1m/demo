@@ -1,0 +1,152 @@
+﻿
+=== mat-toolbar @ 45431
+ [mode]="isSmallScreen() ? 'over' : 'side'"\r
+               position="end"\r
+  >\r
+\r
+    <mat-toolbar color="primary" role="heading">\r
+      <div class="logo-container" >\r
+        <a tabindex="-1" class="inz-logo" target="_blank" [attr.href]="inzLogo.href">{{inzLogo.text}}</a>\r
+      </div>\r
+\r
+      <span class="spacer"></span>\r
+\r
+      <div class="mobile-nav-container">\r
+        <div class="mobile-nav-items">\r
+          <a mat-list-item (click)="drawer.toggle()">\r
+
+
+=== mat-toolbar @ 45959
+abel="Close side nav">close</mat-icon>\r
+          </a>\r
+        </div>\r
+      </div>\r
+    </mat-toolbar>\r
+\r
+    <mat-nav-list class="side-nav">\r
+      <mat-list>\r
+        <mat-divider></mat-divider>\r
+      </mat-list>\r
+\r
+      <mat-list *ngFor="let tab of tabs; let i=index">\r
+        <mat-list-item\r
+          class="side-nav-item"\r
+          [ngClass]="{'no-pointer-cursor': isActivatedRoute(i) && !isAcknowledgement}"\r
+          [innerHTML]="(tab.text || tab) | tra
+
+=== logo_mobile @ 77889
+ogo-container .inz-logo {
+    width: 150px;
+    height: 50px;
+    background: url(/assets/images/logo_mobile.svg) no-repeat;
+  }
+}',""]),T.exports=u.toString()},9999:(T,S,t)=>{var n=t(8564),u=t(8557)(n);u.push([T.id,"",""]),T.exports=u.toString()},5955:(T,S,t)=>{var n=t(8564),u=t(8557)(n);u.push([T.id,'.alert-icon {
+  background: url("/assets/images/low-alert-icon.svg") no-repeat;
+  width: 40px;
+  height: 40px;
+}
+
+.banner {
+  background-color: #0E7AC3;
+  width: 100%;
+  display: fle
+
+=== logo.svg @ 10199
+right/"},nzGovernment:{text:"externalLinksNzGovernmentText",href:"https://www.govt.nz/",src:"nzgovt_logo.svg",alt:"New Zealand Government \u2014 Te K\u0101wanatanga o Aotearoa",width:204,height:40},mbie:{text:"externalLinksMbieText",href:"https://www.mbie.govt.nz/",src:"mbie_logo.png",alt:"Ministry of Business, Innovation & Employment \u2014 H\u012bkina Whakatutuki",width:267,height:50},contactUs:{text:"externalLinksContactUsText",href:"https://www.immigration.govt.nz/contact"}},declarationsPage
+
+=== logo.svg @ 76502
+ntent-box;
+}
+.logo-container .inz-logo {
+  position: relative;
+  background: url(/assets/images/logo.svg) no-repeat;
+  text-indent: -9999px;
+  overflow: hidden;
+  display: block;
+  left: 8%;
+  margin: auto;
+  width: 100px;
+  height: 100px;
+}
+
+.mat-toolbar.mat-primary {
+  background: rgb(0, 0, 0);
+  color: #fff;
+  padding: 5px 0;
+}
+
+.top-links {
+  flex: 1 1 190px;
+  flex-direction: column;
+  justify-content: space-between;
+  display: flex;
+  height: 190px;
+}
+.top-links 
+
+=== footer @ 38047
+ass="inz-container">
+          <router-outlet></router-outlet>
+        </div>
+
+        <inz-eta-footer></inz-eta-footer>
+      </inz-app-main-nav>
+    </div>
+  ',styles:[g()]})],E);let Q=class extends d.nU{constructor(e){super(),this._baseService=e}parse(e){if((e=e.toLowerCase()).indexOf(this._baseService.appConfigs.eta.datacomPaymentGateway.failureRedirectIdentifier)>=0){const i=e.lastIndexOf("?"),l=e.indexOf("?");i>0&&i!==l&&(e=e.substr(0,i)+"&"+e.substr(i+1))}return super.parse(e)}stat
+
+=== footer @ 38064
+r">
+          <router-outlet></router-outlet>
+        </div>
+
+        <inz-eta-footer></inz-eta-footer>
+      </inz-app-main-nav>
+    </div>
+  ',styles:[g()]})],E);let Q=class extends d.nU{constructor(e){super(),this._baseService=e}parse(e){if((e=e.toLowerCase()).indexOf(this._baseService.appConfigs.eta.datacomPaymentGateway.failureRedirectIdentifier)>=0){const i=e.lastIndexOf("?"),l=e.indexOf("?");i>0&&i!==l&&(e=e.substr(0,i)+"&"+e.substr(i+1))}return super.parse(e)}static#e=this.ctorPar
+
+=== externalLinks @ 9435
+mptionConditions:"exemptPhotoPageExemptionConditions",checkBox0Text:"exemptPhotoPageCheckBox0Text"},externalLinks:{inzLogo:{text:"externalLinksInzLogoText",href:"https://www.immigration.govt.nz/new-zealand-visas"},accessibility:{text:"externalLinksAccessibilityText",href:"https://www.immigration.govt.nz/about-us/about-this-site/accessibility/"},privacy:{text:"externalLinksPrivacyText",href:"https://www.immigration.govt.nz/about-us/about-this-site/privacy-statement/"},termsOfUse:{text:"externalLi
+
+=== externalLinks @ 9465
+ageExemptionConditions",checkBox0Text:"exemptPhotoPageCheckBox0Text"},externalLinks:{inzLogo:{text:"externalLinksInzLogoText",href:"https://www.immigration.govt.nz/new-zealand-visas"},accessibility:{text:"externalLinksAccessibilityText",href:"https://www.immigration.govt.nz/about-us/about-this-site/accessibility/"},privacy:{text:"externalLinksPrivacyText",href:"https://www.immigration.govt.nz/about-us/about-this-site/privacy-statement/"},termsOfUse:{text:"externalLinksTermsOfUseText",href:"https
+
+=== app-root @ 37433
+type:s.d},{type:d.Ix},{type:d.nX},{type:P},{type:v},{type:w}]};E=(0,u.Cg)([(0,n.uAl)({selector:"inz-app-root",template:'
+    <div class="app-container" [attr.data-inz-version]="appVersion">
+      <inz-app-main-nav (onTabChange)="tabChange($event)">
+      <inz-maintenance-banner
+        [beginDate]="bannerConfig.beginDate"
+        [endDate]="bannerConfig.endDate"
+        [bannerHTML]="bannerConfig.bannerHTML"
+        [bannerTitle]="bannerConfig.bannerTitle"
+        [bannerText]="bannerCon
+
+=== router-outlet @ 37980
+nfig.showBanner"
+      ></inz-maintenance-banner>
+        <div class="inz-container">
+          <router-outlet></router-outlet>
+        </div>
+
+        <inz-eta-footer></inz-eta-footer>
+      </inz-app-main-nav>
+    </div>
+  ',styles:[g()]})],E);let Q=class extends d.nU{constructor(e){super(),this._baseService=e}parse(e){if((e=e.toLowerCase()).indexOf(this._baseService.appConfigs.eta.datacomPaymentGateway.failureRedirectIdentifier)>=0){const i=e.lastIndexOf("?"),l=e.indexOf("?");i>0&&i!
+
+=== router-outlet @ 37996
+
+      ></inz-maintenance-banner>
+        <div class="inz-container">
+          <router-outlet></router-outlet>
+        </div>
+
+        <inz-eta-footer></inz-eta-footer>
+      </inz-app-main-nav>
+    </div>
+  ',styles:[g()]})],E);let Q=class extends d.nU{constructor(e){super(),this._baseService=e}parse(e){if((e=e.toLowerCase()).indexOf(this._baseService.appConfigs.eta.datacomPaymentGateway.failureRedirectIdentifier)>=0){const i=e.lastIndexOf("?"),l=e.indexOf("?");i>0&&i!==l&&(e=e.substr
+
+=== Check your NZeTA status @ 39204
+ise.all([t.e(338),t.e(76),t.e(865)]).then(t.bind(t,3865)).then(f=>f.CheckStatusModule),data:{title:"Check your NZeTA status | New Zealand Electronic Travel Authority",description:"If you have requested an NZeTA, you can check your status online here. Have your NZeTA reference number handy, which you can find in your acknowledgement email."}},{path:"**",loadChildren:()=>Promise.resolve().then(t.bind(t,8821)).then(f=>f.NotFoundModule)}];let Z=class{};Z=(0,u.Cg)([(0,n.UQu)({imports:[d.iI.forRoot(fe
+main str tpl 0      <div class="app-container" [attr.data-inz-version]="appVersion">       <inz-app-main-nav (onTabChange)="tabChange($
+main str tpl 1 <div class="footer-container">\r \r   <div class="footer-logo">\r     <a\r       *ngFor="let a of footerLogoLinks"\r    
+main str tpl 2 <mat-sidenav-container class="sidenav-container">\r \r   \x3c!-- mobile view (ham burger menu clicked) --\x3e\r   <mat-s

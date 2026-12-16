@@ -1,0 +1,47 @@
+<div class="inz-eta-application-guidance-component">
+  <inz-locale-toggle [title]="'applicationDetails'">
+  </inz-locale-toggle>
+
+  <div class="inz-style-intro-copy"
+       [innerHTML]="'appInfoServiceGuidanceSub' | translate">
+  </div>
+
+  <div class="flex-container">
+
+    <ng-container *ngFor="let columns of guidance.columns">
+
+      <div>
+        <ng-container *ngFor="let column of toArray(columns)">
+
+          <span class="inz-style-h2-main-section-title" [innerHTML]="column.title | translate"></span>
+          <div class="items-container">
+
+            <ng-container *ngFor="let item of column.items">
+
+              <span *ngIf="item.p || item.b" class="flex-spacer"
+                    [ngClass]="{'bottom-space': item.p}"
+                    [innerHTML]="item.html | translate">
+              </span>
+
+              <span *ngIf="item.alert" class="flex-spacer alert bottom-space">
+                      {{item.title | translate}}
+                <span [innerHTML]="item.html | translate"></span>
+              </span>
+
+              <div *ngIf="item.ul" class="list-item">
+                <div *ngFor="let listItem of item.list" class="inz-style-list">
+                  <span class="bullet" [innerHTML]="item.bullet | translate"></span>
+                  <span class="flex-spacer" [innerHTML]="listItem.html | translate"></span>
+                </div>
+              </div>
+            </ng-container>
+
+          </div>
+
+        </ng-container>
+      </div>
+
+    </ng-container>
+
+  </div>
+</div>

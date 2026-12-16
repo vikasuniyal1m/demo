@@ -1,0 +1,172 @@
+<re-captcha #recaptcha="reCaptcha" 
+            size="invisible" 
+            name="captcha" 
+            required 
+            (resolved)="$event && createDraftAndUploadFaceImage($event, 'Device camera')">
+</re-captcha>
+
+<form>
+    <inz-form-section
+        [showHeader]="false">
+
+        <h3 class="extraBottomPadding"
+            *ngIf="isCameraViewDisplayed || isSelectCameraViewDisplayed"
+            >
+            {{helpText | translate}}
+            
+            <button *ngIf="!showWebcam" (click)="requestWebcamPermission()" class="allow-devices-button">{{pageText.webcamAllowDeviceAccessButton | translate}}</button> </h3>
+
+        <h3 class="extraBottomPadding warning"
+            *ngIf="isCameraViewDisplayed || isSelectCameraViewDisplayed">
+            {{warningText | translate}}
+        </h3>
+
+        <div *ngIf="showAlert">
+
+            <inz-alert [alertType]="showAlertType"
+                       [showAlertTypeText]="false">
+
+                <h3>
+                    <span *ngIf="isError"
+                          [innerHTML]="pageText.photoApiErrorMessageFirstLine | translate"
+                          class="whiteFont">
+                    </span>
+
+                    <ul>
+                        <ng-container *ngFor="let item of showAlertMessage">
+
+                            <li *ngIf="isError">
+                                <span *ngIf="isHttpError(item); else nonHttpError"
+                                    [innerHTML]="item | translate"
+                                    class="whiteFont">
+                                </span>
+                                <ng-template #nonHttpError>
+                                    <span [innerHTML]="item"
+                                        class="whiteFont">
+                                    </span>
+                                </ng-template>
+                            </li>
+                            <span *ngIf="!isError"
+                                  [innerHTML]="item.html | translate"
+                                  class="whiteFont">                                
+                            </span>
+
+                        </ng-container>
+                    </ul>
+                    <span 
+                        *ngIf="isError" 
+                        [innerHTML]="pageText.photoApiErrorMessageLineEnd | translate" 
+                        class="whiteFont">
+                    </span>
+
+                </h3>
+
+            </inz-alert>
+
+        </div>
+
+        <div 
+            *ngIf="isSelectCameraViewDisplayed"
+            class="flex-container wrapper"  
+            style="height: 450px;">
+
+            <inz-select-autocomplete id="qMultiCam"
+                        [label]="pageText.multipleDeviceSelectText | translate"
+                        [readonly]="readonly"
+                        [options]="mediaDeviceOptions"
+                        (selectionChange)="getDeviceId($event.value)">
+            </inz-select-autocomplete>
+        </div>
+
+        <div class="flex-container wrapper" >
+
+            <button (click)="requestWebcamPermission()" *ngIf="isShowPermissionsViewDisplayed" class="allow-devices">
+                <i class="inz-lock-icon"></i>
+                <h3 class="allow-device-text">{{pageText.webcamAllowDeviceAccess | translate}}</h3>
+            </button>
+            
+            <div *ngIf="showWebcam && useWebcam">  
+                <div *ngIf="isCameraViewDisplayed" class="oval"></div>                 
+                <webcam    
+                    [hidden]="!isCameraViewDisplayed"      
+                    [width]="camWidth" 
+                    [height]="camHeight"                    
+                    [imageQuality]="1"
+                    [trigger]="triggerObservable"                    
+                    [allowCameraSwitch]="false"
+                    [switchCamera]="nextWebcamObservable"
+                    [videoOptions]="videoOptions" 
+                    (initError)="handleInitError($event)"
+                    (imageCapture)="handleImage($event)">
+                </webcam>               
+            </div>
+        </div>
+
+        <div *ngIf="isShowPhotoViewDisplayed">                
+            <inz-eta-show-photo 
+                [imageUrl]="sanitizedImageUrl">
+            </inz-eta-show-photo>
+        </div>
+
+        
+        <inz-eta-exemption-notification class="u-margin-top-30" *ngIf="showExemptionButton && isDeviceCameraSelected" [text]="pageText.exemptionInfoText | translate"></inz-eta-exemption-notification>
+
+        <div class="uploadFooter">
+            <button 
+                *ngIf="showChangeCameraButton && !isShowPermissionsViewDisplayed"
+                id="btn-photo-capture-change-camera"
+                (click)="changeCamera($event.value)"
+                class="inz-style-button-secondary"
+                mat-raised-button>
+                {{pageText.webcamChangeCamera | translate}}
+            </button>
+            <button 
+                *ngIf="showSelectCameraButton"
+                id="btn-photo-capture-select-camera"
+                (click)="selectCamera()"
+                [disabled]="isSelectCameraButtonDisabled"
+                mat-raised-button
+                color="accent">
+                {{pageText.webcamSelectCamera | translate}}
+            </button>
+
+            <button 
+                *ngIf="showTakeAnotherSnapshotButton"
+                id="btn-photo-upload-another"
+                (click)="retakeSnapshot()"
+                class="inz-style-button-secondary"                
+                mat-raised-button>
+                {{pageText.webcamTakeAnotherPhoto | translate}}
+            </button>            
+            <button
+                *ngIf="showTakeSnapshotButton && showWebcam && isCameraViewDisplayed"
+                id="btn-photo-upload"
+                (click)="takeSnapshot($event)"
+                mat-raised-button
+                class="inz-style-button-primary"
+                color="accent">
+                {{pageText.webcamTakeYourPhoto | translate}}
+            </button>
+            
+            <button 
+                *ngIf="showSubmitButton"
+                id="btn-photo-review"                
+                (click)="onNextScreenClick($event)" 
+                mat-raised-button 
+                color="accent"
+                class="inz-style-button-primary">
+                {{ pageText.reviewAndConfirmButton | translate }}
+            </button>
+            <button 
+                *ngIf="showExemptionButton"
+                id="btn-photo-exempt"
+                (click)="onPhotoExemptClick($event)" 
+                mat-raised-button 
+                color="accent"
+                class="inz-style-button-primary">
+                {{ pageText.requestExemptionButton | translate }}
+            </button>
+        </div>
+        
+    </inz-form-section>
+</form>

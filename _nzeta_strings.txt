@@ -1,0 +1,396 @@
+﻿
+==== 865.js 10003 ====
+;e.r(m),e.d(m,{CheckStatusModule:()=>f});var c=e(1635),l=e(4438),u=e(177),C=e(8982),x=e(3631);var d,s,b=e(5594),D=e.n(b),I=e(4549),i=e(8900),F=e(1610),z=e(2935),A=e(585);(s=d||(d={})).qEtaHolder=
+---
+,s.btnCheckAnother=
+---
+;let h=class extends F.m{constructor(){super(...arguments),this._resultData=null,this._datePipe=new u.vh(
+---
+)),n.qPassportExpiryDate&&(n.qPassportExpiryDate=this._datePipe.transform(n.qPassportExpiryDate,
+---
+)),this.services.busyService.show();const L={etaReferenceNumber:n.qEtaNumber||null,citizenship:(n.qCitizenship||
+---
+Invalid (Withdrawn)
+---
+Invalid (Replaced)
+---
+,this.etaSearchComponent,this.biographicSearchComponent];for(const r of t){if(!r)continue;let a;if(
+---
+).localeCompare(t.etaExpiryDate||
+---
+>\r
+  <div class=
+---
+>\r
+\r
+    <div class=
+---
+>\r
+      <inz-locale-toggle *ngIf=
+---
+i18nStrings.getItem(\'etaCheckStatusGuidance\').title
+---
+>\r
+      </inz-locale-toggle>\r
+\r
+      <div class=
+---
+\r
+          [innerHTML]=
+---
+>\r
+      </div>\r
+    </div>\r
+\r
+    <div *ngIf=
+---
+>\r
+      <inz-alert [alertType]=
+---
+>\r
+        <h3>{{apiErrorMessage | translate}}</h3>\r
+      </inz-alert>\r
+    </div>\r
+    <ng-template [ngIf]=
+---
+resultData && showNotFound
+---
+resultData === null || (resultData && showNotFound)
+---
+>\r
+        <inz-radio-group [label]=
+---
+\r
+                         [options]=
+---
+\r
+                         [readonly]=
+---
+\r
+                         [controlNamePrefix]=
+---
+\r
+                         [id]=
+---
+\r
+                         [inputModel]=
+---
+\r
+                         (inputModelChange)=
+---
+\r
+                         [required]=
+---
+\r
+                         [showError]=
+---
+\r
+                         [errorMessage]=
+---
+\r
+                         [helpText]=
+---
+>\r
+        </inz-radio-group>\r
+      </inz-form-section> \x3c!-- // end of main-question --\x3e\r
+\r
+\r
+      <inz-eta-search #etaSearch *ngIf=
+---
+ [showValidationErrors]=
+---
+>\r
+      </inz-eta-search> \x3c!-- // end of eta-search --\x3e\r
+\r
+      <inz-biographic-search #biographicSearch *ngIf=
+---
+>\r
+      </inz-biographic-search> \x3c!-- // end of biographicSearch --\x3e\r
+\r
+\r
+      <inz-eta-application-footer [hideGuidanceText]=
+---
+qEtaHolder !== undefined
+---
+onSearchClick($event)
+---
+resultData && !showNotFound
+---
+></inz-eta-status-result>\r
+\r
+      <inz-eta-application-footer [hideGuidanceText]=
+---
+>\r
+        <button id=
+---
+ mat-raised-button color=
+---
+onCheckAnotherClick($event)
+
+==== 338.js 620210 ====
+;n.d(ae,{g:()=>z});var i=n(1635),t=n(4438),s=n(345),Y=n(8018);const S=[
+---
+);const Q=this.getInitialLang();this.setLanguage(Q,!1),(0,t.QZP)(()=>{const v=this.currentLang();document.documentElement.lang=v})}get languages(){return[...S]}setLanguage(b,j=!0){S.includes(b)||(b=
+---
+];for(const Q of j){if(S.includes(Q))return Q;const v=Q.split(
+---
+)[0],B=S.find(p=>p===v);if(B)return B}return
+---
+;n.d(ae,{N:()=>s});var i=n(9417),t=n(3897);class s{static#e=this._startsWith=i.k0.pattern(
+---
+);static#i=this._passportNumber=i.k0.pattern(
+---
+);static#a=this._placeOfBirth=i.k0.pattern(
+---
+){return q=>{const z=i.k0.required(q);return null===z?null:{validationRule:S,innerResult:z}}}static startsWith(){return S=>{const q=s._startsWith(S);return null===q?null:{validationRule:
+---
+,innerResult:q}}}static containsOnly(){return S=>{const q=s._containsOnly(S);return null===q?null:{validationRule:
+---
+,innerResult:q}}}static passportNumber(){return S=>{const q=s._passportNumber(S);return null===q?null:{validationRule:
+---
+,innerResult:q}}}static nationalIdentitytNumber(){return S=>{const q=s._nationalIdentityNumber(S);return null===q?null:{validationRule:
+---
+,innerResult:q}}}static dayOfBirthOnOrBeforeToday(S=
+---
+){return q=>{const z=this._utils.getValue(q,
+---
+);if(z){const I=new Date(z);if(this._dateDiffDays(I,t.D.today)>0)return{validationRule:S,dayOfBirth:I}}return null}}static ageLessThanLimit(S,q,z=
+---
+){return I=>{const b=I.get(S);if(0!==Object.keys(b.errors??{}).length)return null;const j=this._utils.getValue(b,
+---
+);if(j){const Q=new Date(j);if(this._dateDiffYears(t.D.today,Q)>=q)return b.setErrors({validationRule:z}),{validationRule:z}}return this.removeError(b,{key:
+---
+,value:z}),null}}static placeOfBirth(){return S=>{const q=s._placeOfBirth(S);return null===q?null:{validationRule:
+---
+,innerResult:q}}}static emailMatch(S,q){return z=>{const I={validationRule:
+---
+},b=z.get(S),j=z.get(q);return j.errors&&
+---
+,value:I.validationRule}),null)}}static emailValidator(){return S=>{const q=i.k0.email(S),z=this._utils.getValue(S,
+---
+}}}else if(z&&-1!==z.indexOf(
+---
+}};return null===q?null:{validationRule:
+---
+,innerResult:q}}}static maxLength(S){const q=i.k0.maxLength(S);return z=>{const I=q(z);return null===I?null:{validationRule:
+---
+,innerResult:I,args:[S]}}}static removeError(S,q){const z=S.errors;let I=q;if(z){if(
+---
+==typeof q&&(I=q.key,!z[q.key]||z[q.key]!==q.value))return;delete z[I],Object.keys(z).length?S.setErrors(z):S.setErrors(null)}}}},2338:(K,ae,n)=>{
+---
+;n.d(ae,{b:()=>gt});var i=n(1635),t=n(4438),s=n(177),Y=n(928);var j,Q,le,q=n(3836),z=n.n(q),I=n(8900),b=n(1610);(le=Q||(Q={})).breadcrumb_appInfo=
+---
+{\'selected\': isSelected(bc.id), \'disabled\': !isCompleted(bc.id)}
+---
+(bc[\'toolTip\'] || bc.text) | translate
+---
+!isDevice || isSelected(bc.id)
+---
+bc.text | translate
+---
+isCompleted(bc.id) ? 0 : -1
+---
+\r
+       (click)=
+---
+\r
+       (keyup)=
+---
+      \r
+       *ngFor=
+---
+>\r
+    <span class=
+---
+>{{i+1}}</span>\r
+    <span class=
+---
+\'appInfoServiceGuidanceSub\' | translate
+---
+>\r
+\r
+    <ng-container *ngFor=
+---
+>\r
+\r
+      <div>\r
+        <ng-container *ngFor=
+---
+>\r
+\r
+          <span class=
+---
+column.title | translate
+---
+let item of column.items
+---
+item.p || item.b
+---
+\r
+                    [ngClass]=
+---
+\r
+                    [innerHTML]=
+---
+>\r
+              </span>\r
+\r
+              <span *ngIf=
+---
+flex-spacer alert bottom-space
+---
+item.html | translate
+---
+>\r
+                <div *ngFor=
+---
+>\r
+                  <span class=
+---
+item.bullet | translate
+---
+listItem.html | translate
+---
+></div>\r
+  <div class=
+---
+>\r
+      <span [ngClass]=
+---
+)}get reviewGuidanceText(){return this._appService.get(Le.D,
+---
+,template:'<div class=
+---
+>\r
+  <inz-locale-toggle [title]=
+---
+ [isSecondaryPage]=
+---
+>\r
+  </inz-locale-toggle>\r
+\r
+  <div class=
+---
+reviewGuidanceText | translate
+---
+let item of result
+---
+>\r
+    <div class=
+---
+>{{labels.referenceNumber | translate}}</div>\r
+    <div class=
+---
+>{{item.etaReferenceNumber}}</div>\r
+    <div class=
+---
+>{{labels.status | translate}}</div>\r
+    <div class=
+---
+>{{item.etaStatus}}</div>\r
+    <div *ngIf=
+---
+>\r
+      <div class=
+---
+>{{labels.expiryDate | translate}}</div>\r
+      <div class=
+---
+>{{item.etaExpiryDate}}</div>\r
+    </div>\r
+    <div *ngIf=
+---
+>{{labels.conditions | translate}}</div>\r
+      <div class=
+---
+col-header label
+---
+col-content label
+---
+>
+      <div class=
+---
+></div>
+      <h4 class=
+---
+></h4>
+    </div>
+  ',styles:[C()]})],Z);var pe=n(766),Te=n.n(pe);let De=class{static#e=this.propDecorators={imageUrl:[{type:t.pde}]}};De=(0,i.Cg)([(0,t.uAl)({selector:
+---
+>    \r
+    <img [src]=
+---
+ [class.hasPageTitle]=
+---
+>
+        <div class=
+---
+>
+          <span class=
+---
+ [class.active]=
+
+==== common.js 7116 ====
+init() need to be called once.
+---
++(new Date).getTime(),d=r+(void 0===s.forceCache||s.forceCache?c:
+---
+);return s.options?(this._baseApiProviders.loggerService.trace(`HTTP-GET (OPTIONS): ${d}`,s.options),this._baseApiProviders.http.get(d,s.options)):(this._baseApiProviders.loggerService.trace(`HTTP-GET: ${d}`,
+---
+),this._baseApiProviders.http.get(d))}sendAs(a,s,r,c,...d){if(!this._api)throw new Error(
+---
+);if(null==r){const m={description:
+---
+,value:s,debuggerInfo:r,args:d};return this._baseApiProviders.loggerService.apiError(s,
+---
+;e.d(p,{Q:()=>o});var _=e(1635),l=e(4438),i=e(5382),n=e(7647);let o=class{constructor(t){this._baseApi=new i.SQ(t,
+---
+)}packages(t){return this._baseApi.sendAs(
+---
+,this._baseApi.api.packages,t)}retrieve(t,h){return this._baseApi.forceGet(this._baseApi.api.retrieve,{options:h,args:[t.id]}).pipe((0,n.u)())}calculateFees(t){return this._baseApi.sendAs(
+---
+,this._baseApi.api.calculateFees,t).pipe((0,n.u)())}submit(t){return this._baseApi.sendAs(
+---
+,this._baseApi.api.submit,t).pipe((0,n.u)())}createDraft(t){return this._baseApi.sendAs(
+---
+,this._baseApi.api.createDraft,t)}uploadFaceImage(t,h,P,v){return this._baseApi.sendAs(
+---
+,this._baseApi.api.verifyFaceImage,h,void 0,t)}static#e=this.ctorParameters=()=>[{type:i.mp}]};o=(0,_.Cg)([(0,l._qm)({providedIn:
+---
+;e.d(p,{u:()=>o});var _=e(1635),l=e(4438),i=e(5382),n=e(7647);let o=class{constructor(t){this._baseApi=new i.SQ(t,
+---
+)}initialise(t){return this._baseApi.sendAs(
+---
+,this._baseApi.api.initialise,t).pipe((0,n.u)())}regenerateOneTimePassword(t){return this._baseApi.sendAs(
+---
+,positionStrategy:this.overlay.position().global().centerHorizontally().centerVertically()});return s.addPanelClass(
+---
+>\r
+  </inz-locale-toggle>\r
+\r
+  <div class=
+---
+>\r
+    <div class=
+---
+>\r
+      <div class=
+---
+pageText.requestForEta.text1 | translate
+---
+pageText.requestForEta.text2 | translate
+---
+></div>\r
+    </div>\r
+  </div>\r
+\r
+  <div class=
+---
+>\r
+    <span class=
+---
+pageText.whatHappensNext.title | translate
+---
+pageText.whatHappensNext.text1 | translate
+---
+pageText.whatHappensNext.text2 | translate

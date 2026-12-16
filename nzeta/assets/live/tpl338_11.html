@@ -1,0 +1,219 @@
+<form [formGroup]="formGroup">
+  <inz-form-section
+    [text]="FIELD.passportDetails"
+    [canEdit]="canEdit"
+    [readonly]="readonly"
+    (onEdit)="onEditClick($event)"
+    (onCancel)="onCancelClick($event)"
+    (onSave)="onSaveClick($event)"
+  >
+    <div>
+      <div class="travellerPhoto" *ngIf="readonly">
+        <img [src]="getImageUrl" class="user-image" alt="user image" />
+
+        <button type='button' id="btn-photo-change" (click)="navigateToTravellerPhoto()">
+          {{FIELD.changePhotoLinkText | translate}}
+        </button>
+      </div>
+
+      <div
+        *ngIf="readonly && this.services.captureDataService.faceImageExemption"
+        class="exemptReason"
+      >
+        <span class="label">{{
+          FIELD.exemptPhotoText | translate
+        }}</span
+        ><br />
+        <span class="u-font-size-16">{{
+          this.services.captureDataService.faceImageExemptionReason
+        }}</span>
+      </div>
+
+      <inz-text-input
+        [label]="formFields[FIELD.qPassportSurname].text"
+        [readonly]="readonly"
+        [id]="FIELD.qPassportSurname"
+        [inputModel]="getFormValue(FIELD.qPassportSurname)"
+        [maxLength]="formFields[FIELD.qPassportSurname].maxLength"
+        (inputModelChange)="onUpdateFormValue(FIELD.qPassportSurname, $event)"
+        [required]="formFields[FIELD.qPassportSurname].required"
+        [showError]="shouldShowValidationError(FIELD.qPassportSurname)"
+        [errorMessage]="getValidationRuleHint(FIELD.qPassportSurname)"
+        [helpText]="formFields[FIELD.qPassportSurname].helpText"
+      >
+      </inz-text-input>
+
+      <inz-text-input
+        [label]="formFields[FIELD.qPassportGivenName].text"
+        [readonly]="readonly"
+        [id]="FIELD.qPassportGivenName"
+        [inputModel]="getFormValue(FIELD.qPassportGivenName)"
+        (inputModelBlur)="onUpdateFormValue(FIELD.qPassportGivenName, $event)"
+        [required]="formFields[FIELD.qPassportGivenName].required"
+        [maxLength]="formFields[FIELD.qPassportGivenName].maxLength"
+        [showError]="shouldShowValidationError(FIELD.qPassportGivenName)"
+        [errorMessage]="getValidationRuleHint(FIELD.qPassportGivenName)"
+        [helpText]="formFields[FIELD.qPassportGivenName].helpText"
+        [showWiderTooltip]="true"
+        changeDetection="onblur"
+      >
+        <div *ngIf="showMiddleNameBanner" class="input-content">
+          <inz-alert [alertType]="alertType.alert" [showAlertTypeText]="false">
+            {{ FIELD.middleNameWarning | translate }}
+          </inz-alert>
+        </div>
+      </inz-text-input>
+
+      <div class="container-padding-bottom">
+        <inz-radio-group
+          [label]="formFields[FIELD.qOtherNames].text"
+          [options]="defaultRadioOptions"
+          [id]="FIELD.qOtherNames"
+          [controlNamePrefix]="FIELD.qOtherNames"
+          [inputModel]="getFormValue(FIELD.qOtherNames)"
+          (inputModelChange)="onUpdateFormValue(FIELD.qOtherNames, $event)"
+          [required]="formFields[FIELD.qOtherNames].required"
+          [readonly]="readonly"
+          [paddingBottom]="true"
+          [showError]="shouldShowValidationError(FIELD.qOtherNames)"
+          [errorMessage]="getValidationRuleHint(FIELD.qOtherNames)"
+          [helpText]="formFields[FIELD.qOtherNames].helpText"
+        >
+        </inz-radio-group>
+      </div>
+      <div
+        class="container-padding-bottom"
+        *ngIf="getFormValue(FIELD.qOtherNames)"
+      >
+        <inz-eta-other-names
+          id="{{ FIELD.qOtherNames }}-container"
+          [readonly]="readonly"
+          [formData]="formData?.otherNames"
+          [maxOtherNames]="maxOtherNames"
+          (onRemoveOtherName)="onRemoveOtherName($event)"
+          (onOtherNamesValueChanged)="onOtherNamesChanged($event)"
+          [showValidationErrors]="showValidationErrors"
+        >
+        </inz-eta-other-names>
+      </div>
+
+      <div class="container-padding-bottom">
+        <inz-radio-group
+          [label]="formFields[FIELD.qGender].text"
+          [options]="genderOptions"
+          [id]="FIELD.qGender"
+          [controlNamePrefix]="FIELD.qGender"
+          [inputModel]="getFormValue(FIELD.qGender)"
+          (inputModelChange)="updateFormValue(FIELD.qGender, $event)"
+          [readonly]="readonly"
+          [paddingBottom]="true"
+          [required]="formFields[FIELD.qGender].required"
+          [showError]="shouldShowValidationError(FIELD.qGender)"
+          [errorMessage]="getValidationRuleHint(FIELD.qGender)"
+          [helpText]="formFields[FIELD.qGender].helpText"
+        >
+        </inz-radio-group>
+      </div>
+
+      <inz-date-picker
+        [readonly]="readonly"
+        [label]="formFields[FIELD.qDOB].text"
+        [id]="FIELD.qDOB"
+        [controlNamePrefix]="FIELD.qDOB"
+        [dateType]="dateType.dateOfBirth"
+        [inputModel]="getFormValue(FIELD.qDOB)"
+        (inputModelChange)="onUpdateFormValue(FIELD.qDOB, $event)"
+        [required]="formFields[FIELD.qDOB].required"
+        [showError]="shouldShowValidationError(FIELD.qDOB)"
+        [errorMessage]="getValidationRuleHint(FIELD.qDOB)"
+        [helpText]="formFields[FIELD.qDOB].helpText"
+        [validationSettings]="fieldValidationSettings[FIELD.qDOB]">
+      </inz-date-picker>
+    
+      <div *ngIf="showPendingEtaBanner" class="readonly-content">
+        <inz-alert [alertType]="alertType.warning" [showAlertTypeText]="true">
+          {{pendingEtaBannerMessage}}
+        </inz-alert>
+      </div>
+
+      <div *ngIf="showIssuedEtaBanner" class="readonly-content">
+        <inz-alert [alertType]="alertType.warning" [showAlertTypeText]="true">
+          {{issuedEtaBannerMessage}}
+        </inz-alert>
+      </div>
+
+      <inz-text-input
+        [label]="formFields[FIELD.qPlaceOfBirth].text"
+        [readonly]="readonly"
+        [id]="FIELD.qPlaceOfBirth"
+        [inputModel]="getFormValue(FIELD.qPlaceOfBirth)"
+        (inputModelChange)="updateFormValue(FIELD.qPlaceOfBirth, $event)"
+        [required]="formFields[FIELD.qPlaceOfBirth].required"
+        [maxLength]="formFields[FIELD.qPlaceOfBirth].maxLength"
+        [showError]="shouldShowValidationError(FIELD.qPlaceOfBirth)"
+        [errorMessage]="getValidationRuleHint(FIELD.qPlaceOfBirth)"
+        [helpText]="formFields[FIELD.qPlaceOfBirth].helpText"
+      >
+      </inz-text-input>
+
+      <inz-select-autocomplete
+        [id]="FIELD.qCountryOfBirth"
+        [label]="formFields[FIELD.qCountryOfBirth].text"
+        [readonly]="readonly"
+        [options]="countryOfBirthCountryList"
+        [value]="getFormValue(FIELD.qCountryOfBirth)"
+        (selectionChange)="updateFormValue(FIELD.qCountryOfBirth, $event.value)"
+        [required]="formFields[FIELD.qCountryOfBirth].required"
+        [showError]="shouldShowValidationError(FIELD.qCountryOfBirth)"
+        [errorMessage]="getValidationRuleHint(FIELD.qCountryOfBirth)"
+        [helpText]="formFields[FIELD.qCountryOfBirth].helpText"
+      >
+      </inz-select-autocomplete>
+
+      <inz-text-input
+        *ngIf="nationalIdExists"
+        [label]="formFields[FIELD.qNationalID].text"
+        [readonly]="readonly"
+        [id]="FIELD.qNationalID"
+        [inputModel]="getFormValue(FIELD.qNationalID)"
+        [maxLength]="formFields[FIELD.qNationalID].maxLength"
+        (inputModelChange)="updateFormValue(FIELD.qNationalID, $event)"
+        [showError]="shouldShowValidationError(FIELD.qNationalID)"
+        [errorMessage]="getValidationRuleHint(FIELD.qNationalID)"
+        [helpText]="formFields[FIELD.qNationalID].helpText"
+      >
+      </inz-text-input>
+
+      <inz-text-input
+        [label]="formFields[FIELD.qEmailAddress].text"
+        [readonly]="readonly"
+        [id]="FIELD.qEmailAddress"
+        [inputModel]="getFormValue(FIELD.qEmailAddress)"
+        (inputModelChange)="updateFormValue(FIELD.qEmailAddress, $event)"
+        [maxLength]="formFields[FIELD.qEmailAddress].maxLength"
+        [required]="formFields[FIELD.qEmailAddress].required"
+        [showError]="shouldShowValidationError(FIELD.qEmailAddress)"
+        [errorMessage]="getValidationRuleHint(FIELD.qEmailAddress)"
+        [helpText]="formFields[FIELD.qEmailAddress].helpText"
+      >
+      </inz-text-input>
+
+      <inz-text-input
+        [label]="formFields[FIELD.qConfirmEmailAddress].text"
+        [readonly]="readonly"
+        [id]="FIELD.qConfirmEmailAddress"
+        [inputModel]="getFormValue(FIELD.qConfirmEmailAddress)"
+        (inputModelChange)="updateFormValue(FIELD.qConfirmEmailAddress, $event)"
+        [maxLength]="formFields[FIELD.qConfirmEmailAddress].maxLength"
+        [required]="formFields[FIELD.qConfirmEmailAddress].required"
+        [showError]="shouldShowValidationError(FIELD.qConfirmEmailAddress)"
+        [errorMessage]="getValidationRuleHint(FIELD.qConfirmEmailAddress)"
+        [allowRightClick]="false"
+        [allowPaste]="false"
+      >
+      </inz-text-input>
+    </div>
+
+    <ng-content></ng-content>
+  </inz-form-section>
+</form>

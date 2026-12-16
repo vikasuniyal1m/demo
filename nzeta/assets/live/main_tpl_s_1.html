@@ -1,0 +1,32 @@
+<div class="footer-container">\r
+\r
+  <div class="footer-logo">\r
+    <a\r
+      *ngFor="let a of footerLogoLinks"\r
+      target="_blank"\r
+      rel="noopener noreferrer"\r
+      class="logo"\r
+      [ngClass]="a.css"\r
+      [attr.id]="a.id"\r
+      [attr.href]="a.href">\r
+      <img\r
+        [attr.src]="'/assets/images/' + a.src"\r
+        [attr.alt]="a.alt"\r
+        [attr.width]="a.width"\r
+        [attr.height]="a.height" />\r
+    </a>\r
+  </div>\r
+\r
+  <div class="footer-link">\r
+    <div *ngFor="let a of footerLinks">\r
+      <a target="_blank"\r
+        [attr.id]="a.id"\r
+        [attr.href]="a.href">\r
+        {{a.text | translate}}\r
+      </a>\r
+    </div>\r
+\r
+    <span class="spacer"></span>\r
+    <div><span id="cur-year">\xa9 {{currentYear}} {{inzLogo.text | translate}}</span><span id="app-version" *ngIf="showVersion">&nbsp;({{version}})</span></div>\r
+  </div>\r
+</div>\r

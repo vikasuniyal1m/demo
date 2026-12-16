@@ -1,0 +1,23 @@
+<div class="inz-eta-other-names">
+  <inz-eta-other-name
+    [readonly]="readonly"
+    [formData]="otherName"
+    [controlIdSuffix]="getOtherNameIndex(otherName)"
+    (onRemoveButton)="removeName($event, otherName)"
+    (onFormValueChanged)="onOtherNameValueChange($event)"
+    *ngFor="let otherName of currData"
+    [showValidationErrors]="showValidationErrors">
+  </inz-eta-other-name>
+
+  <ng-template [ngIf]="!readonly">
+    <button
+            *ngIf="!readonly"
+            mat-raised-button
+            [id]="FIELD.addOtherNames"
+            color="primary"
+            [disabled]="isAddAnotherNameDisabled"
+            (click)="addAnotherName($event)">
+      {{ FIELD.addOtherNames | translate }}
+    </button>
+  </ng-template>
+</div>

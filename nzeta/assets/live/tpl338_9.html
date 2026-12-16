@@ -1,0 +1,55 @@
+<form [formGroup]="formGroup" class="inz-eta-other-name">
+
+  <div class="inz-eta-other-name-header">
+    <h3 class="inz-eta-other-name-title inz-style-h3-sub-section-title">{{title}}</h3>
+    <span class="flex-spacer"></span>
+    <button
+          *ngIf="!readonly"
+          mat-icon-button
+          color="primary"
+          [attr.id]="'removeOtherName_'+controlIdSuffix"
+          (click)="removeOtherName($event)"
+          [matTooltip]="FIELD.removeOtherNames | translate">
+      <mat-icon>cancel</mat-icon>
+    </button>
+  </div>
+
+  <div class="inz-eta-other-name-content">
+    <inz-text-input [label]="formFields[FIELD.qOtherSurname].text"
+                    [readonly]="readonly"
+                    [attr.id]="'qOtherSurname_'+controlIdSuffix"
+                    [inputModel]="getFormValue(FIELD.qOtherSurname)"
+                    [maxLength]="formFields[FIELD.qOtherSurname].maxLength"
+                    (inputModelChange)="updateFormValue(FIELD.qOtherSurname, $event)"
+                    [required]="formFields[FIELD.qOtherSurname].required"
+                    [showError]="shouldShowValidationError(FIELD.qOtherSurname)"
+                    [errorMessage]="getValidationRuleHint(FIELD.qOtherSurname)"
+                    [injectNativeElementInto]="formGroup.get(FIELD.qOtherSurname)"
+                    [helpText]="formFields[FIELD.qOtherSurname].helpText">
+    </inz-text-input>
+
+    <inz-text-input [label]="formFields[FIELD.qOtherGivenName].text"
+                    [readonly]="readonly"
+                    [attr.id]="'qOtherGivenName_'+controlIdSuffix"
+                    [maxLength]="formFields[FIELD.qOtherGivenName].maxLength"
+                    [inputModel]="getFormValue(FIELD.qOtherGivenName)"
+                    (inputModelChange)="updateFormValue(FIELD.qOtherGivenName, $event)"
+                    [required]="formFields[FIELD.qOtherGivenName].required"
+                    [showError]="shouldShowValidationError(FIELD.qOtherGivenName)"
+                    [errorMessage]="getValidationRuleHint(FIELD.qOtherGivenName)"
+                    [injectNativeElementInto]="formGroup.get(FIELD.qOtherGivenName)"
+                    [helpText]="formFields[FIELD.qOtherGivenName].helpText">
+    </inz-text-input>
+
+    <button
+            *ngIf="!readonly"
+            mat-icon-button
+            color="primary"
+            [attr.id]="'removeOtherName_'+controlIdSuffix"
+            (click)="removeOtherName($event)"
+            [matTooltip]="FIELD.removeOtherNames | translate">
+      <mat-icon>cancel</mat-icon>
+    </button>
+  </div>
+
+</form>

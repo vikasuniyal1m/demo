@@ -1,0 +1,41 @@
+<form [formGroup]="formGroup">
+  <inz-form-section [showHeader]="false">
+
+    <inz-text-input [id]="FIELD.qEtaNumber"
+                    [label]="formFields[FIELD.qEtaNumber].text"
+                    [required]="formFields[FIELD.qEtaNumber].required"
+                    [maxLength]="formFields[FIELD.qEtaNumber].maxLength"
+                    [inputModel]="getFormValue(FIELD.qEtaNumber)"
+                    (inputModelChange)="updateFormValue(FIELD.qEtaNumber, $event, false)"
+                    [showError]="shouldShowValidationError(FIELD.qEtaNumber)"
+                    [errorMessage]="getValidationRuleHint(FIELD.qEtaNumber)"
+                    [helpText]="formFields[FIELD.qEtaNumber].helpText">
+    </inz-text-input>
+
+
+    <inz-text-input [id]="FIELD.qPassportNumber"
+                    [label]="formFields[FIELD.qPassportNumber].text"
+                    [readonly]="readonly"
+                    [required]="formFields[FIELD.qPassportNumber].required"
+                    [maxLength]="formFields[FIELD.qPassportNumber].maxLength"
+                    [inputModel]="getFormValue(FIELD.qPassportNumber)"
+                    (inputModelChange)="updateFormValue(FIELD.qPassportNumber, $event, false)"
+                    [showError]="shouldShowValidationError(FIELD.qPassportNumber)"
+                    [errorMessage]="getValidationRuleHint(FIELD.qPassportNumber)"
+                    [helpText]="formFields[FIELD.qPassportNumber].helpText">
+    </inz-text-input>
+
+    <inz-select-autocomplete [id]="FIELD.qCitizenship"
+                [label]="formFields[FIELD.qCitizenship].text"
+                [readonly]="readonly"
+                [required]="formFields[FIELD.qCitizenship].required"
+                [options]="passportNationalityList"
+                [value]="getFormValue(FIELD.qCitizenship)"
+                (selectionChange)="updateFormValue(FIELD.qCitizenship, $event.value, false)"
+                [showError]="shouldShowValidationError(FIELD.qCitizenship)"
+                [errorMessage]="getValidationRuleHint(FIELD.qCitizenship)"
+                [helpText]="formFields[FIELD.qCitizenship].helpText">
+    </inz-select-autocomplete>
+
+  </inz-form-section>
+</form>

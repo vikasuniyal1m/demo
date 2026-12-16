@@ -1,0 +1,54 @@
+<form [formGroup]="formGroup">
+  <inz-form-section [showHeader]="false">
+
+    <inz-text-input [id]="FIELD.qPassportNumber"
+                    [label]="formFields[FIELD.qPassportNumber].text"
+                    [required]="formFields[FIELD.qPassportNumber].required"
+                    [maxLength]="formFields[FIELD.qPassportNumber].maxLength"
+                    [inputModel]="getFormValue(FIELD.qPassportNumber)"
+                    (inputModelChange)="updateFormValue(FIELD.qPassportNumber, $event, false)"
+                    [showError]="shouldShowValidationError(FIELD.qPassportNumber)"
+                    [errorMessage]="getValidationRuleHint(FIELD.qPassportNumber)"
+                    [helpText]="formFields[FIELD.qPassportNumber].helpText">
+    </inz-text-input>
+
+    <inz-select-autocomplete [id]="FIELD.qCitizenship"
+                [label]="formFields[FIELD.qCitizenship].text"
+                [readonly]="readonly"
+                [required]="formFields[FIELD.qCitizenship].required"
+                [options]="passportNationalityList"
+                [value]="getFormValue(FIELD.qCitizenship)"
+                (selectionChange)="updateFormValue(FIELD.qCitizenship, $event.value, false)"
+                [showError]="shouldShowValidationError(FIELD.qCitizenship)"
+                [errorMessage]="getValidationRuleHint(FIELD.qCitizenship)"
+                [helpText]="formFields[FIELD.qCitizenship].helpText">
+    </inz-select-autocomplete>
+
+    <inz-date-picker [id]="FIELD.qPassportExpiryDate"
+                     [readonly]="readonly"
+                     [controlNamePrefix]="FIELD.qPassportExpiryDate"
+                     [dateType]="dateType.passportExpiry"
+                     [required]="formFields[FIELD.qPassportExpiryDate].required"
+                     [label]="formFields[FIELD.qPassportExpiryDate].text"
+                     [inputModel]="getFormValue(FIELD.qPassportExpiryDate)"
+                     (inputModelChange)="updateFormValue(FIELD.qPassportExpiryDate, $event, false)"
+                     [showError]="shouldShowValidationError(FIELD.qPassportExpiryDate)"
+                     [errorMessage]="getValidationRuleHint(FIELD.qPassportExpiryDate)"
+                     [helpText]="formFields[FIELD.qPassportExpiryDate].helpText">
+    </inz-date-picker>
+
+    <inz-date-picker [readonly]="readonly"
+                     [label]="formFields[FIELD.qDOB].text"
+                     [id]="FIELD.qDOB"
+                     [controlNamePrefix]="FIELD.qDOB"
+                     [dateType]="dateType.dateOfBirth"
+                     [inputModel]="getFormValue(FIELD.qDOB)"
+                     (inputModelChange)="updateFormValue(FIELD.qDOB, $event, false)"
+                     [required]="formFields[FIELD.qDOB].required"
+                     [showError]="shouldShowValidationError(FIELD.qDOB)"
+                     [errorMessage]="getValidationRuleHint(FIELD.qDOB)"
+                     [helpText]="formFields[FIELD.qDOB].helpText">
+    </inz-date-picker>
+
+  </inz-form-section>
+</form>

@@ -1,0 +1,42 @@
+
+
+    <ng-template [ngIf]="readonly">
+      <span class="label readonly">{{label | translate}}</span>
+      <span class="readonly span-form-readonly-value">{{readOnlyText}}</span>
+    </ng-template>
+
+    <ng-template [ngIf]="!readonly">
+      <div class="oneLiner">
+        <label [class.required]="required" for="{{uniqueId}}" (click)="onFocusFirstRadio()">{{label | translate}}</label>
+        <inz-tooltip [helpText]="helpText | translate"></inz-tooltip>
+      </div>
+      <div class="oneLiner guidance" *ngIf="!!guidanceMarkdown">
+        <markdown [data]="guidanceMarkdown | translate" />
+      </div>
+      <mat-radio-group
+        [required]="required"
+        [(ngModel)]="inputModel"
+        (ngModelChange)="inputModelChange.emit(inputModel)"
+        [id]="uniqueId"
+        [attr.data-gtm-id] = "gtmId"
+        [class.useButtons]="useButtons">
+        <mat-radio-button
+          [value]="opt.value"
+          [aria-label]="opt.value"
+          [attr.data-id] = "controlNamePrefix +'_option_' + i" 
+          [attr.data-gtm-id] = "gtmId +'_option_' + opt.value"
+          *ngFor="let opt of options;let i = index">
+          <ng-container *ngIf="useButtons; else inlineRadios">
+            <span><markdown [data]="opt.text | translate" /></span>
+            <span *ngIf="opt.explanation" class="explanation"><markdown [data]="opt.explanation | translate" /></span>
+          </ng-container>
+          <ng-template #inlineRadios>
+            <span [innerHTML]="opt.text | translate"></span>
+          </ng-template>
+        </mat-radio-button>
+      </mat-radio-group>
+      <span *ngIf="showError" class="errorMessage">
+        {{errorMessage}}
+      </span>
+    </ng-template>
+  

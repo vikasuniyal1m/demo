@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en" data-critters-container data-local-root="../" data-site-root="../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="index, follow">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Check your NZeTA status | New Zealand Electronic Travel Authority</title>
+  <meta name="description" content="If you have requested an NZeTA, you can check your status online here. Have your NZeTA reference number handy, which you can find in your acknowledgement email.">
+  <link rel="icon" type="image/x-icon" href="../favicon.ico">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" type="text/css" href="../assets/css/fonts.css">
+  <link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.e8ae00aacc2b2faa.css">
+  <link rel="stylesheet" href="../nzeta-live-shell.css?v=25">
+  <link rel="stylesheet" href="../nzeta-request.css">
+  <link rel="stylesheet" href="../nzeta-checkstatus-page.css?v=17">
+  <link rel="stylesheet" href="../nzeta-body.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+</head>
+<body data-nzeta-section="check" class="nzeta-live-chrome">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <div class="busy-overlay" id="busy" hidden>
+    <div class="busy-spinner" role="status" aria-label="Loading"></div>
+  </div>
+
+  <inz-app-root ng-version="17.3.12">
+  <div class="app-container" data-inz-version="20260630.2">
+    <inz-app-main-nav>
+      <mat-sidenav-container class="mat-drawer-container mat-sidenav-container sidenav-container">
+        <mat-sidenav-content class="mat-drawer-content mat-sidenav-content">
+          <mat-toolbar color="primary" class="mat-toolbar mat-primary mat-toolbar-single-row nzeta-toolbar">
+            <div class="logo-container">
+              <a class="inz-logo" target="_blank" rel="noopener noreferrer" href="https://www.immigration.govt.nz/new-zealand-visas" aria-label="Immigration New Zealand">externalLinksInzLogoText</a>
+            </div>
+            <div class="top-links">
+              <div class="top-links-upper">
+                <span class="spacer"></span>
+                <div class="top-links-right"></div>
+                <span class="empty-spacer"></span>
+              </div>
+              <div class="top-links-lower inkVisible">
+                <mat-tab-group class="mat-mdc-tab-group mat-mdc-tab-group-stretch-tabs mat-primary" style="--mat-tab-animation-duration: 500ms;">
+                  <mat-tab-header class="mat-mdc-tab-header">
+                    <button aria-hidden="true" type="button" tabindex="-1" class="mat-mdc-tab-header-pagination mat-mdc-tab-header-pagination-before mat-mdc-tab-header-pagination-disabled" disabled>
+                      <div class="mat-mdc-tab-header-pagination-chevron"></div>
+                    </button>
+                    <div class="mat-mdc-tab-label-container">
+                      <div role="tablist" class="mat-mdc-tab-list" style="transform: translateX(0px);">
+                        <div class="mat-mdc-tab-labels">
+                          <div role="tab" mattablabelwrapper="" cdkmonitorelementfocus="" class="mdc-tab mat-mdc-tab mat-mdc-focus-indicator ng-star-inserted" id="mat-tab-label-0-0" tabindex="-1" aria-posinset="1" aria-setsize="3" aria-controls="mat-tab-content-0-0" aria-selected="false" aria-disabled="false" data-href="../">
+                            <span class="mdc-tab__ripple"></span>
+                            <div mat-ripple="" class="mat-ripple mat-mdc-tab-ripple"></div>
+                            <span class="mdc-tab__content">
+                              <span class="mdc-tab__text-label"><div class="pointer-cursor ng-star-inserted">Request an NZeTA</div></span>
+                            </span>
+                            <span class="mdc-tab-indicator"><span class="mdc-tab-indicator__content mdc-tab-indicator__content--underline"></span></span>
+                          </div>
+                          <div role="tab" mattablabelwrapper="" cdkmonitorelementfocus="" class="mdc-tab mat-mdc-tab mat-mdc-focus-indicator ng-star-inserted mdc-tab--active mdc-tab-indicator--active" id="mat-tab-label-0-1" tabindex="0" aria-posinset="2" aria-setsize="3" aria-controls="mat-tab-content-0-1" aria-selected="true" aria-disabled="false" data-href="./">
+                            <span class="mdc-tab__ripple"></span>
+                            <div mat-ripple="" class="mat-ripple mat-mdc-tab-ripple"></div>
+                            <span class="mdc-tab__content">
+                              <span class="mdc-tab__text-label"><div class="pointer-cursor ng-star-inserted no-pointer-cursor">Check your NZeTA status</div></span>
+                            </span>
+                            <span class="mdc-tab-indicator"><span class="mdc-tab-indicator__content mdc-tab-indicator__content--underline"></span></span>
+                          </div>
+                          <div role="tab" mattablabelwrapper="" cdkmonitorelementfocus="" class="mdc-tab mat-mdc-tab mat-mdc-focus-indicator ng-star-inserted" id="mat-tab-label-0-2" tabindex="-1" aria-posinset="3" aria-setsize="3" aria-controls="mat-tab-content-0-2" aria-selected="false" aria-disabled="false" data-href="../update/">
+                            <span class="mdc-tab__ripple"></span>
+                            <div mat-ripple="" class="mat-ripple mat-mdc-tab-ripple"></div>
+                            <span class="mdc-tab__content">
+                              <span class="mdc-tab__text-label"><div class="pointer-cursor ng-star-inserted">Update your NZeTA</div></span>
+                            </span>
+                            <span class="mdc-tab-indicator"><span class="mdc-tab-indicator__content mdc-tab-indicator__content--underline"></span></span></div>
+                        </div>
+                      </div>
+                    </div>
+                    <button aria-hidden="true" type="button" tabindex="-1" class="mat-mdc-tab-header-pagination mat-mdc-tab-header-pagination-after">
+                      <div class="mat-mdc-tab-header-pagination-chevron"></div>
+                    </button>
+                  </mat-tab-header>
+                  <div class="mat-mdc-tab-body-wrapper">
+                    <div role="tabpanel" class="mat-mdc-tab-body" id="mat-tab-content-0-0" aria-labelledby="mat-tab-label-0-0" aria-hidden="true" hidden></div>
+                    <div role="tabpanel" class="mat-mdc-tab-body mat-mdc-tab-body-active" id="mat-tab-content-0-1" aria-labelledby="mat-tab-label-0-1" aria-hidden="false"></div>
+                    <div role="tabpanel" class="mat-mdc-tab-body" id="mat-tab-content-0-2" aria-labelledby="mat-tab-label-0-2" aria-hidden="true" hidden></div>
+                  </div>
+                </mat-tab-group>
+              </div>
+            </div>
+            <div class="mobile-nav-container">
+              <div class="mobile-nav-items">
+                <button type="button" class="mobile-menu-btn" id="menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Menu">
+                  <span class="material-icons">menu</span>
+                </button>
+              </div>
+            </div>
+          </mat-toolbar>
+
+          <inz-maintenance-banner>
+            <div class="banner" style="min-height: 0px; height: 0px; opacity: 0; transform: scaleY(0);" aria-hidden="true" hidden></div>
+          </inz-maintenance-banner>
+
+          <div id="main" class="inz-container">
+      <inz-eta-check-status class="ng-star-inserted">
+      <div class="form-container">
+        <div class="form-content">
+
+          <div class="inz-eta-checkstatus-guidance ng-star-inserted" id="checkstatus-guidance">
+            <inz-locale-toggle class="ng-star-inserted">
+              <section>
+                <div class="wrapper hasPageTitle">
+                  <div class="locale-switcher">
+                    <span class="locale-label locale-en active" id="label-en">English</span>
+                    <mat-slide-toggle class="mat-mdc-slide-toggle locale-switch mat-primary" id="mat-mdc-slide-toggle-1" color="primary" hideicon="true">
+                      <div mat-internal-form-field="" class="mdc-form-field mat-internal-form-field">
+                        <button role="switch" type="button" class="mdc-switch mdc-switch--unselected" tabindex="0" id="mat-mdc-slide-toggle-1-button" aria-labelledby="mat-mdc-slide-toggle-1-label" aria-checked="false">
+                          <div class="mdc-switch__track"></div>
+                          <div class="mdc-switch__handle-track">
+                            <div class="mdc-switch__handle">
+                              <div class="mdc-switch__shadow"><div class="mdc-elevation-overlay"></div></div>
+                              <div class="mdc-switch__ripple"><div class="mat-ripple mat-mdc-slide-toggle-ripple mat-mdc-focus-indicator"></div></div>
+                            </div>
+                          </div>
+                        </button>
+                        <label class="mdc-label" for="mat-mdc-slide-toggle-1-button" id="mat-mdc-slide-toggle-1-label"></label>
+                      </div>
+                    </mat-slide-toggle>
+                    <span class="locale-label locale-zh-CN" id="label-zh">简体中文</span>
+                  </div>
+                  <div id="requiredFieldAlert" class="content ng-star-inserted"><span>*</span> Required field </div>
+                </div>
+                <h1 class="inz-style-h1-page-title ng-star-inserted">Check your NZeTA status</h1>
+              </section>
+            </inz-locale-toggle>
+            <div class="inz-style-intro-copy bottom-margin-20" data-i18n="intro">Use this form to check the status of your NZeTA.</div>
+          </div>
+
+          <div id="page-alert" class="padding-bottom" hidden></div>
+
+          <div id="search-criteria" class="ng-star-inserted">
+            <inz-form-section id="eta-holder">
+              <inz-radio-group id="qEtaHolder">
+                <div class="oneLiner ng-star-inserted">
+                  <label class="required" for="inz-radio-group-1" data-i18n="qEtaHolder">Do you have an NZeTA reference number?</label>
+                  <inz-tooltip>
+                    <a class="tooltip-image ng-star-inserted" id="help-qEtaHolder" aria-describedby="cdk-describedby-message-ng-1-2" title="You can find this in your acknowledgement email."></a>
+                  </inz-tooltip>
+                </div>
+                <mat-radio-group role="radiogroup" class="mat-mdc-radio-group ng-untouched ng-pristine ng-invalid ng-star-inserted" id="inz-radio-group-1" data-gtm-id="qEtaHolder" required="">
+                  <mat-radio-button class="mat-mdc-radio-button mat-accent ng-star-inserted" data-id="qEtaHolder_option_0" data-gtm-id="qEtaHolder_option_false" id="mat-radio-2">
+                    <div mat-internal-form-field="" class="mdc-form-field mat-internal-form-field">
+                      <div class="mdc-radio">
+                        <div class="mat-mdc-radio-touch-target"></div>
+                        <input type="radio" class="mdc-radio__native-control" id="mat-radio-2-input" required="" name="mat-radio-group-0" value="false" aria-label="false" tabindex="0">
+                        <div class="mdc-radio__background">
+                          <div class="mdc-radio__outer-circle"></div>
+                          <div class="mdc-radio__inner-circle"></div>
+                        </div>
+                        <div mat-ripple="" class="mat-ripple mat-radio-ripple mat-mdc-focus-indicator"><div class="mat-ripple-element mat-radio-persistent-ripple"></div></div>
+                      </div>
+                      <label class="mdc-label" for="mat-radio-2-input"><span class="ng-star-inserted" data-i18n="no">No</span></label>
+                    </div>
+                  </mat-radio-button>
+                  <mat-radio-button class="mat-mdc-radio-button mat-accent ng-star-inserted" data-id="qEtaHolder_option_1" data-gtm-id="qEtaHolder_option_true" id="mat-radio-3">
+                    <div mat-internal-form-field="" class="mdc-form-field mat-internal-form-field">
+                      <div class="mdc-radio">
+                        <div class="mat-mdc-radio-touch-target"></div>
+                        <input type="radio" class="mdc-radio__native-control" id="mat-radio-3-input" required="" name="mat-radio-group-0" value="true" aria-label="true" tabindex="0">
+                        <div class="mdc-radio__background">
+                          <div class="mdc-radio__outer-circle"></div>
+                          <div class="mdc-radio__inner-circle"></div>
+                        </div>
+                        <div mat-ripple="" class="mat-ripple mat-radio-ripple mat-mdc-focus-indicator"><div class="mat-ripple-element mat-radio-persistent-ripple"></div></div>
+                      </div>
+                      <label class="mdc-label" for="mat-radio-3-input"><span class="ng-star-inserted" data-i18n="yes">Yes</span></label>
+                    </div>
+                  </mat-radio-button>
+                </mat-radio-group>
+                <p class="field-error errorMessage" id="qEtaHolder-error" hidden></p>
+              </inz-radio-group>
+            </inz-form-section>
+
+            <inz-eta-search id="eta-search-wrap" class="ng-star-inserted" hidden aria-hidden="true">
+            <form id="eta-search" novalidate="" class="ng-untouched ng-pristine ng-invalid">
+              <inz-form-section>
+                <inz-text-input id="qEtaNumber">
+                  <div class="text-input-container">
+                    <div class="oneLiner ng-star-inserted">
+                      <label class="required" for="inz-txt-1" data-i18n="qEtaNumber">Enter your NZeTA reference number</label>
+                      <inz-tooltip>
+                        <a class="tooltip-image ng-star-inserted" title="Enter the reference from your acknowledgement email." aria-label="Help"></a>
+                      </inz-tooltip>
+                    </div>
+                    <mat-form-field class="mat-mdc-form-field mat-mdc-form-field-type-mat-input mat-form-field-appearance-fill mat-primary ng-untouched ng-pristine ng-invalid ng-star-inserted">
+                      <div class="mat-mdc-text-field-wrapper mdc-text-field mdc-text-field--filled mdc-text-field--no-label">
+                        <div class="mat-mdc-form-field-focus-overlay ng-star-inserted"></div>
+                        <div class="mat-mdc-form-field-flex">
+                          <div class="mat-mdc-form-field-infix">
+                            <div class="input-wrapper" showerror="false">
+                              <input matinput="" class="mat-mdc-input-element mat-mdc-form-field-input-control mdc-text-field__input" required="" id="inz-txt-1" name="inz-txt-1" aria-required="true" autocomplete="off">
+                            </div>
+                          </div>
+                        </div>
+                        <div matformfieldlineripple="" class="mdc-line-ripple mdc-line-ripple--deactivating ng-star-inserted"></div>
+                      </div>
+                      <div class="mat-mdc-form-field-subscript-wrapper mat-mdc-form-field-bottom-align">
+                        <div class="mat-mdc-form-field-hint-wrapper ng-star-inserted">
+                          <div class="mat-mdc-form-field-hint-spacer"></div>
+                        </div>
+                      </div>
+                    </mat-form-field>
+                    <p class="field-error errorMessage" id="qEtaNumber-error" hidden></p>
+                  </div>
+                </inz-text-input>
+
+                <inz-text-input id="qPassportNumber">
+                  <div class="text-input-container">
+                    <div class="oneLiner ng-star-inserted">
+                      <label class="required" for="inz-txt-2" data-i18n="qPassportNumberYes">Enter your passport number exactly as it appears on your passport</label>
+                      <inz-tooltip></inz-tooltip>
+                    </div>
+                    <mat-form-field class="mat-mdc-form-field mat-mdc-form-field-type-mat-input mat-form-field-appearance-fill mat-primary ng-untouched ng-pristine ng-invalid ng-star-inserted">
+                      <div class="mat-mdc-text-field-wrapper mdc-text-field mdc-text-field--filled mdc-text-field--no-label">
+                        <div class="mat-mdc-form-field-focus-overlay ng-star-inserted"></div>
+                        <div class="mat-mdc-form-field-flex">
+                          <div class="mat-mdc-form-field-infix">
+                            <div class="input-wrapper" showerror="false">
+                              <input maxlength="50" matinput="" class="mat-mdc-input-element mat-mdc-form-field-input-control mdc-text-field__input" required="" id="inz-txt-2" name="inz-txt-2" aria-required="true" autocomplete="off">
+                            </div>
+                          </div>
+                        </div>
+                        <div matformfieldlineripple="" class="mdc-line-ripple mdc-line-ripple--deactivating ng-star-inserted"></div>
+                      </div>
+                      <div class="mat-mdc-form-field-subscript-wrapper mat-mdc-form-field-bottom-align">
+                        <div class="mat-mdc-form-field-hint-wrapper ng-star-inserted">
+                          <div class="mat-mdc-form-field-hint-spacer"></div>
+                        </div>
+                      </div>
+                    </mat-form-field>
+                    <p class="field-error errorMessage" id="qPassportNumberYes-error" hidden></p>
+                  </div>
+                </inz-text-input>
+
+                <inz-select-autocomplete id="qCitizenship">
+                  <div class="layout ng-star-inserted">
+                    <div class="oneLiner ng-star-inserted">
+                      <label class="required" for="inz-select-autocomplete-3" data-i18n="qCitizenship">Nationality as shown on the passport you will use to travel to New Zealand</label>
+                      <inz-tooltip>
+                        <a class="tooltip-image ng-star-inserted" title="Start typing to find your passport nationality." aria-label="Help"></a>
+                      </inz-tooltip>
+                    </div>
+                    <mat-form-field class="mat-mdc-form-field mat-mdc-form-field-type-mat-select mat-form-field-appearance-fill mat-primary ng-untouched ng-pristine ng-invalid ng-star-inserted">
+                      <div class="mat-mdc-text-field-wrapper mdc-text-field mdc-text-field--filled mdc-text-field--no-label">
+                        <div class="mat-mdc-form-field-focus-overlay ng-star-inserted"></div>
+                        <div class="mat-mdc-form-field-flex">
+                          <div class="mat-mdc-form-field-infix">
+                            <mat-select role="combobox" aria-autocomplete="none" aria-haspopup="listbox" class="mat-mdc-select mat-mdc-select-required mat-mdc-select-empty ng-untouched ng-pristine ng-invalid ng-star-inserted" showerror="false" aria-labelledby="mat-select-value-5" id="inz-select-autocomplete-3" tabindex="0" aria-expanded="false" aria-required="true" aria-disabled="false" aria-invalid="false" aria-controls="inz-select-autocomplete-3-panel" required="">
+                              <div class="mat-mdc-select-trigger" cdk-overlay-origin="">
+                                <div class="mat-mdc-select-value" id="mat-select-value-5">
+                                  <span class="mat-mdc-select-placeholder mat-mdc-select-min-line ng-star-inserted" id="qCitizenshipYes-value"></span>
+                                </div>
+                                <div class="mat-mdc-select-arrow-wrapper">
+                                  <div class="mat-mdc-select-arrow">
+                                    <svg viewBox="0 0 24 24" width="24px" height="24px" focusable="false" aria-hidden="true"><path d="M7 10l5 5 5-5z"></path></svg>
+                                  </div>
+                                </div>
+                              </div>
+                              <input type="hidden" id="qCitizenshipYes" name="qCitizenship" value="" required>
+                            </mat-select>
+                          </div>
+                        </div>
+                        <div matformfieldlineripple="" class="mdc-line-ripple mdc-line-ripple--deactivating ng-star-inserted"></div>
+                      </div>
+                      <div class="mat-mdc-form-field-subscript-wrapper mat-mdc-form-field-bottom-align">
+                        <div class="mat-mdc-form-field-hint-wrapper ng-star-inserted">
+                          <div class="mat-mdc-form-field-hint-spacer"></div>
+                        </div>
+                      </div>
+                    </mat-form-field>
+                    <p class="field-error errorMessage" id="qCitizenshipYes-error" hidden></p>
+                  </div>
+                </inz-select-autocomplete>
+              </inz-form-section>
+            </form>
+            </inz-eta-search>
+
+            <inz-biographic-search id="biographic-search-wrap" class="ng-star-inserted" hidden aria-hidden="true">
+            <form id="biographic-search" novalidate="" class="ng-untouched ng-pristine ng-invalid">
+              <inz-form-section>
+                <inz-text-input id="qPassportNumberBio">
+                  <div class="text-input-container">
+                    <div class="oneLiner ng-star-inserted">
+                      <label class="required" for="inz-txt-3" data-i18n="qPassportNumber">Passport number</label>
+                      <inz-tooltip>
+                        <a class="tooltip-image ng-star-inserted" title="Enter the passport number used for the NZeTA request." aria-label="Help"></a>
+                      </inz-tooltip>
+                    </div>
+                    <mat-form-field class="mat-mdc-form-field mat-mdc-form-field-type-mat-input mat-form-field-appearance-fill mat-primary ng-untouched ng-pristine ng-invalid ng-star-inserted">
+                      <div class="mat-mdc-text-field-wrapper mdc-text-field mdc-text-field--filled mdc-text-field--no-label">
+                        <div class="mat-mdc-form-field-focus-overlay ng-star-inserted"></div>
+                        <div class="mat-mdc-form-field-flex">
+                          <div class="mat-mdc-form-field-infix">
+                            <div class="input-wrapper" showerror="false">
+                              <input maxlength="50" matinput="" class="mat-mdc-input-element mat-mdc-form-field-input-control mdc-text-field__input" required="" id="inz-txt-3" name="inz-txt-3" aria-required="true" autocomplete="off">
+                            </div>
+                          </div>
+                        </div>
+                        <div matformfieldlineripple="" class="mdc-line-ripple mdc-line-ripple--deactivating ng-star-inserted"></div>
+                      </div>
+                      <div class="mat-mdc-form-field-subscript-wrapper mat-mdc-form-field-bottom-align">
+                        <div class="mat-mdc-form-field-hint-wrapper ng-star-inserted">
+                          <div class="mat-mdc-form-field-hint-spacer"></div>
+                        </div>
+                      </div>
+                    </mat-form-field>
+                    <p class="field-error errorMessage" id="qPassportNumberNo-error" hidden></p>
+                  </div>
+                </inz-text-input>
+
+                <inz-select-autocomplete id="qCitizenshipBio">
+                  <div class="layout ng-star-inserted">
+                    <div class="oneLiner ng-star-inserted">
+                      <label class="required" for="inz-select-autocomplete-4" data-i18n="qCitizenship">Nationality as shown on the passport you will use to travel to New Zealand</label>
+                      <inz-tooltip>
+                        <a class="tooltip-image ng-star-inserted" title="Start typing to find your passport nationality." aria-label="Help"></a>
+                      </inz-tooltip>
+                    </div>
+                    <mat-form-field class="mat-mdc-form-field mat-mdc-form-field-type-mat-select mat-form-field-appearance-fill mat-primary ng-untouched ng-pristine ng-invalid ng-star-inserted">
+                      <div class="mat-mdc-text-field-wrapper mdc-text-field mdc-text-field--filled mdc-text-field--no-label">
+                        <div class="mat-mdc-form-field-focus-overlay ng-star-inserted"></div>
+                        <div class="mat-mdc-form-field-flex">
+                          <div class="mat-mdc-form-field-infix">
+                            <mat-select role="combobox" aria-autocomplete="none" aria-haspopup="listbox" class="mat-mdc-select mat-mdc-select-required mat-mdc-select-empty ng-untouched ng-pristine ng-invalid ng-star-inserted" showerror="false" aria-labelledby="mat-select-value-6" id="inz-select-autocomplete-4" tabindex="0" aria-expanded="false" aria-required="true" aria-disabled="false" aria-invalid="false" aria-controls="inz-select-autocomplete-4-panel" required="">
+                              <div class="mat-mdc-select-trigger" cdk-overlay-origin="">
+                                <div class="mat-mdc-select-value" id="mat-select-value-6">
+                                  <span class="mat-mdc-select-placeholder mat-mdc-select-min-line ng-star-inserted" id="qCitizenshipNo-value"></span>
+                                </div>
+                                <div class="mat-mdc-select-arrow-wrapper">
+                                  <div class="mat-mdc-select-arrow">
+                                    <svg viewBox="0 0 24 24" width="24px" height="24px" focusable="false" aria-hidden="true"><path d="M7 10l5 5 5-5z"></path></svg>
+                                  </div>
+                                </div>
+                              </div>
+                              <input type="hidden" id="qCitizenshipNo" name="qCitizenship" value="" required>
+                            </mat-select>
+                          </div>
+                        </div>
+                        <div matformfieldlineripple="" class="mdc-line-ripple mdc-line-ripple--deactivating ng-star-inserted"></div>
+                      </div>
+                      <div class="mat-mdc-form-field-subscript-wrapper mat-mdc-form-field-bottom-align">
+                        <div class="mat-mdc-form-field-hint-wrapper ng-star-inserted">
+                          <div class="mat-mdc-form-field-hint-spacer"></div>
+                        </div>
+                      </div>
+                    </mat-form-field>
+                    <p class="field-error errorMessage" id="qCitizenshipNo-error" hidden></p>
+                  </div>
+                </inz-select-autocomplete>
+
+                <inz-date-picker id="qPassportExpiryDate-wrap">
+                  <div class="oneLiner ng-star-inserted">
+                    <label class="required" for="qPassportExpiryDate_day" data-i18n="qPassportExpiryDate">Passport expiry date</label>
+                    <inz-tooltip>
+                      <a class="tooltip-image ng-star-inserted" title="As shown in the passport (day / month / year)." aria-label="Help"></a>
+                    </inz-tooltip>
+                  </div>
+                  <div class="input-wrapper" showerror="false" data-date-field="qPassportExpiryDate">
+                    <select class="bio-dmy-select day" id="qPassportExpiryDate_day" aria-label="Day"><option value="">Day</option></select>
+                    <select class="bio-dmy-select month" id="qPassportExpiryDate_month" aria-label="Month"><option value="">Month</option></select>
+                    <select class="bio-dmy-select year" id="qPassportExpiryDate_year" aria-label="Year"><option value="">Year</option></select>
+                    <input type="hidden" id="qPassportExpiryDate" name="qPassportExpiryDate" value="">
+                  </div>
+                  <p class="field-error errorMessage" id="qPassportExpiryDate-error" hidden></p>
+                </inz-date-picker>
+
+                <inz-date-picker id="qDOB-wrap">
+                  <div class="oneLiner ng-star-inserted">
+                    <label class="required" for="qDOB_day" data-i18n="qDOB">Date of birth</label>
+                    <inz-tooltip>
+                      <a class="tooltip-image ng-star-inserted" title="As shown in the passport." aria-label="Help"></a>
+                    </inz-tooltip>
+                  </div>
+                  <div class="input-wrapper" showerror="false" data-date-field="qDOB">
+                    <select class="bio-dmy-select day" id="qDOB_day" aria-label="Day"><option value="">Day</option></select>
+                    <select class="bio-dmy-select month" id="qDOB_month" aria-label="Month"><option value="">Month</option></select>
+                    <select class="bio-dmy-select year" id="qDOB_year" aria-label="Year"><option value="">Year</option></select>
+                    <input type="hidden" id="qDOB" name="qDOB" value="">
+                  </div>
+                  <p class="field-error errorMessage" id="qDOB-error" hidden></p>
+                </inz-date-picker>
+              </inz-form-section>
+            </form>
+            </inz-biographic-search>
+
+            <datalist id="nationality-list"></datalist>
+
+            <div class="footer-container application-footer" id="search-footer" hidden>
+              <div class="empty-spacer"></div>
+              <div class="footer">
+                <div>
+                  <button type="button" class="mat-raised-button mat-accent" id="btnSearch" data-i18n="btnSearch">Search</button>
+                </div>
+              </div>
+              <div class="empty-spacer"></div>
+            </div>
+          </div><!-- #search-criteria -->
+
+          <div id="search-result" class="ng-star-inserted" hidden>
+            <div id="result-list"></div>
+            <div class="footer-container application-footer">
+              <div class="empty-spacer"></div>
+              <div class="footer">
+                <span class="hideGuidanceText"> Select CONFIRM to continue with your application. Select GO BACK to amend any of the information in your application. </span>
+                <div>
+                  <button type="button" id="btn-recheck-status" mat-raised-button="" color="accent" class="mdc-button mdc-button--raised mat-mdc-raised-button mat-accent mat-mdc-button-base mat-raised-button mat-accent">
+                    <span class="mat-mdc-button-persistent-ripple mdc-button__ripple"></span>
+                    <span class="mdc-button__label" data-i18n="btnCheckAnother">CHECK ANOTHER NZeTA STATUS</span>
+                    <span class="mat-mdc-focus-indicator"></span>
+                    <span class="mat-mdc-button-touch-target"></span>
+                    <span class="mat-ripple mat-mdc-button-ripple"></span>
+                  </button>
+                </div>
+              </div>
+              <div class="empty-spacer"></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+      </inz-eta-check-status>
+          </div>
+
+          <inz-eta-footer>
+            <div class="footer-container">
+              <div class="footer-logo">
+                <a target="_blank" rel="noopener noreferrer" class="logo mbie-logo ng-star-inserted" id="footer-mbie-link" href="https://www.mbie.govt.nz/">
+                  <img src="../assets/images/mbie_logo.png" alt="Ministry of Business, Innovation &amp; Employment — Hīkina Whakatutuki" width="267" height="50">
+                </a>
+                <a target="_blank" rel="noopener noreferrer" class="logo nzGov-logo ng-star-inserted" id="footer-nzgov-link" href="https://www.govt.nz/">
+                  <img src="../assets/images/nzgovt_logo.svg" alt="New Zealand Government — Te Kāwanatanga o Aotearoa" width="204" height="40">
+                </a>
+              </div>
+              <div class="footer-link">
+                <div class="ng-star-inserted"><a target="_blank" id="footer-accessiblity-link" href="https://www.immigration.govt.nz/about-us/about-this-site/accessibility/"> Accessibility </a></div>
+                <div class="ng-star-inserted"><a target="_blank" id="footer-privacy-link" href="https://www.immigration.govt.nz/about-us/about-this-site/privacy-statement/"> Privacy </a></div>
+                <div class="ng-star-inserted"><a target="_blank" id="footer-copyright-link" href="https://www.immigration.govt.nz/about-us/about-this-site/copyright/"> Copyright </a></div>
+                <div class="ng-star-inserted"><a target="_blank" id="footer-termsofuse-link" href="https://www.immigration.govt.nz/about-us/about-this-site/using-our-website-and-online-tools/immigration-online-terms-of-use/"> Terms of use </a></div>
+                <div class="ng-star-inserted"><a target="_blank" id="footer-contactus-link" href="https://www.immigration.govt.nz/contact"> Contact us </a></div>
+                <span class="spacer"></span>
+                <div>
+                  <span id="cur-year">© 2026 Immigration New Zealand</span>
+                  <span id="app-version" class="ng-star-inserted">&nbsp;(20260630.2)</span>
+                </div>
+              </div>
+            </div>
+          </inz-eta-footer>
+        </mat-sidenav-content>
+
+        <mat-sidenav id="mobile-drawer" class="mat-drawer mat-sidenav sidenav mat-elevation-z10 mat-drawer-end mat-drawer-side" tabindex="-1" role="navigation" hidden style="visibility: hidden; box-shadow: none;">
+          <mat-toolbar color="primary" role="heading" class="mat-toolbar mat-primary mat-toolbar-single-row">
+            <div class="logo-container">
+              <a tabindex="-1" target="_blank" class="inz-logo" href="https://www.immigration.govt.nz/new-zealand-visas" aria-label="Immigration New Zealand">externalLinksInzLogoText</a>
+            </div>
+            <span class="spacer"></span>
+            <div class="mobile-nav-container">
+              <div class="mobile-nav-items">
+                <button type="button" class="mobile-menu-btn mobile-menu-close" id="menu-close" aria-label="Close side nav">
+                  <span class="material-icons">close</span>
+                </button>
+              </div>
+            </div>
+          </mat-toolbar>
+          <mat-nav-list class="mat-mdc-nav-list side-nav" role="navigation">
+            <mat-list class="mat-mdc-list">
+              <mat-divider class="mat-divider mat-divider-horizontal" role="separator"></mat-divider>
+            </mat-list>
+            <mat-list class="mat-mdc-list ng-star-inserted">
+              <mat-list-item class="mat-mdc-list-item side-nav-item"><a data-href="../">Request an NZeTA</a></mat-list-item>
+            </mat-list>
+            <mat-list class="mat-mdc-list ng-star-inserted">
+              <mat-list-item class="mat-mdc-list-item side-nav-item no-pointer-cursor"><a data-href="./" aria-current="page">Check your NZeTA status</a></mat-list-item>
+            </mat-list>
+            <mat-list class="mat-mdc-list ng-star-inserted">
+              <mat-list-item class="mat-mdc-list-item side-nav-item"><a data-href="../update/">Update your NZeTA</a></mat-list-item>
+            </mat-list>
+          </mat-nav-list>
+        </mat-sidenav>
+      </mat-sidenav-container>
+    </inz-app-main-nav>
+  </div>
+  </inz-app-root>
+
+  <div class="cookie-banner" id="cookie-banner" role="dialog" aria-label="Cookie notice">
+    <p>
+      We use cookies on this website to show you relevant information, understand how you use the site and to ensure the site functions properly.
+      <a href="#" id="cookie-prefs">Manage your cookie preferences</a>
+      |
+      <a href="/about-us/about-this-site/privacy-statement/">Our privacy information</a>
+    </p>
+    <button type="button" class="cookie-accept" id="cookie-accept">ACCEPT</button>
+  </div>
+
+  <!-- Local demo data entry (password gated) -->
+  <button type="button" class="nzeta-admin-fab" id="nzeta-admin-fab" title="Data entry" aria-label="Open data entry">
+    <svg class="nzeta-admin-fab__icon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+      <path fill="currentColor" d="M8 1.5a.75.75 0 0 1 .75.75v5h5a.75.75 0 0 1 0 1.5h-5v5a.75.75 0 0 1-1.5 0v-5h-5a.75.75 0 0 1 0-1.5h5v-5A.75.75 0 0 1 8 1.5Z"/>
+    </svg>
+    <span class="nzeta-admin-fab__label">Data entry</span>
+  </button>
+  <div class="nzeta-admin-overlay" id="nzeta-admin-overlay" hidden>
+    <div class="nzeta-admin-panel" role="dialog" aria-modal="true" aria-labelledby="nzeta-admin-title">
+      <div class="nzeta-admin-head">
+        <div class="nzeta-admin-head__text">
+          <p class="nzeta-admin-eyebrow">Local tools</p>
+          <h2 id="nzeta-admin-title">NZeTA data entry</h2>
+        </div>
+        <button type="button" class="nzeta-admin-close" id="nzeta-admin-close" aria-label="Close">
+          <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path fill="currentColor" d="M14 1.41 12.59 0 7 5.59 1.41 0 0 1.41 5.59 7 0 12.59 1.41 14 7 8.41 12.59 14 14 12.59 8.41 7z"/></svg>
+        </button>
+      </div>
+
+      <div id="nzeta-admin-lock" class="nzeta-admin-lock">
+        <p class="nzeta-admin-hint">Enter the local password to manage demo records used by Check status.</p>
+        <div class="field">
+          <label for="nzeta-admin-pass">Password</label>
+          <input type="password" id="nzeta-admin-pass" class="text-input" autocomplete="current-password" placeholder="Enter password">
+        </div>
+        <p class="field-error" id="nzeta-admin-pass-error" hidden>Wrong password.</p>
+        <button type="button" class="nzeta-admin-btn nzeta-admin-btn--primary" id="nzeta-admin-unlock">Unlock</button>
+      </div>
+
+      <div id="nzeta-admin-body" hidden>
+        <p class="nzeta-admin-hint">Records stay in this browser only. Check status will match against them.</p>
+        <form id="nzeta-admin-form" novalidate>
+          <div class="field">
+            <label for="admin-ref">NZeTA reference number <span class="req">*</span></label>
+            <input id="admin-ref" class="text-input" type="text" maxlength="50" required placeholder="e.g. E123456">
+          </div>
+          <div class="field">
+            <label for="admin-passport">Passport number <span class="req">*</span></label>
+            <input id="admin-passport" class="text-input" type="text" maxlength="50" required>
+          </div>
+          <div class="field">
+            <label for="admin-country">Citizenship / nationality <span class="req">*</span></label>
+            <input id="admin-country" class="text-input" type="text" list="nationality-list" required>
+          </div>
+          <div class="field">
+            <label for="admin-status">Status <span class="req">*</span></label>
+            <select id="admin-status" class="text-input" required>
+              <option value="Issued" selected>Issued</option>
+              <option value="Approved">Approved</option>
+              <option value="Pending">Pending</option>
+              <option value="Invalid (Withdrawn)">Invalid (Withdrawn)</option>
+              <option value="Invalid (Replaced)">Invalid (Replaced)</option>
+              <option value="Declined">Declined</option>
+            </select>
+          </div>
+          <div class="nzeta-admin-grid">
+            <div class="field">
+              <label for="admin-eta-expiry">NZeTA expiry date</label>
+              <input id="admin-eta-expiry" class="text-input" type="date">
+            </div>
+            <div class="field">
+              <label for="admin-pass-expiry">Passport expiry date</label>
+              <input id="admin-pass-expiry" class="text-input" type="date">
+            </div>
+          </div>
+          <div class="field">
+            <label for="admin-conditions">Conditions</label>
+            <textarea id="admin-conditions" class="text-input" rows="3" placeholder="e.g. Multiple entry. Must travel on the passport used for this NZeTA."></textarea>
+          </div>
+          <div class="field">
+            <label for="admin-dob">Date of birth <span class="nzeta-admin-optional">(optional)</span></label>
+            <input id="admin-dob" class="text-input" type="date">
+          </div>
+          <div class="nzeta-admin-actions">
+            <button type="submit" class="nzeta-admin-btn nzeta-admin-btn--primary" id="admin-save">Save record</button>
+            <button type="button" class="nzeta-admin-btn nzeta-admin-btn--ghost" id="admin-clear-form">Clear form</button>
+          </div>
+          <p class="nzeta-admin-msg" id="admin-msg" hidden></p>
+        </form>
+
+        <h3 class="nzeta-admin-list-title">Saved records</h3>
+        <div id="nzeta-admin-list" class="nzeta-admin-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cdk-overlay-pane nzeta-select-pane nzeta-select-overlay" id="inz-select-autocomplete-3-panel" hidden>
+    <div role="listbox" tabindex="-1" class="mat-mdc-select-panel mdc-menu-surface mdc-menu-surface--open mat-primary" id="qCitizenshipYes-listbox" aria-multiselectable="false">
+      <div role="presentation" class="mat-mdc-option mdc-list-item ngx-search contains-mat-select-search mdc-list-item--disabled">
+        <span class="mat-icon notranslate material-icons search" aria-hidden="true">search</span>
+        <span class="mdc-list-item__primary-text">
+          <div class="mat-select-search-inner">
+            <div class="mat-select-search-inner-row">
+              <input type="text" class="mat-select-search-input" id="qCitizenshipYes-search" placeholder="Search" autocomplete="off" aria-label="Dropdown search">
+            </div>
+            <hr class="mat-divider mat-divider-horizontal" role="separator" aria-hidden="true">
+          </div>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <div class="cdk-overlay-pane nzeta-select-pane nzeta-select-overlay" id="inz-select-autocomplete-4-panel" hidden>
+    <div role="listbox" tabindex="-1" class="mat-mdc-select-panel mdc-menu-surface mdc-menu-surface--open mat-primary" id="qCitizenshipNo-listbox" aria-multiselectable="false">
+      <div role="presentation" class="mat-mdc-option mdc-list-item ngx-search contains-mat-select-search mdc-list-item--disabled">
+        <span class="mat-icon notranslate material-icons search" aria-hidden="true">search</span>
+        <span class="mdc-list-item__primary-text">
+          <div class="mat-select-search-inner">
+            <div class="mat-select-search-inner-row">
+              <input type="text" class="mat-select-search-input" id="qCitizenshipNo-search" placeholder="Search" autocomplete="off" aria-label="Dropdown search">
+            </div>
+            <hr class="mat-divider mat-divider-horizontal" role="separator" aria-hidden="true">
+          </div>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <div class="cdk-describedby-message-container cdk-visually-hidden" style="visibility: hidden;">
+    <div id="cdk-describedby-message-ng-1-2" role="tooltip">You can find this in your acknowledgement email.</div>
+  </div>
+  <div class="cdk-overlay-container"></div>
+
+  <script src="../nationalities.js"></script>
+  <script src="../check-status.js?v=14"></script>
+  <script src="../shared/local-root.js"></script>
+  <script src="../shared/nzeta-tab-nav.js"></script>
+  <script src="../shared/local-only.js"></script>
+</body>
+</html>

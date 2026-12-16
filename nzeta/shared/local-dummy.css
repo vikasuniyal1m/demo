@@ -1,0 +1,53 @@
+.local-dummy-page {
+  margin: 0;
+  background: #fff;
+  color: #1e222c;
+  font-family: "Helvetica Neue", arial, sans-serif;
+}
+
+.local-dummy-page,
+.local-dummy-page * {
+  box-sizing: border-box;
+}
+
+.local-dummy-main {
+  padding: 3rem 2rem 5rem;
+}
+
+.local-dummy-main__inner {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+
+.local-dummy-badge {
+  display: inline-block;
+  background: #f4f4f4;
+  border-left: 4px solid #00b1e3;
+  padding: 0.75rem 1rem;
+  margin-bottom: 2rem;
+  font-size: 0.95rem;
+  color: #5a5f6d;
+}
+
+.local-dummy-main h1 {
+  font-size: 2.4rem;
+  font-weight: 700;
+  margin: 0 0 1rem;
+  color: #1e222c;
+}
+
+.local-dummy-main .paragraph {
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: #5a5f6d;
+  max-width: 40rem;
+}
+
+.local-dummy-main .link__internal {
+  color: #0e7ac3;
+  text-decoration: none;
+}
+
+.local-dummy-main .link__internal:hover {
+  text-decoration: underline;
+}

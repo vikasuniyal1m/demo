@@ -1,0 +1,50 @@
+
+<div class="inz-eta-exempt-photo-component">
+
+      <inz-locale-toggle [title]="pageText.title" [isSecondaryPage]="true">
+      </inz-locale-toggle>
+
+      <div class="inz-style-body-copy u-margin-bottom-60"
+        [innerHTML]="pageText.subText | translate">
+      </div>
+      
+      <inz-form-section [showHeader]="false">
+        <div class="row">
+            <div class="column left">
+                <img [src]="this.services.captureDataService.uploadPhoto"
+                class="imgPlaceholder" /> 
+            </div>
+            <div class="column right">
+                <inz-text-area 
+                    [label]="formFields[FIELD.qExemptPhotoText].text | translate"
+                    [id]="FIELD.qExemptPhotoText"
+                    [inputModel]="this.services.captureDataService.faceImageExemptionReason"
+                    (inputModelChange)="updateFormValue($event)"
+                    [maxLength]="formFields[FIELD.qExemptPhotoText].maxLength"
+                    [required]="formFields[FIELD.qExemptPhotoText].required"
+                    [showError]="shouldShowValidationError(FIELD.qExemptPhotoText)"
+                    [errorMessage]="getValidationRuleHint(FIELD.qExemptPhotoText)"
+                    [maxRows]="5"
+                    [helpText]="formFields[FIELD.qExemptPhotoText].helpText | translate"
+                    [hideRequiredSymbol]="true"
+                    [showMaxlengthLabel]="true"
+                    >
+
+                    {{this.services.captureDataService.faceImageExemptionReason}}
+                </inz-text-area>
+
+                  <span
+                      class="inz-style-body-copy u-font-size-16" 
+                      [innerHTML]="pageText.exemptionConditions | translate">
+                  </span>
+
+                <inz-checkbox class="inz-eta-align-left exempt-checkbox"
+                  
+                        [controlNamePrefix]="checkBox0Id"
+                        [(inputModel)]="this.services.captureDataService.isFaceImageExemptionCheckbox0">
+                    <span [innerHTML]="pageText.checkBox0Text | translate"></span>
+                </inz-checkbox>
+            </div>
+        </div>
+      </inz-form-section>
+</div>

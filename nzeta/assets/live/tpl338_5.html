@@ -1,0 +1,36 @@
+
+    <section>
+      <div class="wrapper" [class.hasPageTitle]="isTitleForWholePage">
+        <div class="locale-switcher">
+          <span class="locale-label locale-en" [class.active]="currentLang() === 'en'">English</span>
+          <mat-slide-toggle 
+            class="locale-switch" 
+            color="primary" 
+            hideIcon="true"
+            [checked]="currentLang() === 'zh-CN'"
+            (change)="toggleLocale($event.checked)">
+          </mat-slide-toggle>
+          <span class="locale-label locale-zh-CN" [class.active]="currentLang() === 'zh-CN'">\u7b80\u4f53\u4e2d\u6587</span>
+        </div>
+        <div *ngIf="showRequiredFieldsIndicator" class="content" id="requiredFieldAlert">
+          <span>*</span>
+          {{ 'etavr054' | translate }}
+        </div>
+      </div>
+
+      <h1 *ngIf="isTitleForWholePage; else sectionHeading"
+        [ngClass]="{
+          'inz-style-secondary-page-title': isSecondaryPage,
+          'inz-style-h1-page-title': !isSecondaryPage,
+          'blank-title': !title
+        }"
+        [innerHTML]="translatedTitle"></h1>
+    
+      <ng-template #sectionHeading>
+        <ng-content></ng-content>
+        <div></div><!-- necessary placeholder div for reverse flex flow -->
+        <h2 class="inz-style-secondary-page-title"
+          [innerHTML]="translatedTitle"></h2>
+      </ng-template>
+    </section>
+  

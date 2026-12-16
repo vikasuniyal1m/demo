@@ -1,0 +1,42 @@
+
+    <div class="text-area-container">
+      <ng-template [ngIf]="readonly">
+        <span class="label">{{label}}</span>
+        <span class="span-form-readonly-value" [innerHtml]="inputModel"></span>
+        <ng-content select=".readonly-content"></ng-content>
+      </ng-template>
+
+      <ng-template [ngIf]="!readonly">
+        <div class="oneLiner">
+          <label [ngClass]="{'required': !hideRequiredSymbol}">{{label}}</label>
+          <label class="length-label" *ngIf="showMaxlengthLabel && maxLength">{{remainingCharacterCountLabel}}</label>
+          <inz-tooltip [helpText]="helpText" [showWider]="showWiderTooltip"></inz-tooltip>
+        </div>
+        <mat-form-field>
+          <div class="input-wrapper" [attr.showError]="showError">
+            <textarea
+              #input
+              [ngModel]="inputModel"
+              (ngModelChange)="oninputModelChange(input.value, 'onchange')"
+              (blur)="oninputModelChange(input.value, 'onblur')"
+              (contextmenu)="onRightClick()"
+              (paste)="onPaste()"
+              placeholder={{placeholder}}
+              [id]="controlId"
+              [name]="controlId"
+              maxlength="256"
+              [readonly]="readonly"
+              [required]="required"
+              [maxlength]="maxLength"
+              [rows]="maxRows"
+              matInput>
+            </textarea>
+          </div>
+          <span *ngIf="showError" class="errorMessage">
+            {{errorMessage}}
+          </span>
+          <ng-content select=".input-content"></ng-content>
+        </mat-form-field>
+      </ng-template>
+    </div>
+  

@@ -1,0 +1,103 @@
+<mat-sidenav-container class="sidenav-container">\r
+\r
+  \x3c!-- mobile view (ham burger menu clicked) --\x3e\r
+  <mat-sidenav #drawer class="sidenav mat-elevation-z10"\r
+               fixedInViewport="false"\r
+               [attr.role]="isSmallScreen() ? 'dialog' : 'navigation'"\r
+               [mode]="isSmallScreen() ? 'over' : 'side'"\r
+               position="end"\r
+  >\r
+\r
+    <mat-toolbar color="primary" role="heading">\r
+      <div class="logo-container" >\r
+        <a tabindex="-1" class="inz-logo" target="_blank" [attr.href]="inzLogo.href">{{inzLogo.text}}</a>\r
+      </div>\r
+\r
+      <span class="spacer"></span>\r
+\r
+      <div class="mobile-nav-container">\r
+        <div class="mobile-nav-items">\r
+          <a mat-list-item (click)="drawer.toggle()">\r
+            <mat-icon aria-label="Close side nav">close</mat-icon>\r
+          </a>\r
+        </div>\r
+      </div>\r
+    </mat-toolbar>\r
+\r
+    <mat-nav-list class="side-nav">\r
+      <mat-list>\r
+        <mat-divider></mat-divider>\r
+      </mat-list>\r
+\r
+      <mat-list *ngFor="let tab of tabs; let i=index">\r
+        <mat-list-item\r
+          class="side-nav-item"\r
+          [ngClass]="{'no-pointer-cursor': isActivatedRoute(i) && !isAcknowledgement}"\r
+          [innerHTML]="(tab.text || tab) | translate"\r
+          (click)="onSelectedTabChange({index: i})"\r
+        ></mat-list-item>\r
+      </mat-list>\r
+    </mat-nav-list>\r
+\r
+  </mat-sidenav>\r
+  \x3c!-- end of mobile view (ham burger menu clicked) --\x3e\r
+\r
+\r
+\r
+  \x3c!-- web view --\x3e\r
+  <mat-sidenav-content>\r
+    <mat-toolbar color="primary">\r
+      <div class="logo-container">\r
+        <a class="inz-logo" target="_blank" [attr.href]="inzLogo.href">{{inzLogo.text}}</a>\r
+      </div>\r
+\r
+      <div class="top-links" [hidden]="isSmallScreen()">\r
+\r
+        <div class="top-links-upper">\r
+          <span class="spacer"></span>\r
+          <div class="top-links-right">\r
+          </div>\r
+          <span class="empty-spacer"></span>\r
+        </div>\r
+\r
+        \x3c!-- tab navigation --\x3e\r
+        <div class="top-links-lower" [ngClass]="{'inkVisible': componentActivated}">\r
+          <mat-tab-group #tabGroup\r
+                         [disableRipple]="true"\r
+                         (selectedTabChange)="onSelectedTabChange($event)"\r
+                         (click)="onTabClick($event)">\r
+            <mat-tab *ngFor="let tab of tabs; let i = index">\r
+              <ng-template mat-tab-label>\r
+                <div [ngClass]="{'pointer-cursor': true, 'no-pointer-cursor': isActivatedRoute(i) && !isAcknowledgement}"\r
+                     [innerHTML]="(tab.text || tab) | translate">\r
+                </div>\r
+              </ng-template>\r
+            </mat-tab>\r
+          </mat-tab-group>\r
+        </div>\r
+        \x3c!-- end of tab navigation --\x3e\r
+\r
+      </div>\r
+\r
+      \x3c!-- ham burger menu --\x3e\r
+      <ng-container class="top-links" *ngIf="isSmallScreen()">\r
+        <span class="spacer"></span>\r
+\r
+        <div class="mobile-nav-container">\r
+          <div class="mobile-nav-items">\r
+            <a mat-list-item (click)="drawer.toggle()">\r
+              <mat-icon aria-label="Side nav toggle icon">menu</mat-icon>\r
+            </a>\r
+          </div>\r
+        </div>\r
+      </ng-container>\r
+      \x3c!-- end of ham burger menu --\x3e\r
+\r
+    </mat-toolbar>\r
+\r
+    <ng-content></ng-content>\r
+\r
+  </mat-sidenav-content>\r
+  \x3c!-- end of web view --\x3e\r
+\r
+</mat-sidenav-container>\r

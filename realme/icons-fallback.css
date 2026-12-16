@@ -1,0 +1,61 @@
+.i-address { background-image: url('png/address.png'); background-repeat: no-repeat; }
+
+.i-awards-cup { background-image: url('png/awards-cup.png'); background-repeat: no-repeat; }
+
+.i-camera { background-image: url('png/camera.png'); background-repeat: no-repeat; }
+
+.i-cellphone { background-image: url('png/cellphone.png'); background-repeat: no-repeat; }
+
+.i-chevron-big { background-image: url('png/chevron-big.png'); background-repeat: no-repeat; }
+
+.i-chevron-down { background-image: url('png/chevron-down.png'); background-repeat: no-repeat; }
+
+.pagination--next:after, .pagination--prev:before,
+.i-chevron-small { background-image: url('png/chevron-small.png'); background-repeat: no-repeat; }
+
+.i-chevron-up { background-image: url('png/chevron-up.png'); background-repeat: no-repeat; }
+
+.i-computer-with-code { background-image: url('png/computer-with-code.png'); background-repeat: no-repeat; }
+
+.i-computer-with-tick { background-image: url('png/computer-with-tick.png'); background-repeat: no-repeat; }
+
+.i-envelope { background-image: url('png/envelope.png'); background-repeat: no-repeat; }
+
+.i-exclamation { background-image: url('png/exclamation.png'); background-repeat: no-repeat; }
+
+.i-facebook { background-image: url('png/facebook.png'); background-repeat: no-repeat; }
+
+.i-five-days { background-image: url('png/five-days.png'); background-repeat: no-repeat; }
+
+.i-id-card-questions { background-image: url('png/id-card-questions.png'); background-repeat: no-repeat; }
+
+.i-id-card { background-image: url('png/id-card.png'); background-repeat: no-repeat; }
+
+.i-identity-small { background-image: url('png/identity-small.png'); background-repeat: no-repeat; }
+
+.i-login { background-image: url('png/login.png'); background-repeat: no-repeat; }
+
+.i-menu { background-image: url('png/menu.png'); background-repeat: no-repeat; }
+
+.i-passport-alt { background-image: url('png/passport-alt.png'); background-repeat: no-repeat; }
+
+.identity:after,
+.i-passport { background-image: url('png/passport.png'); background-repeat: no-repeat; }
+
+.i-photocopier { background-image: url('png/photocopier.png'); background-repeat: no-repeat; }
+
+.i-question-mark { background-image: url('png/question-mark.png'); background-repeat: no-repeat; }
+
+.i-realme { background-image: url('png/realme.png'); background-repeat: no-repeat; }
+
+.i-share { background-image: url('png/share.png'); background-repeat: no-repeat; }
+
+.i-stamp { background-image: url('png/stamp.png'); background-repeat: no-repeat; }
+
+.i-tick-large { background-image: url('png/tick-large.png'); background-repeat: no-repeat; }
+
+.list-styled--tick li:after, .list-complex ul li:after, .list-complex + .content-block--full ul li:after,
+.i-tick { background-image: url('png/tick.png'); background-repeat: no-repeat; }
+
+.i-twitter { background-image: url('png/twitter.png'); background-repeat: no-repeat; }
+

@@ -1,0 +1,63 @@
+<form [formGroup]="formGroup">
+  <inz-form-section [text]="FIELD.eligibilityQuestions" [canEdit]="canEdit" [readonly]="readonly"
+    (onEdit)="onEditClick($event)" (onCancel)="onCancelClick($event)" (onSave)="onSaveClick($event)">
+
+    <div class="container-padding-bottom">
+      <inz-radio-group *ngIf="showMedicalQuiz" [readonly]="readonly" [label]="formFields[FIELD.qMedical].text"
+        [options]="defaultRadioOptions" [attr.id]="FIELD.qMedical" [controlNamePrefix]="FIELD.qMedical"
+        [inputModel]="getFormValue(FIELD.qMedical)" (inputModelChange)="updateFormValue(FIELD.qMedical, $event)"
+        [required]="formFields[FIELD.qMedical].required" [showError]="shouldShowValidationError(FIELD.qMedical)"
+        [errorMessage]="getValidationRuleHint(FIELD.qMedical)"
+        [gtmContext]="'eligibility_medical'">
+      </inz-radio-group>
+      <inz-radio-group [readonly]="readonly" [label]="formFields[FIELD.qDeported].text" [options]="defaultRadioOptions"
+        [attr.id]="FIELD.qDeported" [controlNamePrefix]="FIELD.qDeported" [inputModel]="getFormValue(FIELD.qDeported)"
+        (inputModelChange)="updateFormValue(FIELD.qDeported, $event)" [required]="formFields[FIELD.qDeported].required"
+        [showError]="shouldShowValidationError(FIELD.qDeported)" [errorMessage]="getValidationRuleHint(FIELD.qDeported)"
+        [gtmContext]="'eligibility_deported'">
+      </inz-radio-group>
+      <inz-radio-group [readonly]="readonly" [label]="formFields[FIELD.qProhibitedEntry].text"
+        [options]="defaultRadioOptions" [attr.id]="FIELD.qProhibitedEntry" [controlNamePrefix]="FIELD.qProhibitedEntry"
+        [inputModel]="getFormValue(FIELD.qProhibitedEntry)"
+        (inputModelChange)="updateFormValue(FIELD.qProhibitedEntry, $event)"
+        [required]="formFields[FIELD.qProhibitedEntry].required"
+        [showError]="shouldShowValidationError(FIELD.qProhibitedEntry)"
+        [errorMessage]="getValidationRuleHint(FIELD.qProhibitedEntry)" 
+        [gtmContext]="'eligibility_prohibitedEntry'">
+      </inz-radio-group>
+      <inz-radio-group [readonly]="readonly" [label]="formFields[FIELD.qConvictedEver].text"
+        [options]="defaultRadioOptions" [attr.id]="FIELD.qConvictedEver" [controlNamePrefix]="FIELD.qConvictedEver"
+        [inputModel]="getFormValue(FIELD.qConvictedEver)"
+        (inputModelChange)="updateFormValue(FIELD.qConvictedEver, $event)"
+        [required]="formFields[FIELD.qConvictedEver].required"
+        [showError]="shouldShowValidationError(FIELD.qConvictedEver)"
+        [errorMessage]="getValidationRuleHint(FIELD.qConvictedEver)"
+        [gtmContext]="'eligibility_convictedEver'">
+      </inz-radio-group>
+      <inz-radio-group *ngIf="getFormValue(FIELD.qConvictedEver)" [readonly]="readonly"
+        [label]="formFields[FIELD.qConvicted5Years].text" [options]="defaultRadioOptions"
+        [attr.id]="FIELD.qConvicted5Years" [controlNamePrefix]="FIELD.qConvicted5Years"
+        [inputModel]="getFormValue(FIELD.qConvicted5Years)"
+        (inputModelChange)="updateFormValue(FIELD.qConvicted5Years, $event)"
+        [required]="formFields[FIELD.qConvicted5Years].required"
+        [showError]="shouldShowValidationError(FIELD.qConvicted5Years)"
+        [errorMessage]="getValidationRuleHint(FIELD.qConvicted5Years)" 
+        [gtmContext]="'eligibility_convicted5Years'">
+      </inz-radio-group>
+      <inz-radio-group *ngIf="getFormValue(FIELD.qConvictedEver)" [readonly]="readonly"
+        [label]="formFields[FIELD.qPrisonLast10Years].text" [options]="defaultRadioOptions"
+        [attr.id]="FIELD.qPrisonLast10Years" [controlNamePrefix]="FIELD.qPrisonLast10Years"
+        [inputModel]="getFormValue(FIELD.qPrisonLast10Years)"
+        (inputModelChange)="updateFormValue(FIELD.qPrisonLast10Years, $event)"
+        [required]="formFields[FIELD.qPrisonLast10Years].required"
+        [showError]="shouldShowValidationError(FIELD.qPrisonLast10Years)"
+        [errorMessage]="getValidationRuleHint(FIELD.qPrisonLast10Years)"
+        [gtmContext]="'eligibility_prisonLast10Years'">
+      </inz-radio-group>
+      
+      <inz-alert id="eligibilityQuestionsAlert" [alertType]="alertType.stop" *ngIf="showHardStop">
+        <span [innerHTML]="'ineligibleEligibilityAction' | translate"></span>
+      </inz-alert>
+    </div>
+  </inz-form-section>
+</form>

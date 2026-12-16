@@ -1,0 +1,15 @@
+<mat-card appearance="outlined" [ngClass]="containerCssClass">
+  <mat-card-header [class.icon-only-card-header]="showAlertType === false">
+    <div mat-card-avatar [ngClass]="imageCssClass">
+    </div>
+
+    <h2 class="inz-style-h2-main-section-title"
+      *ngIf="showAlertType === true">{{ (title + "AlertTitle") | translate }}</h2>
+    <h4 class="inz-style-h4-sub-section-title"
+      *ngIf="!!titleMarkdown">{{titleMarkdown | translate}}</h4>
+  </mat-card-header>
+
+  <mat-card-content>
+    <ng-content></ng-content>
+  </mat-card-content>
+</mat-card>

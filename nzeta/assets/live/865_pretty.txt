@@ -1,0 +1,141 @@
+(self.webpackChunkInz_Eta_Capture_Web=self.webpackChunkInz_Eta_Capture_Web||[]).push([[865],{3865:(p,m,e)=>{"use strict";e.r(m),e.d(m,{CheckStatusModule:()=>f});var c=e(1635),l=e(4438),u=e(177),C=e(8982),x=e(3631);var d,s,b=e(5594),D=e.n(b),I=e(4549),i=e(8900),F=e(1610),z=e(2935),A=e(585);(s=d||(d={})).qEtaHolder="qEtaHolder",s.btnSearch="btnSearch",s.btnCheckAnother="btnCheckAnother",s.etavr054="etavr054",s.etavr060="etavr060",s.etaGuidanceLabel="etaGuidanceLabel";let h=class extends F.m{constructor(){super(...arguments),this._resultData=null,this._datePipe=new u.vh("en-NZ"),this.showApiError=!1,this._etaNumRegEx=new RegExp(/\d+/),this._scrollToInvalidControl=!1,this.FIELD=d}ngOnInit(){super.registerFormFields([d.qEtaHolder]),this.registerListeners()}ngOnDestroy(){this.cleanupSubscriptions()}ngAfterViewChecked(){!0===this._scrollToInvalidControl&&this.scrollToInvalidControls()}onSearchClick(t){if(this.showValidationErrors=!0,this.showApiError=!1,!1===this.validate())return void(this._scrollToInvalidControl=!0);const n={...this.etaSearchComponent?this.etaSearchComponent.getFormData():{},...this.biographicSearchComponent?this.biographicSearchComponent.getFormData():{}};n.qDOB&&(n.qDOB=this._datePipe.transform(n.qDOB,"yyyy-MM-dd")),n.qPassportExpiryDate&&(n.qPassportExpiryDate=this._datePipe.transform(n.qPassportExpiryDate,"yyyy-MM-dd")),this.services.busyService.show();const L={etaReferenceNumber:n.qEtaNumber||null,citizenship:(n.qCitizenship||"").toString().split("|")[0]||"",travelDocumentNumber:n.qPassportNumber,passportExpiryDate:n.qPassportExpiryDate||null,dateOfBirth:n.qDOB||null};this.services.travelAuthorityApi.searchStatus(L).subscribe({next:E=>{if(Array.isArray(E)){this.services.busyService.hide();const S=function(o){return o?I.c9.fromISO(o,{zone:"Pacific/Auckland"}).toFormat("dd LLLL yyyy"):""},P=["Invalid (Withdrawn)","Invalid (Replaced)","Refused"];this._resultData=new Array,E.forEach(o=>{this._resultData.push({etaReferenceNumber:o.etaReferenceNumber,etaStatus:o.status,etaExpiryDate:S(o.expiryDate),conditions:o.conditionText,passportNumber:o.travelDocumentNumber,passportExpiryDate:S(o.passportExpiryDate),showPassportExpiryError:o.showPassportExpiryError,hideEtaExpiry:P.includes(o.status),hideConditions:!o.conditionText})}),this.sortResultData(),window.scrollTo(0,0)}},error:()=>{this.services.busyService.hide()}})}onCheckAnotherClick(t){this.reset()}status(){const t=["super",this.etaSearchComponent,this.biographicSearchComponent];for(const r of t){if(!r)continue;let a;if("string"==typeof r&&"super"===r){if(!this.isRequiredFieldsFulfilled())return i.aW.notAllRequiredFieldsAreFilled;a=super.status()}else r&&(a=r.status());if(a!==i.aW.noError)return a}return i.aW.noError}reset(){this.showValidationErrors=!1,this.updateFormValue(d.qEtaHolder,null,!1),this.etaSearchComponent&&this.etaSearchComponent.reset(),this.biographicSearchComponent&&this.biographicSearchComponent.reset(),this._resultData=null}validate(){return this.status()===i.aW.noError}getInvalidControls(t=null){const r=this.subComponents;for(let a of r)a&&(t=a.getInvalidControls(t));return t}get showGuidance(){return null===this.resultData||this.resultData&&this.showNotFound}get resultData(){return this._resultData?this._resultData.length>0?this._resultData:[]:null}get qEtaHolder(){return this.getFormValue(this.FIELD.qEtaHolder)}get showNotFound(){return this._resultData&&0===this._resultData.length}get notFoundMessage(){return"etadisr060"}sortResultData(){!this._resultData||this._resultData.length<2||this._resultData.sort((t,r)=>{if(t.etaStatus!==r.etaStatus)return i.Ph.indexOf(t.etaStatus)-i.Ph.indexOf(r.etaStatus);if(t.etaStatus===i.Ey.issued||t.etaStatus===i.Ey.expired)return(r.etaExpiryDate||"").localeCompare(t.etaExpiryDate||"");return+this._etaNumRegEx.exec(t.etaReferenceNumber)[0]-+this._etaNumRegEx.exec(r.etaReferenceNumber)[0]})}registerListeners(){this.registerSubscription(()=>this.services.loggerService.notifier.subscribe(t=>{tt.utils.isContains(this.services.urlService.childPath,"check-status")&&t&&"error"===t.type&&"api"===t.description&&(this.showApiError=!0)}))}get subComponents(){return[this.etaSearchComponent,this.biographicSearchComponent].filter(r=>!!r)}scrollToInvalidControls(){this._scrollToInvalidControl=!1;const t=this.getInvalidControls(),r=(t||[]).length;if(0===r)return;const a=r>1?"checkStatusPageLevelErrorAlert":t[0],n=this.document.getElementById(a);n&&zenscroll.to(n)}static#t=this.propDecorators={etaSearchComponent:[{type:l.Uct,args:[A.y,{static:!1}]}],biographicSearchComponent:[{type:l.Uct,args:[z.s,{static:!1}]}]}};h=(0,c.Cg)([(0,l.uAl)({selector:"inz-eta-check-status",template:'<div class="form-container">
+  <div class="form-content">
+
+    <div class="inz-eta-checkstatus-guidance" *ngIf="showGuidance">
+      <inz-locale-toggle *ngIf="showGuidance" [title]="i18nStrings.getItem(\'etaCheckStatusGuidance\').title"
+        [showRequiredFieldsIndicator]="true">
+      </inz-locale-toggle>
+
+      <div class="inz-style-intro-copy bottom-margin-20"
+          [innerHTML]="i18nStrings.getItem(\'etaCheckStatusGuidance\').guidance | translate">
+      </div>
+    </div>
+
+    <div *ngIf="showApiError" class="padding-bottom">
+      <inz-alert [alertType]="alertType.error">
+        <h3>{{apiErrorMessage | translate}}</h3>
+      </inz-alert>
+    </div>
+    <ng-template [ngIf]="showValidationErrors && !validate()">
+      <inz-alert [alertType]="alertType.sorry" id="checkStatusPageLevelErrorAlert">
+        {{i18nStrings.getItem(FIELD.etaGuidanceLabel)?.validationError?.text | translate}}
+      </inz-alert>
+    </ng-template>\x3c!-- // end of error-alert --\x3e
+    <div *ngIf="resultData && showNotFound">
+      <inz-alert [alertType]="alertType.warning">
+        <h3>{{notFoundMessage | translate}}</h3>
+      </inz-alert>
+    </div>
+
+
+    <div id="search-criteria" *ngIf="resultData === null || (resultData && showNotFound)">
+      <inz-form-section [showHeader]="false" id="eta-holder">
+        <inz-radio-group [label]="formFields[FIELD.qEtaHolder].text"
+                         [options]="defaultRadioOptions"
+                         [readonly]="readonly"
+                         [controlNamePrefix]="FIELD.qEtaHolder"
+                         [id]="FIELD.qEtaHolder"
+                         [inputModel]="getFormValue(FIELD.qEtaHolder)"
+                         (inputModelChange)="updateFormValue(FIELD.qEtaHolder, $event, false)"
+                         [required]="formFields[FIELD.qEtaHolder].required"
+                         [showError]="shouldShowValidationError(FIELD.qEtaHolder)"
+                         [errorMessage]="getValidationRuleHint(FIELD.qEtaHolder)"
+                         [helpText]="formFields[FIELD.qEtaHolder].helpText">
+        </inz-radio-group>
+      </inz-form-section> \x3c!-- // end of main-question --\x3e
+
+
+      <inz-eta-search #etaSearch *ngIf="qEtaHolder === true" [showValidationErrors]="showValidationErrors">
+      </inz-eta-search> \x3c!-- // end of eta-search --\x3e
+
+      <inz-biographic-search #biographicSearch *ngIf="qEtaHolder === false" [showValidationErrors]="showValidationErrors">
+      </inz-biographic-search> \x3c!-- // end of biographicSearch --\x3e
+
+
+      <inz-eta-application-footer [hideGuidanceText]="true" *ngIf="qEtaHolder !== undefined">
+        <button mat-raised-button color="accent" (click)="onSearchClick($event)">
+          {{\'btnSearch\' | translate}}
+        </button>
+      </inz-eta-application-footer> \x3c!-- // end of application-footer --\x3e
+
+    </div> \x3c!-- // end of search-criteria --\x3e
+
+
+    <div id="search-result" *ngIf="resultData && !showNotFound">
+      <inz-eta-status-result [result]="resultData"></inz-eta-status-result>
+
+      <inz-eta-application-footer [hideGuidanceText]="true">
+        <button id="btn-recheck-status" mat-raised-button color="accent" (click)="onCheckAnotherClick($event)">
+          {{\'btnCheckAnother\' | translate}}
+        </button>
+      </inz-eta-application-footer>
+    </div> \x3c!-- // end of search-result --\x3e
+
+
+  </div>
+</div>
+',styles:[D()]})],h);var v=e(1188);const w=[{path:"",component:h,children:[]}];let g=class{};g=(0,c.Cg)([(0,l.UQu)({imports:[v.iI.forChild(w)],exports:[v.iI]})],g);var k=e(2338),q=e(8018);let f=class{};f=(0,c.Cg)([(0,l.UQu)({declarations:[h],imports:[u.MD,C.J,x.K,g,k.b,q.h],exports:[h]})],f)},5594:(p,m,e)=>{var c=e(8564),u=e(8557)(c);u.push([p.id,':host {
+  display: block;
+  padding-bottom: 50px;
+}
+
+:host ::ng-deep .app-readonly .span-form-readonly-value {
+  font-family: "gustan-book", "Arial", "Helvetica Neue", "Sans-Serif" !important;
+  font-size: 16px;
+}
+:host ::ng-deep inz-eta-application-footer button#btn-recheck-status {
+  text-transform: none !important;
+}
+
+.form-container {
+  display: block;
+  margin: 0 auto;
+  max-width: 75%;
+  position: relative;
+}
+.form-container .form-content {
+  margin: 42px auto auto;
+}
+
+#requiredFieldAlert {
+  display: flex;
+  font-size: 16px;
+  color: rgb(50, 56, 73);
+}
+#requiredFieldAlert > div.content {
+  align-self: flex-end;
+}
+#requiredFieldAlert > div.content > span {
+  color: rgb(227, 79, 38);
+}
+
+@media screen and (max-width: 945px) {
+  .form-container {
+    max-width: 100%;
+  }
+}
+.inz-eta-checkstatus-guidance {
+  box-sizing: border-box;
+  border-bottom: 1px solid rgb(213, 214, 217);
+  margin-bottom: 30px;
+  color: rgb(50, 56, 73);
+}
+
+.bottom-margin-20 {
+  margin-bottom: 20px;
+}
+
+:host ::ng-deep #requiredFieldAlert {
+  position: relative;
+  top: 60px;
+}
+@media screen and (max-width: 1200px) {
+  :host ::ng-deep #requiredFieldAlert {
+    top: 128px;
+  }
+}
+@media screen and (max-width: 945px) {
+  :host ::ng-deep #requiredFieldAlert {
+    position: static;
+  }
+}',""]),p.exports=u.toString()}}]);

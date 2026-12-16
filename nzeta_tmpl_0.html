@@ -1,0 +1,76 @@
+<div class="form-container">
+  <div class="form-content">
+
+    <div class="inz-eta-checkstatus-guidance" *ngIf="showGuidance">
+      <inz-locale-toggle *ngIf="showGuidance" [title]="i18nStrings.getItem('etaCheckStatusGuidance').title"
+        [showRequiredFieldsIndicator]="true">
+      </inz-locale-toggle>
+
+      <div class="inz-style-intro-copy bottom-margin-20"
+          [innerHTML]="i18nStrings.getItem('etaCheckStatusGuidance').guidance | translate">
+      </div>
+    </div>
+
+    <div *ngIf="showApiError" class="padding-bottom">
+      <inz-alert [alertType]="alertType.error">
+        <h3>{{apiErrorMessage | translate}}</h3>
+      </inz-alert>
+    </div>
+    <ng-template [ngIf]="showValidationErrors && !validate()">
+      <inz-alert [alertType]="alertType.sorry" id="checkStatusPageLevelErrorAlert">
+        {{i18nStrings.getItem(FIELD.etaGuidanceLabel)?.validationError?.text | translate}}
+      </inz-alert>
+    </ng-template><!-- // end of error-alert -->
+    <div *ngIf="resultData && showNotFound">
+      <inz-alert [alertType]="alertType.warning">
+        <h3>{{notFoundMessage | translate}}</h3>
+      </inz-alert>
+    </div>
+
+
+    <div id="search-criteria" *ngIf="resultData === null || (resultData && showNotFound)">
+      <inz-form-section [showHeader]="false" id="eta-holder">
+        <inz-radio-group [label]="formFields[FIELD.qEtaHolder].text"
+                         [options]="defaultRadioOptions"
+                         [readonly]="readonly"
+                         [controlNamePrefix]="FIELD.qEtaHolder"
+                         [id]="FIELD.qEtaHolder"
+                         [inputModel]="getFormValue(FIELD.qEtaHolder)"
+                         (inputModelChange)="updateFormValue(FIELD.qEtaHolder, $event, false)"
+                         [required]="formFields[FIELD.qEtaHolder].required"
+                         [showError]="shouldShowValidationError(FIELD.qEtaHolder)"
+                         [errorMessage]="getValidationRuleHint(FIELD.qEtaHolder)"
+                         [helpText]="formFields[FIELD.qEtaHolder].helpText">
+        </inz-radio-group>
+      </inz-form-section> <!-- // end of main-question -->
+
+
+      <inz-eta-search #etaSearch *ngIf="qEtaHolder === true" [showValidationErrors]="showValidationErrors">
+      </inz-eta-search> <!-- // end of eta-search -->
+
+      <inz-biographic-search #biographicSearch *ngIf="qEtaHolder === false" [showValidationErrors]="showValidationErrors">
+      </inz-biographic-search> <!-- // end of biographicSearch -->
+
+
+      <inz-eta-application-footer [hideGuidanceText]="true" *ngIf="qEtaHolder !== undefined">
+        <button mat-raised-button color="accent" (click)="onSearchClick($event)">
+          {{'btnSearch' | translate}}
+        </button>
+      </inz-eta-application-footer> <!-- // end of application-footer -->
+
+    </div> <!-- // end of search-criteria -->
+
+
+    <div id="search-result" *ngIf="resultData && !showNotFound">
+      <inz-eta-status-result [result]="resultData"></inz-eta-status-result>
+
+      <inz-eta-application-footer [hideGuidanceText]="true">
+        <button id="btn-recheck-status" mat-raised-button color="accent" (click)="onCheckAnotherClick($event)">
+          {{'btnCheckAnother' | translate}}
+        </button>
+      </inz-eta-application-footer>
+    </div> <!-- // end of search-result -->
+
+
+  </div>
+</div>

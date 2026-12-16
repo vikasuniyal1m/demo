@@ -1,0 +1,166 @@
+﻿len 371042
+title RealMe Home &ndash; RealMe
+
+=== LINK TAGS ===
+<link rel="apple-touch-icon" sizes="180x180" href="https://d2ev5dg63zosux.cloudfront.net/static/1e042259/images/favicon/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://d2ev5dg63zosux.cloudfront.net/static/1e042259/images/favicon/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="https://d2ev5dg63zosux.cloudfront.net/static/1e042259/images/favicon/favicon-16x16.png">
+<link rel="manifest" href="https://d2ev5dg63zosux.cloudfront.net/static/1e042259/images/favicon/site.webmanifest">
+<link rel="mask-icon" href="https://d2ev5dg63zosux.cloudfront.net/static/1e042259/images/favicon/safari-pinned-tab.svg" color="#5bbad5">
+<link href='//fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,600,700' rel='stylesheet' type='text/css'>
+<link rel="stylesheet" type="text/css" href="https://d2ev5dg63zosux.cloudfront.net/static/1e042259/assets/screen.css">
+<link href="https://d2ev5dg63zosux.cloudfront.net/static/1e042259/assets/icons/icons-fallback.css" rel="stylesheet">
+
+=== SCRIPTS ===
+https://d2ev5dg63zosux.cloudfront.net/static/1e042259/assets/js/site.bundle.js
+
+=== IMAGES (unique) ===
+https://d2ev5dg63zosux.cloudfront.net/media/images/NZGovt-logo-expanded_English_small.original.png
+https://d2ev5dg63zosux.cloudfront.net/media/images/REA14225_RealMe_Static_Site_Hero_.width-800.format-webp.webp
+https://d2ev5dg63zosux.cloudfront.net/media/images/REA14225_RealMe_Static_Site_Hero.width-1600.format-webp.webp 1600w,
+                                        https://d2ev5dg63zosux.cloudfront.net/med
+https://d2ev5dg63zosux.cloudfront.net/media/images/REA14225_RealMe_Static_Site_Hero_.width-800.format-webp_dyEhmv0.webp
+https://d2ev5dg63zosux.cloudfront.net/media/images/REA14225_RealMe_Static_Site_Hero.width-1600.format-webp_XsStrNl.webp 1600w,
+                                        https://d2ev5dg63zosux.cloudfront
+https://d2ev5dg63zosux.cloudfront.net/media/images/REA14225_RealMe_Static_Site_Hero_.width-800.format-webp_jguuEe6.webp
+https://d2ev5dg63zosux.cloudfront.net/media/images/REA14225_RealMe_Static_Site_Hero.width-1600.format-webp_NIrBkzS.webp 1600w,
+                                        https://d2ev5dg63zosux.cloudfront
+https://d2ev5dg63zosux.cloudfront.net/media/images/REA14225_RealMe_Static_Site_Hero_.width-800.format-webp_DAFoBn3.webp
+https://d2ev5dg63zosux.cloudfront.net/media/images/REA14225_RealMe_Static_Site_Hero.width-1600.format-webp_056LWPp.webp 1600w,
+                                        https://d2ev5dg63zosux.cloudfront
+https://d2ev5dg63zosux.cloudfront.net/media/images/REA14225_RealMe_Static_Site_Hero_.width-800.format-webp_DVDbhRw.webp
+https://d2ev5dg63zosux.cloudfront.net/media/images/REA14225_RealMe_Static_Site_Hero.width-1600.format-webp_9xfdOF8.webp 1600w,
+                                        https://d2ev5dg63zosux.cloudfront
+https://d2ev5dg63zosux.cloudfront.net/media/images/REA14225_RealMe_Static_Site_Hero_.width-800.format-webp_9BzsO8i.webp
+https://d2ev5dg63zosux.cloudfront.net/media/images/REA14225_RealMe_Static_Site_Hero.width-1600.format-webp_klRdN5e.webp 1600w,
+                                        https://d2ev5dg63zosux.cloudfront
+https://d2ev5dg63zosux.cloudfront.net/media/images/REA14225_RealMe_Static_Site_Hero_.width-800.format-webp_j9p2CK2.webp
+https://d2ev5dg63zosux.cloudfront.net/media/images/REA14225_RealMe_Static_Site_Hero.width-1600.format-webp_6pW6Mfa.webp 1600w,
+                                        https://d2ev5dg63zosux.cloudfront
+https://d2ev5dg63zosux.cloudfront.net/media/images/REA14225_RealMe_Static_Site_Hero_.width-800.format-webp_rBRteVx.webp
+https://d2ev5dg63zosux.cloudfront.net/media/images/REA14225_RealMe_Static_Site_Hero.width-1600.format-webp_XViJHe0.webp 1600w,
+                                        https://d2ev5dg63zosux.cloudfront
+https://d2ev5dg63zosux.cloudfront.net/media/images/REA14225_RealMe_Static_Site_Hero_.width-800.format-webp_aW3gs1J.webp
+https://d2ev5dg63zosux.cloudfront.net/media/images/REA14225_RealMe_Static_Site_Hero.width-1600.format-webp_8xjawtK.webp 1600w,
+                                        https://d2ev5dg63zosux.cloudfront
+https://d2ev5dg63zosux.cloudfront.net/media/images/Home.width-640.png
+https://d2ev5dg63zosux.cloudfront.net/media/images/Home2.width-640.png
+https://d2ev5dg63zosux.cloudfront.net/media/images/RealMe_Protecting_your_privacy_4.width-640.png
+https://d2ev5dg63zosux.cloudfront.net/media/images/Home4.width-640.png
+https://d2ev5dg63zosux.cloudfront.net/static/1e042259/images/nzgovt-logo-with-crest-white.png
+
+=== TOP CLASSES ===
+27 [
+27 ]
+9 no-js-hide
+9 banner__slide
+9 banner__image
+8 media-block__item
+8 small-full
+8 medium-half
+7 content-block
+6 cls-1
+6 i
+6 footer__link-right
+6 class
+5 gutters
+4 ][
+4 u-block
+4 media-block
+4 two-fifths
+4 u-bleed@small
+4 img--responsive
+4 three-fifths
+4 u-text-left
+4 section__divider
+3 media-block--reverse
+3 media-block__item--padding-right
+3 icon-link
+3 i-icon-link
+3 footer__link-list
+2 wrapper
+2 section--small
+2 theme--transparent-white
+2 access
+2 access-skip
+2 u-gutter-l
+2 lang-toggle__lang
+2 main-nav-mobile__burger-btn-content
+2 footer__logo
+1 u-hide
+1 st0
+1 st1
+1 header
+1 header__top
+1 header__logo
+1 i-realme-refresh
+1 lang-toggle
+1 u-sr-only
+1 lang-toggle__lang--current
+1 header__login-btn
+1 i-realme-face-symbol
+1 main-nav-mobile
+1 main-nav-mobile__burger-menu
+1 main-nav-mobile__burger-btn
+1 main-nav-mobile__burger-btn-content--is-closed
+1 main-nav-mobile__burger-btn-content--is-open
+1 main-nav-mobile__burger-content
+1 theme--sand
+1 main-nav-desktop
+1 main-nav-desktop__list
+1 main-nav-desktop__list--primary
+1 banner
+
+=== HREFS (internal paths) ===
+//fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,600,700
+/
+/mi/
+https://account.home.realme.govt.nz
+/en-nz/realme-login/
+/en-nz/realme-verified-identity/
+/en-nz/where-to-use-realme/
+/en-nz/protecting-your-privacy/
+/en-nz/work-with-us/
+/en-nz/help/
+mailto:business@realme.govt.nz
+/en-nz/realme-verified-identity/taking-your-own-photo/
+/en-nz/realme-verified-identity/find-realme-partner-store/
+/en-nz/realme-verified-identity/renew-your-verified-identity/
+/en-nz/about-us-new/
+/en-nz/contact-us/
+/en-nz/terms-use/
+/en-nz/privacy/
+/en-nz/changelog/
+https://developers.realme.govt.nz/
+/search/
+/en-nz/site-information/
+
+=== INLINE STYLE COLORS ===
+#5bbad5
+#00aba9
+#ffffff
+#222222
+#000000
+#27B3D3
+#8F8F8F
+#221F20
+#010201
+#DE0000
+#E62100
+#1A1919
+#FFFFFF
+#E30013
+#ED1C24
+
+=== SECTION HEADINGS ===
+Be you. Really.
+RealMe is the most trusted way to prove that you are you, online.
+Real access.
+The real deal.
+No doubt about it.
+Know who you&#x27;re dealing with.
+Real answers.
+
+=== CSS HREFS ===
+https://d2ev5dg63zosux.cloudfront.net/static/1e042259/assets/screen.css
+https://d2ev5dg63zosux.cloudfront.net/static/1e042259/assets/icons/icons-fallback.css

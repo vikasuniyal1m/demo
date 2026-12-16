@@ -1,0 +1,33 @@
+<div class="header" *ngIf="showHeader">
+  <div class="title">
+    <h3 class="inz-style-h3-sub-section-title">{{text | translate}}</h3>
+    <inz-tooltip [cssClass]="'header-help-text'" [helpText]="helpText"></inz-tooltip>
+    <span class="flex-spacer"></span>
+    <div *ngIf="canEdit">
+      <button
+              id="inz-fsc-edit-btn"
+              name="inz-fsc-edit-btn"
+              mat-button
+              color="primary"
+              [disabled]="disableEdit"
+              (click)="onEditClick($event)"
+              *ngIf="readonly">
+        Edit
+      </button>
+
+      <ng-template [ngIf]="!readonly">
+        <button id="inz-fsc-save-btn"
+                name="inz-fsc-save-btn"
+                mat-button color="accent" [disabled]="disableSave" (click)="onSaveClick($event)">Save</button>
+
+        <button id="inz-fsc-cancel-btn"
+                name="inz-fsc-cancel-btn"
+                mat-button [disabled]="disableCancel" (click)="onCancelClick($event)">Cancel</button>
+      </ng-template>
+    </div>
+  </div>
+  <markdown *ngIf="!readonly"
+            [data]="instructionsMarkdown | translate" />
+</div>
+
+<ng-content></ng-content>

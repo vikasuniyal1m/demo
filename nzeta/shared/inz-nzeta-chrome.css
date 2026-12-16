@@ -1,0 +1,15 @@
+/* NZeTA pages: unified clone header mount + subnav stacking */
+#inz-main-nav-mount {
+  position: relative;
+  z-index: 500;
+}
+
+#inz-main-nav-mount .header {
+  position: relative;
+  z-index: 501;
+}
+
+body.inz-mega-nav-open #inz-nzeta-subnav-mount {
+  visibility: hidden;
+  pointer-events: none;
+}

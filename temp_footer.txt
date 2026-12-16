@@ -1,0 +1,87 @@
+﻿footer__quick-links">
+                <div class="footer__links">
+                    
+                        <ul class="footer__items">
+    
+        <li class="footer__item">
+            <a
+                href="/about-us/glossary/"
+                class="link"
+                aria-label="Glossary"
+                
+            >
+                Glossary
+            </a>
+        </li>
+    
+        <li class="footer__item">
+            <a
+                href="/about-us/about-this-site/accessibility/"
+                class="link"
+                aria-label="Accessibility"
+                
+            >
+                Accessibility
+            </a>
+        </li>
+    
+        <li class="footer__item">
+            <a
+                href="/about-us/about-this-site/privacy-statement/"
+                class="link"
+                aria-label="Privacy"
+                
+            >
+                Privacy
+            </a>
+        </li>
+    
+        <li class="footer__item">
+            <a
+                href="/about-us/about-this-site/using-our-website-and-online-tools/terms-of-use-of-our-online-systems/"
+                class="link"
+                aria-label="Terms of use"
+                
+            >
+                Terms of use
+            </a>
+        </li>
+    
+        <li class="footer__item">
+            <a
+                href="/about-us/about-this-site/copyright/"
+                class="link"
+                aria-label="Copyright"
+                
+            >
+                Copyright
+            </a>
+        </li>
+    
+    
+        <li class="footer__item">
+            <a href="#" class="link" @click.prevent="toggleCookiePreferences" aria-label="Cookie preferences">Cookie preferences </a>
+        </li>
+    
+
+</ul>
+
+                    
+                </div>
+                <p class="footer__copyright">Crown copyright Â© 2026</p>
+            </div>
+        </div>
+    </footer>
+
+
+            
+    <div class="cookie-banner bg--darkest-blue"
+         :class="{ 'cookie-banner--active' : shouldShowCookieBanner }">
+        <div class="container">
+            <div class="cookie-banner__content">
+                <div class="cookie-banner__content-col1 site-banner__content-col1">
+                    <h2 class="cookie-banner__title">Cookie Information</h2>
+                </div>
+                <div class="cookie-banner__content-co2 site-banner__content-col2">
+                    <div class="cookie-banner__text">
+                        We use 

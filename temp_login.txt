@@ -1,0 +1,191 @@
+﻿  <modal-component
+        ref="loginSplash"
+        class="splash-login-modal"
+        modal-id="login"
+        variant-class="modal--full splash-login"
+        button-class="hidden-button"
+        button-label="Open login modal"
+        :display-logo="true"
+        initial-focus=".logindecisiontreeblock .step--first .vs__dropdown-toggle input"
+    >
+        <template v-slot:button>
+            Login
+        </template>
+        <template v-slot:content>
+            <div class="splash-container splash--login">
+                
+    
+	   <section class="block bg logindecisiontreeblock ">
+    <div class="container block__container" id="log-into-our-online-systems">
+        
+
+    <div class="decisiontree">
+        <div class="block__title decisiontree-header">
+            
+                <h2 class="decisiontree-title">
+                    Log into our online systems
+                </h2>
+            
+
+            
+        </div>
+
+        
+            <div class="block__content decisiontree-main">
+                <decision-tree-step
+                    step-data="{&quot;ID&quot;:388,&quot;Type&quot;:&quot;Question&quot;,&quot;Title&quot;:&quot;What would you like to do?&quot;,&quot;HideTitle&quot;:0,&quot;FirstStepID&quot;:388,&quot;NextStepAction&quot;:&quot;\/home\/getNextStepDataForAnswer\/&quot;,&quot;Answers&quot;:[{&quot;ClassName&quot;:&quot;App\\LoginDecisionTree\\LoginDecisionTreeAnswer&quot;,&quot;LastEdited&quot;:&quot;2025-05-21 10:04:04&quot;,&quot;Created&quot;:&quot;2024-11-11 10:34:01&quot;,&quot;Version&quot;:9,&quot;Title&quot;:&quot;Start, edit or check the status of an application&quot;,&quot;Sort&quot;:0,&quot;QuestionID&quot;:388,&quot;ResultingStepID&quot;:389,&quot;ID&quot;:378,&quot;RecordClassName&quot;:&quot;App\\LoginDecisionTree\\LoginDecisionTreeAnswer&quot;,&quot;Locale&quot;:&quot;en_NZ&quot;,&quot;SourceLocale&quot;:&quot;en_NZ&quot;},{&quot;ClassName&quot;:&quot;App\\LoginDecisionTree\\LoginDecisionTreeAnswer&quot;,&quot;LastEdited&quot;:&quot;2025-05-21 10:04:04&quot;,&quot;Created&quot;:&quot;2024-11-11 11:14:50&quot;,&quot;Version&quot;:7,&quot;Title&quot;:&quot;Verify the details of current New Zealand visa holders&quot;,&quot;Sort&quot;:0,&quot;QuestionID&quot;:388,&quot;ResultingStepID&quot;:391,&quot;ID&quot;:381,&quot;RecordClassName&quot;:&quot;App\\LoginDecisionTree\\LoginDecisionTreeAnswer&quot;,&quot;Locale&quot;:&quot;en_NZ&quot;,&quot;SourceLocale&quot;:&quot;en_NZ&quot;}],&quot;CTAResultLink&quot;:null,&quot;CTAResultLinkTitle&quot;:null,&quot;CTAResultLinkIsExternal&quot;:null,&quot;CTAResultLinkType&quot;:null,&quot;CTAResultSecondaryLink&quot;:null,&quot;CTAResultSecondaryLinkTitle&quot;:null,&quot;CTAResultSecondaryLinkIsExternal&quot;:null,&quot;Content&quot;:null,&quot;RestartButtonAction&quot;:&quot;\/#log-into-our-online-systems&quot;,&quot;RestartButtonText&quot;:&quot;Start again?&quot;}"
+                    :is-first-step="true"
+                    theme="dropdown"
+                    field-type="dropdown"
+                >
+                </decision-tree-step>
+            </div>
+        
+    </div>
+
+
+    </div>
+</section>
+
+    
+
+
+            </div>
+            <div class="splash-login__pattern">
+            </div>
+        </template>
+    </modal-component>
+    
+
+
+    
+    <div class="welcome-screen">
+        <modal-component
+            class="welcome-screen"
+            modal-id="welcome-screen"
+            :hide-button="true"
+            variant-class="modal--full"
+            button-class="header__actions-button header__actions-button--search"
+            :display-logo="true">
+            <template v-slot:content>
+                <div>
+                    <div class="welcome-screen__pattern-wrapper">
+                        <img
+                            src="/_resources/themes/app/dist/patterns/waharoa.svg?m=1783974477"
+                            alt="Waharoa Pattern"
+                            class="welcome-screen__pattern"/>
+                    </div>
+                    <h1 class="welcome-screen__title-wrapper">
+                        <span class="welcome-screen__title">Welcome</span>
+                        <span class="welcome-screen__subtitle">Nau mai, haere mai</span>
+                    </h1>
+                </div>
+            </template>
+        </modal-component>
+    </div>
+
+
+</header>
+
+
+            <main id="main" class="main">
+                
+    <section class="hero hero--homepage bg--wave">
+        
+        <div class="hero__content">
+            <div class="container">
+                <div class="hero__text-wrapper">
+                    
+                    
+                        <p class="hero__eyebrow">Immigration New Zealand</p>
+                    
+
+                    
+                    <h1 class="hero__title" tabindex="-1">
+                        <span class="hero__title-main">Apply now to visit, study, work or live in New Zealand</span>
+
+                        
+                    </h1>
+
+                    
+                </div>
+            </div>
+
+            
+            
+                <span class="hero__pattern"></span>
+            
+        </div>
+
+    </section>
+
+
+<div class="home-page__elemental" >
+    
+    
+	   <section class="block bg newsannouncementsblock bg--grey">
+    <div class="container block__container" id="e3346">
+        
+    
+        <div class="news-announcements-block">
+            <div class="news-announcements-block__heading-wrapper">
+                
+                
+                    <h2 class="news-announcements-block__title">
+                        Latest announcements
+                    </h2>
+                
+
+                
+                
+                    <a href="/about-us/news-centre/" class="btn news-announcements-block__listing-link">
+                        All announcements
+                    </a>
+                
+            </div>
+
+            
+            <ul class="news-announcements-block__list">
+                
+                    <li class="news-announcements-block__list-item">
+                        <a
+                            href="/about-us/news-centre/improvements-to-the-pathway-student-visa/"
+                            class="tile tile--news-announcements">
+                            
+                            
+                                <span class="tile__date">
+                                    9 Jul 2026
+                                </span>
+                            
+
+                            
+                            
+                                <h3 class="tile__title">
+                                    Improvements to the Pathway Student Visa to better support international students
+                                </h3>
+                            
+
+                            
+                            
+                                <span class="tile__summary">
+                                    The Government is making new changes to the Pathway Student Visa (PSV). This will give international students more flexibility in their study plans.
+                                </span>
+                            
+
+                            
+                            <ul class="tile__terms">
+                                
+                                    <li class="tile__term">
+                                        <news-topic-tag
+                                            topic-filter="news_type_id"
+                                            topic-id="23"
+                                            topic-name="Announcement"
+                                            listing-page-link="/about-us/news-centre/?news_type_id=23">
+                                        </news-topic-tag>
+                                    </li>
+                                
+
+                                
+                                    <li class="tile__term">
+                                        <news-topic-tag
+                                   

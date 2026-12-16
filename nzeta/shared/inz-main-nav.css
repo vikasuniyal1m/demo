@@ -1,0 +1,492 @@
+/* Immigration NZ header + mega menu — mirrors live app.css tokens (html/body 10px on live) */
+#inz-main-nav-mount {
+  --color-darkest-blue: #1e222c;
+  --color-dark-blue: #323849;
+  --color-dark-blue-50: #999ca4;
+  --color-dark-blue-80: #5b606d;
+  --color-blue: #0e7ac3;
+  --color-white: #fff;
+  --color-aqua: #19b8e5;
+  --inz-nav-text: var(--color-darkest-blue);
+  --inz-nav-muted: var(--color-dark-blue-80);
+  --inz-nav-link: var(--color-blue);
+  --inz-nav-max: 117em;
+  position: relative;
+  z-index: 500;
+  font-size: 10px;
+}
+
+.inz-local-header {
+  --header-bg: var(--color-white);
+  --header-text-color: var(--color-darkest-blue);
+  --header-text-color-current: var(--color-blue);
+  font-family: "Helvetica Neue", arial, sans-serif;
+  font-size: 10px;
+  color: var(--header-text-color);
+  background: var(--header-bg);
+  border-bottom: 0.1em solid var(--color-dark-blue-50);
+  position: relative;
+  z-index: 200;
+  isolation: isolate;
+}
+
+.inz-local-header,
+.inz-local-header * {
+  box-sizing: border-box;
+}
+
+.inz-local-header a {
+  color: var(--inz-nav-link);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.inz-local-header a:hover {
+  color: #005a9e;
+}
+
+.inz-local-header > .header__container {
+  position: relative;
+  max-width: var(--inz-nav-max);
+  margin: 0 auto;
+  width: auto;
+  padding: 1.5em 2em 0;
+}
+
+@media (min-width: 768px) {
+  .inz-local-header > .header__container {
+    padding-left: 3em;
+    padding-right: 3em;
+  }
+}
+
+@media (min-width: 992px) {
+  .inz-local-header > .header__container {
+    padding-top: 2em;
+    padding-left: 4em;
+    padding-right: 4em;
+  }
+}
+
+.inz-local-header .header__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1em;
+  margin-bottom: 1em;
+}
+
+.inz-local-header .header__logo img {
+  height: 5em;
+  width: auto;
+  max-width: 20em;
+  display: block;
+}
+
+.inz-local-header .header__logo svg {
+  display: block;
+  height: auto;
+}
+
+.inz-local-header .header__logo .header__logo-mobile {
+  width: 15.7em;
+  max-height: 5em;
+}
+
+.inz-local-header .header__logo .header__logo-desktop {
+  display: none;
+  width: 20em;
+  max-height: 6.4em;
+}
+
+@media (min-width: 768px) {
+  .inz-local-header .header__logo .header__logo-mobile {
+    display: none;
+  }
+
+  .inz-local-header .header__logo .header__logo-desktop {
+    display: block;
+  }
+}
+
+
+.inz-nav-root {
+  position: relative;
+}
+
+.inz-mega-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(30, 34, 44, 0.45);
+  z-index: 480;
+  border: none;
+  padding: 0;
+  margin: 0;
+  cursor: default;
+}
+
+.inz-mega-overlay[hidden] {
+  display: none !important;
+}
+
+.inz-mega-portal {
+  position: relative;
+  z-index: 490;
+  pointer-events: none;
+}
+
+.inz-mega-portal .mega-nav__holder {
+  pointer-events: auto;
+}
+
+.inz-mega-portal .mega-nav__holder {
+  display: none;
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: var(--inz-mega-top, 11.2em);
+  margin-top: 0;
+  overflow: hidden;
+  z-index: 490;
+  width: 100%;
+}
+
+.inz-mega-portal .mega-nav__holder.mega-nav--active,
+.inz-mega-portal .mega-nav__holder.is-open {
+  display: block;
+}
+
+.inz-mega-portal .mega-nav__holder.bg--darkest-blue {
+  --text-color: var(--color-white);
+  --link-color: var(--color-white);
+  --outline-color: var(--color-aqua);
+  --close-icon-focus-bg: var(--color-darkest-blue);
+  --close-icon-hover-bg: var(--color-dark-blue-80);
+  --close-icon-fill: var(--color-white);
+  background-color: var(--color-darkest-blue);
+  color: var(--text-color);
+  font-size: 10px;
+}
+
+.inz-mega-portal .mega-nav__holder.bg--darkest-blue *,
+.inz-mega-portal .mega-nav__holder.bg--darkest-blue *::before,
+.inz-mega-portal .mega-nav__holder.bg--darkest-blue *::after {
+  box-sizing: border-box;
+}
+
+.inz-mega-portal .mega-nav.container {
+  position: relative;
+  margin: 0 auto;
+  max-width: var(--inz-nav-max);
+  width: auto;
+  padding: 2.4em 2em 0;
+  z-index: 2;
+}
+
+@media (min-width: 768px) {
+  .inz-mega-portal .mega-nav.container {
+    padding-left: 3em;
+    padding-right: 3em;
+  }
+}
+
+@media (min-width: 992px) {
+  .inz-mega-portal .mega-nav.container {
+    padding-top: 2.6em;
+    padding-left: 4em;
+    padding-right: 4em;
+  }
+}
+
+.inz-mega-portal .mega-nav__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  padding: 0 0 1.6em;
+}
+
+.inz-mega-portal .mega-nav__close {
+  align-items: center;
+  background: transparent;
+  border: none;
+  border-radius: 0.2em;
+  color: var(--color-white);
+  cursor: pointer;
+  display: flex;
+  font-family: inherit;
+  font-size: 1.2em;
+  font-weight: 400;
+  gap: 0.7em;
+  padding: 0.4em;
+  text-transform: uppercase;
+}
+
+.inz-mega-portal .mega-nav__close-icon svg {
+  fill: var(--close-icon-fill, var(--color-white));
+  border-radius: 100%;
+  height: 1.6em;
+  width: 1.6em;
+  padding: 0.1em;
+}
+
+.inz-mega-portal .mega-nav__close:hover {
+  background: var(--close-icon-hover-bg, var(--color-dark-blue-80));
+}
+
+.inz-mega-portal .mega-nav__close:focus-visible {
+  outline: 0.2em solid var(--outline-color);
+  outline-offset: 0.2em;
+  background: var(--close-icon-focus-bg);
+}
+
+.inz-mega-portal .mega-nav__content {
+  display: flex;
+  flex-direction: column;
+  gap: 3em;
+  padding-bottom: 6em;
+  position: relative;
+  z-index: 2;
+  font-family: "Helvetica Neue", arial, sans-serif;
+}
+
+@media (min-width: 992px) {
+  .inz-mega-portal .mega-nav__content {
+    flex-direction: row;
+    gap: 10em;
+  }
+}
+
+.inz-mega-portal .mega-nav__page-info {
+  max-width: 32em;
+}
+
+.inz-mega-portal .navigation__page-title {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4em;
+  font-size: 2.8em;
+  font-weight: 700;
+  color: var(--link-color);
+  margin-bottom: 1.2em;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.inz-mega-portal .navigation__page-title .navigation--primary,
+.inz-mega-portal .navigation__page-title .navigation--alt {
+  color: var(--link-color);
+}
+
+.inz-mega-portal .navigation__page-title:hover {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.inz-mega-portal .navigation__arrow {
+  display: inline-flex;
+  align-items: center;
+  fill: currentColor;
+  height: 1.6em;
+  width: 2.3em;
+  margin-top: 0.4em;
+}
+
+.inz-mega-portal .navigation__arrow svg {
+  fill: currentColor;
+}
+
+.inz-mega-portal .mega-nav__page-info .paragraph {
+  font-size: 1.5em;
+  line-height: 1.55;
+  color: var(--text-color);
+  margin: 0;
+  max-width: 36em;
+}
+
+.inz-mega-portal .mega-nav__items {
+  width: 100%;
+}
+
+.inz-mega-portal .mega-nav__links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5em 3em;
+  color: var(--text-color);
+}
+
+@media (min-width: 768px) {
+  .inz-mega-portal .mega-nav__links {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.inz-mega-portal .mega-nav__item {
+  margin: 0;
+  list-style: none;
+}
+
+.inz-mega-portal .bg--darkest-blue .navigation--child-link {
+  display: block;
+  font-size: 1.5em;
+  font-weight: 700;
+  color: var(--link-color) !important;
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.inz-mega-portal .bg--darkest-blue .navigation--child-link:hover {
+  color: rgba(255, 255, 255, 0.8) !important;
+}
+
+.inz-mega-portal .mega-nav__pattern {
+  background: var(--color-dark-blue);
+  bottom: 0;
+  height: 100%;
+  left: 0;
+  pointer-events: none;
+  position: absolute;
+  width: 24.4em;
+  -webkit-mask-image: url("https://www.immigration.govt.nz/_resources/themes/app/dist/images/takarangi-left.svg");
+  mask-image: url("https://www.immigration.govt.nz/_resources/themes/app/dist/images/takarangi-left.svg");
+  -webkit-mask-position: left bottom;
+  mask-position: left bottom;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 24.4em auto;
+  mask-size: 24.4em auto;
+  z-index: 1;
+}
+
+.inz-local-header .header__utilities {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.6em 2.8em;
+  font-size: 1.6em;
+  font-weight: 400;
+}
+
+.inz-local-header .header__utilities a {
+  color: var(--inz-nav-text);
+}
+
+.inz-local-header .header__utilities a:hover {
+  color: var(--inz-nav-link);
+}
+
+.inz-local-header .header__login {
+  display: inline-block;
+  background: #0e7ac3;
+  color: #fff !important;
+  padding: 0.9em 2em;
+  border-radius: 0.25em;
+  font-weight: 700;
+  font-size: 1em;
+}
+
+.inz-local-header .header__login:hover {
+  background: #005a9e;
+  color: #fff !important;
+}
+
+.inz-local-header .header__bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 0.1em solid var(--color-dark-blue-50);
+  padding: 0.4em 0 0;
+  position: static;
+}
+
+.inz-local-header .primary-nav {
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 0 0.5em;
+}
+
+.inz-local-header .mega-nav {
+  position: static;
+  list-style: none;
+}
+
+.inz-local-header .mega-nav__trigger {
+  display: flex;
+  align-items: center;
+  gap: 0.25em;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font: inherit;
+  color: var(--inz-nav-text);
+  padding: 1.4em 1.6em;
+  font-size: 1.6em;
+  font-weight: 700;
+}
+
+.inz-local-header .mega-nav__trigger .navigation--primary {
+  color: #1e222c;
+  font-weight: 700;
+}
+
+.inz-local-header .mega-nav__trigger:hover,
+.inz-local-header .mega-nav__trigger[aria-expanded="true"] {
+  color: var(--inz-nav-link);
+}
+
+.inz-local-header .navigation--alt {
+  font-weight: 400;
+  color: var(--inz-nav-muted);
+  margin-left: 0.4em;
+  font-size: 1em;
+}
+
+.inz-local-header .navigation__chevron {
+  display: inline-flex;
+  width: 1.2em;
+  margin-left: 0.2em;
+  opacity: 0.7;
+}
+
+.inz-local-header .navigation__chevron svg {
+  width: 100%;
+  height: auto;
+  fill: currentColor;
+}
+
+.inz-local-header .header__search {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 1em;
+  color: var(--inz-nav-text);
+  font-size: 1.6em;
+}
+
+.inz-local-header .mega-nav__holder {
+  display: none !important;
+}
+
+.inz-local-header .mega-nav__holder.mega-nav--active,
+.inz-local-header .mega-nav__holder.is-open {
+  display: none !important;
+}
+
+body.inz-mega-nav-open {
+  overflow: hidden;
+}
+
+body.inz-mega-nav-open #inz-nzeta-subnav-mount {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+html.inz-update-page-root .header2019.inz-local-replaced-header {
+  display: none;
+}

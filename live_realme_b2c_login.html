@@ -1,0 +1,128 @@
+<!doctype html><html><head><title>RealMe - Login</title><meta charset=utf-8><meta http-equiv=x-ua-compatible content="IE=edge,chrome=1"><meta http-equiv=imagetoolbar content="no"><meta name=robots content="all"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><link rel="shortcut icon" href=https://config.realme.govt.nz/b2c-ui/images/icons/favicon.ico type=image/x-icon data-preload=true><link rel=stylesheet type=text/css href=https://config.realme.govt.nz/b2c-ui/css/bundle.min.85b9be4b6cb793fda7483c9f55ca93a0ab1d24395a197a78643de217183d4347c29fd79f3610ccc29d8baada91ab40fc5c46b2ae6780c5de369bc74ba8bda637.css integrity="sha512-hbm+S2y3k/2nSDyfVcqToKsdJDlaGXp4ZD3iFxg9Q0fCn9efNhDMwp2LqtqRq0D8XEayrmeAxd42m8dLqL2mNw==" data-preload=true><script src=https://config.realme.govt.nz/b2c-ui/js/realme-b2c.min.cafc0afbcef9fa1f8550da21b829df3d8249ca75b86848ea34f2470d95a557e4ed2b98cc44ce9206c1111db0dc2138cbc2c7a9923292c515420127b9c274f5d8.js integrity="sha512-yvwK+875+h+FUNohuCnfPYJJynW4aEjqNPJHDZWlV+TtK5jMRM6SBsERHbDcITjLwsepkjKSxRVCASe5wnT12A==" data-preload=true></script><script type=text/javascript data-preload=true>(function waitOnPageReady(){if(window.pageReady){initialize();}else{setTimeout(waitOnPageReady,0);}})();</script><style data-preload=true>.working{display:none}div.wrapper{margin-bottom:24px}#api div.intro{display:none}#api div.divider{display:none}#api .create{display:none}button.accountButton{display:inline;font-family:inter;color:#d64309;font-weight:600;text-decoration:none;background:0 0!important;border:none;padding:0!important;cursor:pointer;font-size:100%}button.accountButton:hover,button.accountButton:focus{text-decoration:underline}.entry{position:relative}.entry .entry-item+.entry-item{margin-top:1rem}.working:not([style*="display: none"])+.buttons{display:none}.banner-message.error{color:#222}.banner-message.error ul{padding-left:2rem}.error.pageLevel{display:none!important}.btn-icon section,.btn-icon span,.btn-icon img{pointer-events:none}</style><script type=text/javascript data-preload=true>function initialize(){realMeCommon.initLogin('Go back to ');["click","submit"].forEach(event=>{document.addEventListener(event,realMeCommon.handleSessionExpiry,true);});let isFirstShow=true;$(document).on('showEvent',function(){$('.error.itemLevel').each(function(){if(isFirstShow&&$(this).css('display')!=='none'){$(this).hide();$('input').removeClass('highlightError');isFirstShow=false;}});});$('#password').siblings('label[for="password"]').text('Password');if(document.getElementById("next")){var existingButtonText=document.getElementById("next").innerText;var loginBtnContent=document.getElementById("loginBtnContent").innerHTML;var replacedButtonContent=loginBtnContent.replace("LOG_IN",existingButtonText);$("#next").html(replacedButtonContent).addClass("btn-icon");}
+if(document.getElementById("continue")){var existingButtonText=document.getElementById("continue").innerText;var loginBtnContent=document.getElementById("loginBtnContent").innerHTML;var replacedButtonContent=loginBtnContent.replace("LOG_IN",existingButtonText);$("#continue").html(replacedButtonContent).addClass("btn-icon");$("#continue").removeClass("btn-green");}
+let reCaptchaUserToken=$("#reCaptchaUserToken");if(reCaptchaUserToken){reCaptchaUserToken.closest("li").addClass("removed");}
+var createAccountBtn=document.getElementById("createAccountBtn").innerHTML;$("#createAccount").html(createAccountBtn).addClass("btn-icon");$(".working").hide();var userName=$("#signInName");userName.addClass("control");userName.addClass("input");userName.removeAttr("pattern");setTimeout(()=>{userName.focus()},300)
+var password=document.getElementById("password");var capsLockMessage=$("<div>",{id:"capsLockMessage",class:"error",html:'Your caps lock key is on',});$("#password").parent().append(capsLockMessage);capsLockMessage.hide();password.addEventListener("keyup",function(event){if(event.getModifierState&&event.getModifierState("CapsLock")){capsLockMessage.show();}else{capsLockMessage.hide();}});var registerBtn=document.getElementById("createAccount");if(registerBtn){document.getElementById("createButtonPlaceHolder").appendChild(registerBtn);$("#select-left").click(function(){$(".split-page-left").addClass("is-selected");$(".split-page-right").removeClass("is-selected");});$("#select-right").click(function(){$(".split-page-left").removeClass("is-selected");$(".split-page-right").addClass("is-selected");});}else{$(".split-page-right").hide();$(".mobile-split-select ul").hide();}
+var forgotUsername=document.getElementById("LocalAccountForgotUsernameExchange");if(forgotUsername){document.getElementById("forgotUsernamePassword").appendChild(forgotUsername);}
+var forgotPassword=document.getElementById("LocalAccountForgotPasswordExchange");if(forgotPassword){if(forgotUsername){$("#forgotUsernamePassword").append("<span> or </span>");}
+document.getElementById("forgotUsernamePassword").appendChild(forgotPassword);}
+var forgotUsernameAltFlow=document.getElementById("LocalAccountForgotUsernameExchangeAltFlow");if(forgotUsernameAltFlow){document.getElementById("forgotUsernamePassword").appendChild(forgotUsernameAltFlow);}
+var forgotPasswordAltFlow=document.getElementById("LocalAccountForgotPasswordExchangeAltFlow");if(forgotPasswordAltFlow){if(forgotUsernameAltFlow){$("#forgotUsernamePassword").append("<span> or </span>");}
+document.getElementById("forgotUsernamePassword").appendChild(forgotPasswordAltFlow);}
+$("#createAccount").addClass("btn primary");$("#customLoginMessage,#customErrorMessage, #globalMessage, #globalMessageExpiry").closest("li").hide();$("#authenticationContext").closest("li").hide();var globalMessage=realMeCommon.getClaimValue("globalMessage","");var globalMessageExpiry=realMeCommon.getClaimValue("globalMessageExpiry","");if(globalMessage!==""&&(globalMessageExpiry===""||new Date(globalMessageExpiry)>new Date())){$("#global-message").html(unescapeHtml(globalMessage)).show().closest(".banner-message").show();}
+var customLoginMessage=realMeCommon.getClaimValue("customLoginMessage","");if(customLoginMessage!==""){$("#agency-message").html(unescapeHtml(customLoginMessage)).show().closest(".banner-message").show();}
+var customErrorMessage=realMeCommon.getClaimValue("customErrorMessage","");if(customErrorMessage!==""){$("#agency-error-message").html(unescapeHtml(customErrorMessage)).show();}
+$('form').on('submit',function(){var hasItemError=$(".error.itemLevel:visible").length>0;if(!hasItemError){$('#next').hide();}});checkForServerError();$("#cancel").hide();var authContext=realMeCommon.getClaimValue("authenticationContext","");if(!authContext.includes("LowStrength")){$(".language-selector").remove();}
+var hdPhone=realMeCommon.getClaimValue("hdPhoneNumber","");var hdOverseasPhone=realMeCommon.getClaimValue("hdOverseasPhoneNumber","");var agencyHelpDeskName=realMeCommon.getClaimValue("helpDeskName","");var accountLockedHtml=$("#banner-account-locked .inner").html();accountLockedHtml=accountLockedHtml.replace("{hdPhoneNumber}",hdPhone).replace("{hdOverseasPhoneNumber}",hdOverseasPhone).replace("{helpDeskName}",agencyHelpDeskName);$("#banner-account-locked .inner").html(accountLockedHtml);function checkForServerError(){var selector=".error.pageLevel p";var targetNode=$(selector)[0];if(targetNode===undefined){selector="#claimVerificationServerError";targetNode=$(selector)[0];}
+const config={childList:true,attributes:false,subtree:false};const callback=function(mutationsList,observer){for(var i=0;i<mutationsList.length;i++){var mutation=mutationsList[i];if(mutation.type==="childList"){var error=$(selector).html();if(error===""){$("#agency-error-message").closest(".banner-message").hide();$("#banner-login-fail").hide();$("#banner-account-locked").hide();$("#next").hide()}else{$("#next").show();if($("#agency-error-message").html()!==""){$("#agency-error-message").closest(".banner-message").show();}
+if(error==="Account_Locked"){$("#banner-login-fail").hide();$("#banner-account-locked").show();}else{$("#banner-login-fail").show();$("#banner-account-locked").hide();}}}}};const observer=new MutationObserver(callback);observer.observe(targetNode,config);}
+function unescapeHtml(html){return $("<div/>").html(html).text();}
+$('input').each(function(){$(this).off('paste');$(this).off('focus');$(this).off('keydown');});const socialLoginDiv=document.querySelector('.claims-provider-list-buttons.social');if(socialLoginDiv){socialLoginDiv.removeAttribute('aria-label');const heading=socialLoginDiv.querySelector('.intro h2');if(heading){heading.remove();}}}</script><template id=loginBtnContent><section><img src=https://config.realme.govt.nz/b2c-ui/images/icons/RealMe_Face_Symbol_White.png alt=RealMe class=img-icon>
+<span>LOG_IN</span></section></template><template id=createAccountBtn><img src=https://config.realme.govt.nz/b2c-ui/images/icons/Right_Arrow_Icon_RealMe.png alt="Right Arrow" class=img-icon>
+<span>Create a RealMe login</span></template><script type=text/javascript data-preload=true>if(isIE()){$("#ie-not-supported").show();}
+function isIE(){const ua=window.navigator.userAgent;const msie=ua.indexOf("MSIE ");const trident=ua.indexOf("Trident/");return msie>0||trident>0;}</script></head><body><div id=app><div id=header><header class="banner cobranding"><div class=inner><img id=img-realme-logo src=https://config.realme.govt.nz/b2c-ui/images/icons/realme-header-logo-dark.png alt=RealMe class=realme-logo><div class=third-party-logo id=agency-logo><img id=img-agency-logo src></div></div></header><div class="banner-message info"><div class=inner><span class=back-icon></span><a id=realme-return-link href=# title="Go Back" tabindex=20 class="linkStopDoubleClick return-link" data-realmebaseurl=https://www.realme.govt.nz>Go Back</a></div></div><div class="banner-message error" style=display:none><div class=inner><p id=agency-error-message></p></div></div><div class="banner-message info" style=display:none><div class=inner><p id=agency-message></p><p id=global-message></p></div></div><div id=ie-not-supported class="banner-message message error" style=display:none><div class=inner><p id=agency-error-message>Internet Explorer is not a supported browser. RealMe recommends using a modern browser, such as <a href=https://www.microsoft.com/en-us/edge target=_blank>Microsoft Edge</a>, <a href=https://www.mozilla.org/en-US/firefox/new/ target=_blank>Mozilla Firefox</a> or <a href=https://www.google.com/intl/en_nz/chrome/ target=_blank>Google Chrome</a>.</p></div></div><div id=banner-login-fail style=display:none class="banner-message has-icon error"><span class=icon></span><div class=inner><span class=banner-message-icon></span><p><span class=banner-message-title>Your login attempt was unsuccessful.</span></p><p>Please check your username or password.<br>If you are unable to log in, you can follow the "Forgot Username" or "Forgot Password" link below.</p></div></div><div id=banner-account-locked style=display:none class="banner-message has-icon message error"><span class=icon></span><div class=inner><span class=banner-message-icon></span><p><span class=banner-message-title>Account temporarily locked</span></p><p>Your account has been temporarily locked.</p><p>You can:</p><ul><li>retry later</li><li>click on 'Forgot Password' below</li><li>click on 'Forgot Username' below</li></ul><p></p><p>If you need assistance, please contact the RealMe Help Desk:<br>From New Zealand: {hdPhoneNumber} (toll free)<br>From overseas: {hdOverseasPhoneNumber} (overseas call charges apply)</p></div></div></div><div id=main><span id=content_CurrentLanguage data-content=en class=d-none></span><div class=page><h1 class=visually-hidden>Log in with RealMe or Create a RealMeLogin</h1><div class=inner><div class=split-page><div class=mobile-split-select><h2>Log in with <b>RealMe</b></h2><p class=details>To access this service you need a RealMe login.</p><ul class=radio-list><li><input type=radio name=select-split-panel id=select-left>
+<label for=select-left>I have an existing RealMe login</label><div class=check></div></li><li><input type=radio name=select-split-panel id=select-right>
+<label for=select-right>I need to create a login</label><div class=check></div></li></ul></div><div class="split-page-section split-page-left is-selected" id=login-container><h2 class=hideInMobile>Log in with <b>RealMe</b></h2><p class="details hideInMobile">You've been redirected here so you can log in with RealMe</p><div id=api></div><div id=forgotUsernamePassword></div></div><div class="split-page-section split-page-right"><div class="create module"><div class=wrapper><h2 class=hideInMobile>Create a
+<b>RealMe</b>
+login</h2><p class="details hideInMobile">To access this service you need a RealMe login.</p><p>You'll be able to access a range of services with a single username and password. RealMe is designed to protect your privacy and security.</p></div><div id=createButtonPlaceHolder></div></div></div></div></div></div></div><div id=footer class=bg-web-tangerine><footer class="footer bg--dark-blue">
+    <div class="container sb__container">
+      <div class="footer__primary">
+        <div class="visa-lookup column">
+          <div class="visa-lookup__header"> Visa lookup </div>
+          <form onsubmit="return false;">
+            <div class="field">
+              <label for="visa-lookup-input" class="sr-only">Search for a visa</label>
+              <div dir="auto" class="v-select vs--single vs--searchable v-select--outline" data-visa-select data-visa-nav>
+                <div id="vs3__combobox" class="vs__dropdown-toggle" role="combobox" aria-expanded="false" aria-owns="vs3__listbox" aria-label="">
+                  <div class="vs__selected-options">
+                    <div class="vs__input-box">
+                      <input class="vs__search" placeholder="Visa lookup" id="visa-lookup-input" aria-autocomplete="list" aria-labelledby="vs3__combobox" aria-controls="vs3__listbox" type="search" autocomplete="off" aria-expanded="false" role="combobox" value="" readonly>
+                    </div>
+                  </div>
+                  <div class="vs__actions">
+                    <button type="button" class="vs__clear" title="Clear Selected" aria-label="Clear Selected" style="display: none;"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"><path fill="#888888" d="M19 6.41L17.59 5L12 10.59L6.41 5L5 6.41L10.59 12L5 17.59L6.41 19L12 13.41L17.59 19L19 17.59L13.41 12z"></path></svg></button>
+                    <span role="presentation" class="vs__open-indicator"><svg aria-hidden="true" focusable="false" width="12" height="9" viewBox="0 0 12 9" xmlns="http://www.w3.org/2000/svg" aria-label="Open dropdown"><path d="M9.004 5.228 6.008 8.5 3.004 5.22A412.023 412.023 0 0 1 0 1.92c0-.01.289-.333.642-.719L1.284.5l2.358 2.575a255.804 255.804 0 0 0 2.374 2.576c.01 0 1.072-1.153 2.363-2.562L10.724.527l.638.696c.35.384.638.705.638.715 0 .01-1.348 1.49-2.996 3.29Z"></path></svg></span>
+                    <div class="vs__spinner" style="display: none;" aria-hidden="true">Loading...</div>
+                  </div>
+                </div>
+                <ul id="vs3__listbox" role="listbox" class="vs__dropdown-menu">
+                  <li class="vs__dropdown-option" role="option" data-href="visas/visitor-visa/">Visitor Visa</li>
+                  <li class="vs__dropdown-option" role="option" data-href="visas/new-zealand-electronic-travel-authority-nzeta/">New Zealand Electronic Travel Authority (NZeTA)</li>
+                  <li class="vs__dropdown-option" role="option" data-href="visas/business-visitor-visa/">Business Visitor Visa</li>
+                  <li class="vs__dropdown-option" role="option" data-href="visas/transit-visa/">Transit Visa</li>
+                  <li class="vs__dropdown-option" role="option" data-href="work/visas-for-working-in-new-zealand/">Accredited Employer Work Visa</li>
+                  <li class="vs__dropdown-option" role="option" data-href="work/working-holiday-visas/">Working Holiday Visa</li>
+                  <li class="vs__dropdown-option" role="option" data-href="live/resident-visas-to-live-in-new-zealand/">Skilled Migrant Category Resident Visa</li>
+                  <li class="vs__dropdown-option" role="option" data-href="study/study-visas/">Student Visa</li>
+                  <li class="vs__dropdown-option" role="option" data-href="study/after-you-finish-your-study/">Post Study Work Visa</li>
+                  <li class="vs__dropdown-option" role="option" data-href="live/resident-visas-to-live-in-new-zealand/">Partner of a New Zealander Resident Visa</li>
+                  <li class="vs__dropdown-option" role="option" data-href="work/visas-for-working-in-new-zealand/">Partner of a Worker Work Visa</li>
+                  <li class="vs__dropdown-option" role="option" data-href="study/study-visas/">Partner of a Student Work Visa</li>
+                  <li class="vs__dropdown-option" role="option" data-href="study/study-visas/">Dependent Child Student Visa</li>
+                  <li class="vs__dropdown-option" role="option" data-href="live/resident-visas-to-live-in-new-zealand/">Dependent Child Resident Visa</li>
+                  <li class="vs__dropdown-option" role="option" data-href="work/visas-for-working-in-new-zealand/">Care Workforce Work Visa</li>
+                  <li class="vs__dropdown-option" role="option" data-href="work/visas-for-working-in-new-zealand/">Specific Purpose Work Visa</li>
+                  <li class="vs__dropdown-option" role="option" data-href="work/visas-for-investing-and-doing-business-in-new-zealand/">Entrepreneur Work Visa</li>
+                  <li class="vs__dropdown-option" role="option" data-href="work/visas-for-investing-and-doing-business-in-new-zealand/">Active Investor Plus Visa</li>
+                  <li class="vs__dropdown-option" role="option" data-href="live/resident-visas-to-live-in-new-zealand/">Parent Resident Visa</li>
+                  <li class="vs__dropdown-option" role="option" data-href="visas/visitor-visa/">Parent and Grandparent Visitor Visa</li>
+                  <li class="vs__dropdown-option" role="option" data-href="visas/visitor-visa/">Culturally Arranged Marriage Visitor Visa</li>
+                  <li class="vs__dropdown-option" role="option" data-href="visas/visitor-visa/">Group Visitor Visa</li>
+                  <li class="vs__dropdown-option" role="option" data-href="work/visas-for-working-in-new-zealand/">Recognised Seasonal Employer (RSE) Limited Visa</li>
+                  <li class="vs__dropdown-option" role="option" data-href="live/refugees-and-asylum-seeker-information/">Refugee Quota Resident Visa</li>
+                </ul>
+              </div>
+            </div>
+          </form>
+        </div>
+        <div class="footer__link-wrapper">
+          <div class="footer__links column">
+            <div class="list-header">Find and compare visas</div>
+            <ul class="footer__items"><li class="footer__item"><a class="link" href="visit/">Visit</a></li><li class="footer__item"><a class="link" href="work/">Work</a></li><li class="footer__item"><a class="link" href="study/">Study</a></li><li class="footer__item"><a class="link" href="live/">Live</a></li><li class="footer__item"><a class="link" href="visas/visitor-visa/">All visas</a></li></ul>
+          </div>
+          <div class="footer__links column">
+            <div class="list-header">Popular information</div>
+            <ul class="footer__items"><li class="footer__item"><a class="link" href="contact-us/">Contact us</a></li><li class="footer__item"><a class="link" href="live/resident-visas-to-live-in-new-zealand/">Residence</a></li><li class="footer__item"><a class="link" href="process-to-apply/#waiting">Checking your application</a></li><li class="footer__item"><a class="link" href="process-to-apply/#applying">Applying for a visa</a></li><li class="footer__item"><a class="link" href="process-to-apply/#applying">Documents and proof</a></li></ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer__logos">
+        <div class="footer__logo-column">
+          <span class="footer__logo-column--item womens-refuge--mobile"></span>
+          <span class="footer__logo-column--item">
+            <a href="https://www.mbie.govt.nz/" class="mbie-logo-link" title="Ministry of Business, Innovation and Employment - " target="_blank" rel="noreferrer" data-not-external-icon>
+              <span class="sr-only" lang="mi">Hīkina Whakatutuki</span>
+              <img src="assets/mbie-logo.svg" alt="Ministry of Business, Innovation and Employment" width="261" height="50">
+            </a>
+          </span>
+          <span class="footer__logo-column--item womens-refuge--tablet-plus">
+            <a href="#" id="womens-refuge-shield-button" aria-label="Women’s Refuge Shielded Site">
+              <img src="assets/womens-refuge-shield.png" alt="Women’s Refuge Shielded Site" width="48" height="48">
+            </a>
+          </span>
+        </div>
+        <div class="footer__logo-column">
+          <span class="logo__nz-govt--wrapper">
+            <a href="https://www.govt.nz/" class="logo__nz-govt" target="_blank" rel="noreferrer" data-not-external-icon>
+              <span class="sr-only">New Zealand Government / <span lang="mi">Te Kāwanatanga o Aotearoa</span></span>
+              <img src="assets/nz-govt-logo.svg" alt="New Zealand Government" width="209" height="35">
+            </a>
+          </span>
+        </div>
+      </div>
+      <div class="footer__quick-links">
+        <div class="footer__links">
+          <ul class="footer__items">
+            <li class="footer__item"><a class="link" href="about-us/glossary/">Glossary</a></li><li class="footer__item"><a class="link" href="about-us/about-this-site/accessibility/">Accessibility</a></li><li class="footer__item"><a class="link" href="about-us/about-this-site/privacy-statement/">Privacy</a></li><li class="footer__item"><a class="link" href="about-us/about-this-site/using-our-website-and-online-tools/terms-of-use-of-our-online-systems/">Terms of use</a></li><li class="footer__item"><a class="link" href="about-us/about-this-site/copyright/">Copyright</a></li>
+            <li class="footer__item"><a href="#" class="link" data-cookie-prefs>Cookie preferences</a></li>
+          </ul>
+        </div>
+        <p class="footer__copyright">Crown copyright © 2026</p>
+      </div>
+    </div>
+  </footer></div></div><template id=cancelBtnContent><section><img src=https://config.realme.govt.nz/b2c-ui/images/icons/Cross_Icon_RealMe.png alt=Cancel class=img-icon>
+<span>Cancel</span></section></template><template id=confirmBtnContent><section><img src=https://config.realme.govt.nz/b2c-ui/images/icons/Tick_Icon_RealMe.png alt="Confirm code" class=img-icon>
+<span>Confirm Code</span></section></template><template id=sendCodeBtnContent><section><img src=https://config.realme.govt.nz/b2c-ui/images/icons/Right_Arrow_Icon_RealMe.png alt="Right Arrow" class=img-icon>
+<span>Send Code</span></section></template><template id=sendNewCodeBtnContent><section><img src=https://config.realme.govt.nz/b2c-ui/images/icons/Right_Arrow_Icon_RealMe.png alt="Right Arrow" class=img-icon>
+<span>Send New Code</span></section></template><template id=changeClaimsBtnContent><section><img src=https://config.realme.govt.nz/b2c-ui/images/icons/Right_Arrow_Icon_RealMe.png alt="Right Arrow" class=img-icon>
+<span>Change</span></section></template></body></html>

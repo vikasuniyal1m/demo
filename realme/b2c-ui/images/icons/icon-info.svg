@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg width="20px" height="20px" viewBox="0 0 20 20" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <!-- Generator: Sketch 43.2 (39069) - http://www.bohemiancoding.com/sketch -->
+    <title>icon/info</title>
+    <desc>Created with Sketch.</desc>
+    <defs></defs>
+    <g id="•-Style-guide" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="0.0---Components-or-Style-Guide-@320" transform="translate(-20.000000, -7765.000000)">
+            <g id="icon/info" transform="translate(20.000000, 7765.000000)">
+                <g id="icon/warning">
+                    <rect id="Rectangle" fill="#0375AD" x="0" y="0" width="20" height="20" rx="10"></rect>
+                    <polygon id="Path" fill="#FFFFFF" points="9 8 11 8 11 16 9 16"></polygon>
+                    <path d="M10,6 C9.56470371,6 9.20588376,5.85947853 8.92352941,5.57843137 C8.64117506,5.29738422 8.5,4.93464275 8.5,4.49019608 C8.5,4.04574941 8.64117506,3.68627588 8.92352941,3.41176471 C9.20588376,3.13725353 9.56470371,3 10,3 C10.4470611,3 10.8088221,3.13725353 11.0852941,3.41176471 C11.3617661,3.68627588 11.5,4.04574941 11.5,4.49019608 C11.5,4.93464275 11.3617661,5.29738422 11.0852941,5.57843137 C10.8088221,5.85947853 10.4470611,6 10,6 Z" id="Path" fill="#FFFFFF"></path>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

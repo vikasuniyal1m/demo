@@ -1,0 +1,189 @@
+:root {
+  --nz-blue: #0e7ac3;
+  --nz-navy: #002c58;
+  --nz-dark: #1e222c;
+  --nz-grey: #f3f4f6;
+  --nz-border: #d6d7db;
+  --nz-error: #c01353;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Source Sans Pro", "Fira Sans", system-ui, sans-serif;
+  color: var(--nz-dark);
+  background: #fff;
+  line-height: 1.5;
+}
+.skip {
+  position: absolute; left: -9999px;
+}
+.skip:focus { left: 1rem; top: 1rem; background: #fff; padding: .5rem .75rem; z-index: 20; }
+
+.nz-header {
+  border-bottom: 1px solid var(--nz-border);
+  background: #fff;
+}
+.nz-header__inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: .85rem 1.25rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.nz-logo {
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+}
+.nz-logo__inz { font-weight: 700; font-size: .95rem; color: var(--nz-navy); }
+.nz-logo__eta { font-weight: 700; font-size: 1.35rem; color: var(--nz-blue); }
+.nz-tabs { display: flex; gap: 1rem; }
+.nz-tabs a {
+  text-decoration: none;
+  color: var(--nz-dark);
+  font-weight: 600;
+  padding: .4rem 0;
+  border-bottom: 3px solid transparent;
+}
+.nz-tabs a.is-active,
+.nz-tabs a:hover {
+  color: var(--nz-blue);
+  border-bottom-color: var(--nz-blue);
+}
+
+.nz-banner {
+  background: var(--nz-blue);
+  color: #fff;
+}
+.nz-banner__inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem;
+}
+.nz-banner__kicker {
+  margin: 0 0 .35rem;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  font-size: .85rem;
+  opacity: .95;
+}
+.nz-banner__title {
+  margin: 0;
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  line-height: 1.15;
+}
+
+.nz-main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3rem;
+  display: grid;
+  grid-template-columns: 1.5fr .9fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+.nz-card, .nz-side {
+  border: 1px solid var(--nz-border);
+  border-radius: 4px;
+  padding: 1.5rem;
+  background: #fff;
+}
+.nz-side { background: var(--nz-grey); }
+.nz-lead { color: #5b606d; }
+.nz-field { margin-bottom: 1.15rem; }
+.nz-field label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: .25rem;
+}
+.nz-help {
+  margin: 0 0 .45rem;
+  font-size: .92rem;
+  color: #5b606d;
+}
+.nz-field input {
+  width: 100%;
+  min-height: 46px;
+  border: 1px solid #9ca3af;
+  border-radius: 4px;
+  padding: .55rem .7rem;
+  font: inherit;
+}
+.nz-field input:focus {
+  outline: 2px solid var(--nz-blue);
+  border-color: var(--nz-blue);
+}
+.nz-field input.is-invalid {
+  border-color: var(--nz-error);
+}
+.nz-error {
+  color: var(--nz-error);
+  font-size: .9rem;
+  margin: .35rem 0 0;
+  font-weight: 600;
+}
+.nz-btn {
+  display: inline-block;
+  background: var(--nz-blue);
+  color: #fff !important;
+  border: 0;
+  border-radius: 4px;
+  font-weight: 700;
+  padding: .7rem 1.2rem;
+  cursor: pointer;
+  text-decoration: none;
+  font: inherit;
+}
+.nz-btn:hover { background: #0d6eb0; }
+.nz-btn--ghost {
+  background: #fff;
+  color: var(--nz-blue) !important;
+  border: 2px solid var(--nz-blue);
+}
+.nz-result {
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--nz-border);
+}
+.nz-result h3 { margin-top: 0; }
+.nz-dl {
+  margin: 0 0 1rem;
+}
+.nz-dl > div {
+  display: grid;
+  grid-template-columns: 11rem 1fr;
+  gap: .5rem;
+  padding: .55rem 0;
+  border-bottom: 1px solid #eee;
+}
+.nz-dl dt { font-weight: 700; color: #5b606d; }
+.nz-dl dd { margin: 0; }
+.nz-status-ok { color: #198553; font-weight: 700; }
+.nz-status-pending { color: #bf3c18; font-weight: 700; }
+.nz-status-declined { color: var(--nz-error); font-weight: 700; }
+.nz-side ul { padding-left: 1.1rem; }
+.nz-side a { color: var(--nz-blue); font-weight: 600; }
+.nz-footer {
+  border-top: 1px solid var(--nz-border);
+  background: #f8f8f8;
+  padding: 1.25rem;
+  font-size: .92rem;
+}
+.nz-footer__inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.nz-footer a { color: var(--nz-blue); }
+
+@media (max-width: 860px) {
+  .nz-main { grid-template-columns: 1fr; }
+  .nz-dl > div { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,23 @@
+<inz-eta-type-questions [formData]="formData?.type"
+                        [readonly]="readonly"
+                        [showValidationErrors]="showValidationErrors">
+</inz-eta-type-questions>
+
+<ng-container *ngIf="showBiographicSection">
+  <inz-eta-personal-details [formData]="formData?.biographic"
+                            [readonly]="readonly"
+                            [showValidationErrors]="showValidationErrors"
+                            (requiredFieldsFulfilledChange)="showEligibilitySection = $event">
+  </inz-eta-personal-details>
+
+  <inz-eta-eligibility-questions #eligibility
+                                 *ngIf="showEligibilitySection"
+                                 [readonly]="readonly"
+                                 [formData]="services.captureDataService?.visaRequiredQuestions?.eligibility"
+                                 [ausPrv]="getFormData().qPrvHolder"
+                                 [transitVisa]="getFormData().qTransit"
+                                 controlNamePrefix="eligibility"
+                                 [showValidationErrors]="showValidationErrors">
+  </inz-eta-eligibility-questions>
+</ng-container>
+

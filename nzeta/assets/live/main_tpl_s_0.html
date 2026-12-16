@@ -1,0 +1,19 @@
+
+    <div class="app-container" [attr.data-inz-version]="appVersion">
+      <inz-app-main-nav (onTabChange)="tabChange($event)">
+      <inz-maintenance-banner
+        [beginDate]="bannerConfig.beginDate"
+        [endDate]="bannerConfig.endDate"
+        [bannerHTML]="bannerConfig.bannerHTML"
+        [bannerTitle]="bannerConfig.bannerTitle"
+        [bannerText]="bannerConfig.bannerText"
+        [showBanner]="bannerConfig.showBanner"
+      ></inz-maintenance-banner>
+        <div class="inz-container">
+          <router-outlet></router-outlet>
+        </div>
+
+        <inz-eta-footer></inz-eta-footer>
+      </inz-app-main-nav>
+    </div>
+  

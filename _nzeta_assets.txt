@@ -1,0 +1,19 @@
+﻿/assets/images/
+/assets/images/exemption.svg
+/assets/images/lock.svg
+/assets/images/logo.svg
+/assets/images/logo_mobile.svg
+/assets/images/low-alert-icon.svg
+https://*.immigration.govt.nz
+https://api.immigration.govt.nz
+https://www.govt.nz/
+https://www.immigration.govt.nz/about-us/about-this-site/accessibility/
+https://www.immigration.govt.nz/about-us/about-this-site/copyright/
+https://www.immigration.govt.nz/about-us/about-this-site/privacy-statement/
+https://www.immigration.govt.nz/about-us/about-this-site/using-our-website-and-online-tools/immigration-online-terms-of-use/
+https://www.immigration.govt.nz/contact
+https://www.immigration.govt.nz/contact/nzeta-change-request
+https://www.immigration.govt.nz/new-zealand-visas
+https://www.mbie.govt.nz/
+
+key styles 938
