@@ -86,12 +86,12 @@
   {
     "id": "r858b0a9df36d4ce9",
     "etaReferenceNumber": "E10857918",
-    "passportNumber": "S9184632",
+    "passportNumber": "AE790592",
     "citizenship": "India",
     "etaStatus": "Approved",
-    "etaExpiryDate": "2029-09-06 00:00:00",
+    "etaExpiryDate": "2029-12-09 00:00:00",
     "conditions": "The NZeTA authorises you to travel to and enter New Zealand for the purpose of employment, subject to the conditions and validity of your visa. You must comply with all visa conditions while in New Zealand.",
-    "passportExpiryDate": "2032-03-18",
+    "passportExpiryDate": "2035-08-06",
     "dateOfBirth": "",
     "updatedAt": ""
   },
@@ -110,12 +110,12 @@
   {
     "id": "rba646d8af0ba483b",
     "etaReferenceNumber": "E10857967",
-    "passportNumber": "J6835719",
+    "passportNumber": "T5853548",
     "citizenship": "India",
     "etaStatus": "Approved",
-    "etaExpiryDate": "2029-09-06 00:00:00",
+    "etaExpiryDate": "2029-12-06 00:00:00",
     "conditions": "The NZeTA authorises you to travel to and enter New Zealand for the purpose of employment, subject to the conditions and validity of your visa. You must comply with all visa conditions while in New Zealand.",
-    "passportExpiryDate": "2031-05-16",
+    "passportExpiryDate": "2029-06-10",
     "dateOfBirth": "",
     "updatedAt": ""
   },
@@ -840,4 +840,3 @@
     "updatedAt": ""
   }
 ]
-
