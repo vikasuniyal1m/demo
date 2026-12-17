@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta http-equiv="x-ua-compatible" content="IE=edge,chrome=1">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>RealMe login demo - local only</title>
+  <title>RealMe - Login</title>
   <link rel="shortcut icon" href="/realme/b2c-ui/images/icons/favicon.ico" type="image/x-icon">
   <link rel="preload" href="/realme/b2c-ui/fonts/inter/Inter-roman.var.woff2?v=3.20" as="font" type="font/woff2" crossorigin>
   <!-- Local mirror of live RealMe B2C stylesheet (login.realme.govt.nz) -->
@@ -125,38 +125,86 @@
   </div>
 
   <div id="main">
-    <div class="banner-message info" role="status">
-      <div class="inner">
-        <p><strong>LOCAL DEMO ONLY — NOT THE OFFICIAL REALME SIGN-IN</strong></p>
-        <p>Do not enter your real username or password. This page does not authenticate or collect credentials.</p>
-      </div>
-    </div>
+    <span id="content_CurrentLanguage" data-content="en" class="d-none"></span>
     <div class="page">
+      <h1 class="visually-hidden">Log in with RealMe or Create a RealMe Login</h1>
       <div class="inner">
-        <h1 class="visually-hidden">RealMe sign-in demo</h1>
         <div class="split-page">
-          <section class="split-page-section split-page-left is-selected">
+          <div class="mobile-split-select">
             <h2>Log in with <b>RealMe</b></h2>
-            <p class="details">Local demo only. This page cannot authenticate with RealMe or VisaView.</p>
-            <div class="entry">
-              <div class="entry-item">
-                <label for="signInName">Username</label>
-                <input type="text" id="signInName" class="control input" disabled aria-disabled="true" placeholder="Unavailable in local demo">
+            <p class="details">To access this service you need a RealMe login.</p>
+            <ul class="radio-list">
+              <li>
+                <input type="radio" name="select-split-panel" id="select-left" checked>
+                <label for="select-left">I have an existing RealMe login</label>
+                <div class="check"></div>
+              </li>
+              <li>
+                <input type="radio" name="select-split-panel" id="select-right">
+                <label for="select-right">I need to create a login</label>
+                <div class="check"></div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="split-page-section split-page-left is-selected" id="login-container">
+            <h2 class="hideInMobile">Log in with <b>RealMe</b></h2>
+            <p class="details hideInMobile">You've been redirected here so you can log in with RealMe</p>
+
+            <div id="api" data-name="Unified">
+              <div class="intro"><h2>Sign in</h2></div>
+              <form id="localAccountForm" action="" method="post" autocomplete="on" novalidate>
+                <div class="error pageLevel" role="alert" style="display:none"><p></p></div>
+                <div class="entry">
+                  <div class="entry-item">
+                    <!-- label MUST immediately precede input for floating-label CSS -->
+                    <label for="signInName">Username</label>
+                    <input type="text" id="signInName" name="Username" title="Please enter a valid username" aria-required="true" autofocus placeholder=" " aria-label="Username" class="control input">
+                    <div class="error itemLevel" aria-hidden="true" role="alert"><p></p></div>
+                  </div>
+                  <div class="entry-item">
+                    <div class="password-label"></div>
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="Password" placeholder=" " aria-label="Password" autocomplete="current-password" aria-required="true" class="control">
+                    <div class="error itemLevel" aria-hidden="true"><p role="alert"></p></div>
+                    <div id="capsLockMessage" class="error" style="display:none">Your caps lock key is on</div>
+                  </div>
+                </div>
+                <div class="working" style="display:none"></div>
+                <div class="buttons">
+                  <button id="next" type="submit" form="localAccountForm" class="btn primary btn-icon" aria-label="Log in">
+                    <section>
+                      <img src="/realme/b2c-ui/images/icons/RealMe_Face_Symbol_White.png" alt="" class="img-icon">
+                      <span>Log in</span>
+                    </section>
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <div id="forgotUsernamePassword">
+              <a class="accountButton" id="LocalAccountForgotUsernameExchange" href="../forgot-username/">Forgot Username</a>
+              <span> or </span>
+              <a class="accountButton" id="LocalAccountForgotPasswordExchange" href="../forgot-password/">Forgot Password?</a>
+            </div>
+          </div>
+
+          <div class="split-page-section split-page-right" id="create-container">
+            <div class="create module">
+              <div class="wrapper">
+                <h2 class="hideInMobile">Create a <b>RealMe</b> login</h2>
+                <p class="details hideInMobile">To access this service you need a RealMe login.</p>
+                <p>You'll be able to access a range of services with a single username and password. RealMe is designed to protect your privacy and security.</p>
               </div>
-              <div class="entry-item">
-                <label for="password">Password</label>
-                <input type="password" id="password" class="control" disabled aria-disabled="true" placeholder="Unavailable in local demo">
+              <div id="createButtonPlaceHolder">
+                <a id="createAccount" class="btn primary btn-icon" href="../create-login/">
+                  <img src="/realme/b2c-ui/images/icons/Right_Arrow_Icon_RealMe.png" alt="Right Arrow" class="img-icon">
+                  <span>Create a RealMe login</span>
+                </a>
               </div>
             </div>
-            <button type="button" class="btn primary" disabled aria-disabled="true">Sign-in unavailable in local demo</button>
-          </section>
-          <section class="split-page-section split-page-right">
-            <h2>Create a <b>RealMe</b> login</h2>
-            <p>Account creation is not available in this local demo.</p>
-            <button type="button" class="btn primary" disabled aria-disabled="true">Create account unavailable</button>
-          </section>
+          </div>
         </div>
-        <p><a href="/work/for-employers/resources-services-and-information-to-help-employers/visaview-for-employers/">Return to VisaView information</a></p>
       </div>
     </div>
   </div>
@@ -168,7 +216,7 @@
           <a href="https://www.realme.govt.nz/help/" target="_blank" rel="noopener noreferrer">Help &amp; contact us</a>
           <a href="https://www.realme.govt.nz/terms-use/" target="_blank" rel="noopener noreferrer">Terms of use</a>
           <a href="https://www.realme.govt.nz/privacy/" accesskey="0" target="_blank" rel="noopener noreferrer">Privacy</a>
-          <a href="/realme/about-us/">About this site</a>
+          <a href="https://www.realme.govt.nz/about-us-new/" target="_blank" rel="noopener noreferrer">About this site</a>
           <div id="langform" class="language-selector">
             <ul>
               <li><a id="langEnglish" href="#" aria-label="switch language to english" onclick="realMeCommon.switchLanguage('en');"><strong>English</strong></a></li>
@@ -183,5 +231,6 @@
   </div>
 </div>
 
+<script src="login.js"></script>
 </body>
 </html>

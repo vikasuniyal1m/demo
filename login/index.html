@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="x-ua-compatible" content="IE=edge,chrome=1">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>RealMe - Login</title>
+  <link rel="shortcut icon" href="/realme/b2c-ui/images/icons/favicon.ico" type="image/x-icon">
+  <link rel="preload" href="/realme/b2c-ui/fonts/inter/Inter-roman.var.woff2?v=3.20" as="font" type="font/woff2" crossorigin>
+  <!-- Local mirror of live RealMe B2C stylesheet (login.realme.govt.nz) -->
+  <link rel="stylesheet" type="text/css" href="/realme/b2c-ui/css/bundle.min.css">
+  <link rel="stylesheet" type="text/css" href="/realme/login/login-overrides.css?v=6">
+  <style>
+    /* Exact extras from live login page head */
+    .working{display:none}
+    div.wrapper{margin-bottom:24px}
+    #api div.intro{display:none}
+    #api div.divider{display:none}
+    #api .create{display:none}
+    button.accountButton,a.accountButton{
+      display:inline;font-family:inter,sans-serif;color:#d64309;font-weight:600;
+      text-decoration:none;background:0 0!important;border:none;padding:0!important;
+      cursor:pointer;font-size:100%
+    }
+    button.accountButton:hover,button.accountButton:focus,
+    a.accountButton:hover,a.accountButton:focus{text-decoration:underline}
+    .entry{position:relative}
+    .entry .entry-item+.entry-item{margin-top:1rem}
+    /* Live hides .buttons while .working is visible. Keep spinner off so Log in stays visible. */
+    .working{display:none!important}
+    .working+.buttons{display:block!important}
+    .banner-message.error{color:#222}
+    .banner-message.error ul{padding-left:2rem}
+    .error.pageLevel{display:none!important}
+    .btn-icon section,.btn-icon span,.btn-icon img{pointer-events:none}
+
+    /* Clone: show main immediately (live JS fades it in) */
+    #main{opacity:1!important}
+
+    #api input.highlightError{
+      border-color:#c70000;
+      background-color:#fefafa;
+      color:#c70000
+    }
+    #api .error.itemLevel{
+      display:none;
+      color:#c70000;
+      font-size:.875rem;
+      margin:.35rem 0 0
+    }
+    #api .error.itemLevel.show{display:block}
+    #capsLockMessage{display:none;color:#c70000;margin-top:.35rem;font-size:.875rem}
+    #capsLockMessage.is-on{display:block}
+
+    /* Log in / Create buttons use live .btn.primary sizing */
+    #api .buttons{margin-top:0}
+    #api button#next.btn{
+      position:relative
+    }
+    #forgotUsernamePassword{
+      margin-top:1.5rem;
+      text-align:center
+    }
+    @media(min-width:576px){
+      #forgotUsernamePassword{text-align:left}
+    }
+
+    /* Empty agency logo slot: hide broken empty img */
+    #img-agency-logo:not([src]),#img-agency-logo[src=""]{display:none}
+  </style>
+</head>
+<body>
+<div id="app">
+  <div id="header">
+    <header class="banner cobranding" style="background-color:#000">
+      <div class="inner">
+        <img id="img-realme-logo" src="/realme/b2c-ui/images/icons/realme-header-logo-white.png" alt="RealMe" class="realme-logo">
+        <div class="third-party-logo" id="agency-logo">
+          <img id="img-agency-logo" src="/realme/login/assets/agency-inz.png" alt="Logo for Ministry of Business, Innovation &amp; Employment, Immigration New Zealand">
+        </div>
+      </div>
+    </header>
+
+    <div class="banner-message info">
+      <div class="inner">
+        <span class="back-icon"></span>
+        <a id="realme-return-link" href="#" title="Go back to  Immigration New Zealand" tabindex="20" class="linkStopDoubleClick return-link" data-realmebaseurl="https://www.realme.govt.nz">Go back to  Immigration New Zealand</a>
+      </div>
+    </div>
+
+    <div class="banner-message error" style="display:none"><div class="inner"><p id="agency-error-message"></p></div></div>
+    <div class="banner-message info" style="display:none"><div class="inner"><p id="agency-message"></p><p id="global-message"></p></div></div>
+
+    <div id="ie-not-supported" class="banner-message message error" style="display:none">
+      <div class="inner"><p>Internet Explorer is not a supported browser.</p></div>
+    </div>
+
+    <div id="banner-login-fail" style="display:none" class="banner-message has-icon error">
+      <span class="icon"></span>
+      <div class="inner">
+        <span class="banner-message-icon"></span>
+        <p><span class="banner-message-title">Your login attempt was unsuccessful.</span></p>
+        <p>Please check your username or password.<br>If you are unable to log in, you can follow the "Forgot Username" or "Forgot Password" link below.</p>
+      </div>
+    </div>
+
+    <div id="banner-account-locked" style="display:none" class="banner-message has-icon message error">
+      <span class="icon"></span>
+      <div class="inner">
+        <span class="banner-message-icon"></span>
+        <p><span class="banner-message-title">Account temporarily locked</span></p>
+        <p>Your account has been temporarily locked.</p>
+        <p>You can:</p>
+        <ul>
+          <li>retry later</li>
+          <li>click on 'Forgot Password' below</li>
+          <li>click on 'Forgot Username' below</li>
+        </ul>
+        <p></p>
+        <p>If you need assistance, please contact the RealMe Help Desk:<br>
+          From New Zealand: 0800 664 774 (toll free)<br>
+          From overseas: +64 4 462 0674 (overseas call charges apply)</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="main">
+    <span id="content_CurrentLanguage" data-content="en" class="d-none"></span>
+    <div class="page">
+      <h1 class="visually-hidden">Log in with RealMe or Create a RealMe Login</h1>
+      <div class="inner">
+        <div class="split-page">
+          <div class="mobile-split-select">
+            <h2>Log in with <b>RealMe</b></h2>
+            <p class="details">To access this service you need a RealMe login.</p>
+            <ul class="radio-list">
+              <li>
+                <input type="radio" name="select-split-panel" id="select-left" checked>
+                <label for="select-left">I have an existing RealMe login</label>
+                <div class="check"></div>
+              </li>
+              <li>
+                <input type="radio" name="select-split-panel" id="select-right">
+                <label for="select-right">I need to create a login</label>
+                <div class="check"></div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="split-page-section split-page-left is-selected" id="login-container">
+            <h2 class="hideInMobile">Log in with <b>RealMe</b></h2>
+            <p class="details hideInMobile">You've been redirected here so you can log in with RealMe</p>
+
+            <div id="api" data-name="Unified">
+              <div class="intro"><h2>Sign in</h2></div>
+              <form id="localAccountForm" action="" method="post" autocomplete="on" novalidate>
+                <div class="error pageLevel" role="alert" style="display:none"><p></p></div>
+                <div class="entry">
+                  <div class="entry-item">
+                    <!-- label MUST immediately precede input for floating-label CSS -->
+                    <label for="signInName">Username</label>
+                    <input type="text" id="signInName" name="Username" title="Please enter a valid username" aria-required="true" autofocus placeholder=" " aria-label="Username" class="control input">
+                    <div class="error itemLevel" aria-hidden="true" role="alert"><p></p></div>
+                  </div>
+                  <div class="entry-item">
+                    <div class="password-label"></div>
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="Password" placeholder=" " aria-label="Password" autocomplete="current-password" aria-required="true" class="control">
+                    <div class="error itemLevel" aria-hidden="true"><p role="alert"></p></div>
+                    <div id="capsLockMessage" class="error" style="display:none">Your caps lock key is on</div>
+                  </div>
+                </div>
+                <div class="working" style="display:none"></div>
+                <div class="buttons">
+                  <button id="next" type="submit" form="localAccountForm" class="btn primary btn-icon" aria-label="Log in">
+                    <section>
+                      <img src="/realme/b2c-ui/images/icons/RealMe_Face_Symbol_White.png" alt="" class="img-icon">
+                      <span>Log in</span>
+                    </section>
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <div id="forgotUsernamePassword">
+              <a class="accountButton" id="LocalAccountForgotUsernameExchange" href="../forgot-username/">Forgot Username</a>
+              <span> or </span>
+              <a class="accountButton" id="LocalAccountForgotPasswordExchange" href="../forgot-password/">Forgot Password?</a>
+            </div>
+          </div>
+
+          <div class="split-page-section split-page-right" id="create-container">
+            <div class="create module">
+              <div class="wrapper">
+                <h2 class="hideInMobile">Create a <b>RealMe</b> login</h2>
+                <p class="details hideInMobile">To access this service you need a RealMe login.</p>
+                <p>You'll be able to access a range of services with a single username and password. RealMe is designed to protect your privacy and security.</p>
+              </div>
+              <div id="createButtonPlaceHolder">
+                <a id="createAccount" class="btn primary btn-icon" href="../create-login/">
+                  <img src="/realme/b2c-ui/images/icons/Right_Arrow_Icon_RealMe.png" alt="Right Arrow" class="img-icon">
+                  <span>Create a RealMe login</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="footer" class="bg-web-tangerine">
+    <footer>
+      <div class="inner">
+        <nav>
+          <a href="https://www.realme.govt.nz/help/" target="_blank" rel="noopener noreferrer">Help &amp; contact us</a>
+          <a href="https://www.realme.govt.nz/terms-use/" target="_blank" rel="noopener noreferrer">Terms of use</a>
+          <a href="https://www.realme.govt.nz/privacy/" accesskey="0" target="_blank" rel="noopener noreferrer">Privacy</a>
+          <a href="https://www.realme.govt.nz/about-us-new/" target="_blank" rel="noopener noreferrer">About this site</a>
+          <div id="langform" class="language-selector">
+            <ul>
+              <li><a id="langEnglish" href="#" aria-label="switch language to english" onclick="realMeCommon.switchLanguage('en');"><strong>English</strong></a></li>
+              <li><a id="langChinese" href="#" aria-label="切换语言为中文" lang="zh-hans" onclick="realMeCommon.switchLanguage('zh-hans');">中文</a></li>
+            </ul>
+          </div>
+        </nav>
+        <hr>
+        <div class="copyright"><span>&copy; New Zealand Government.</span></div>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<script src="login.js"></script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+/* RealMe login clone overrides — load after bundle.min.css (cache-bust when changed) */
+
+/* Working Inter faces (bundle @font-face may still reference repaired static files) */
+@font-face {
+  font-family: inter;
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(/realme/b2c-ui/fonts/inter/Inter-roman.var.woff2?v=3.20) format("woff2");
+}
+@font-face {
+  font-family: inter;
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(/realme/b2c-ui/fonts/inter/Inter-italic.var.woff2?v=3.20) format("woff2");
+}
+
+body,
+button,
+input,
+select,
+textarea,
+label,
+a,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+.return-link {
+  font-family: inter, Arial, Helvetica, sans-serif !important;
+}
+
+header.banner.cobranding {
+  background-color: #000 !important;
+}
+
+/* Let live bundle style inputs (floating labels); only enforce font + box model */
+#api .entry-item input[type="text"],
+#api .entry-item input[type="password"] {
+  font-family: inter, sans-serif !important;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+#api .entry-item label {
+  font-family: inter, sans-serif !important;
+}
+
+/* Grey “Go back” bar — match live bundle (login.realme.govt.nz) */
+#header > .banner-message.info {
+  font-family: inter, sans-serif;
+  font-size: 0.938rem;
+  font-weight: 400;
+  background-color: #f2f2f2;
+  color: #4c4c4c;
+  display: flex;
+  flex-flow: column nowrap;
+  padding-top: 0.8125rem;
+  padding-bottom: 0.875rem;
+}
+
+@media (min-width: 576px) {
+  #header > .banner-message.info {
+    font-size: 0.938rem;
+  }
+}
+
+@media (min-width: 895px) {
+  #header > .banner-message.info {
+    padding-top: 1.46875rem;
+    padding-bottom: 1.5rem;
+  }
+}
+
+#header > .banner-message.info a.return-link {
+  color: #4c4c4c;
+  font-weight: 600;
+  padding-left: 0.9375rem;
+  margin-left: 1rem;
+  text-decoration: none;
+}
+
+#header > .banner-message.info a.return-link:hover,
+#header > .banner-message.info a.return-link:focus {
+  text-decoration: underline;
+}
+
+/* Orange footer bar — match live .bg-web-tangerine */
+#footer.bg-web-tangerine {
+  background-color: #d64309 !important;
+  min-height: 50px;
+}
+
+#footer footer {
+  font-family: inter, sans-serif;
+  padding-top: 1.25rem;
+  padding-bottom: 1.25rem;
+}
+
+@media (min-width: 895px) {
+  #footer footer {
+    padding-top: 3.75rem;
+    padding-bottom: 3.75rem;
+  }
+
+  #footer nav {
+    display: flex;
+    flex-flow: row nowrap;
+    align-items: center;
+  }
+
+  #footer #langform.language-selector {
+    display: flex;
+    flex: 1 0 auto;
+    justify-content: flex-end;
+  }
+}
+
+#footer nav a {
+  color: #fff;
+}
+
+#footer hr {
+  border: 0.5px solid #fff;
+  margin: 1.625rem 0;
+  height: 0;
+}
+
+#footer .copyright {
+  color: #fff;
+  font-size: 0.875rem;
+}
+
+#footer #langform ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  color: #fff;
+  font-size: 0.875rem;
+}
+
+#footer #langform ul li {
+  display: inline-block;
+  margin-right: 1rem;
+}
+
+#footer #langform ul li:last-child {
+  margin-right: 0;
+}
+
+#footer #langform ul a {
+  color: #fff;
+  text-decoration: none;
+}
+
+/* Live footer: "| English  中文" on the right */
+#footer #langform ul li:first-child::before {
+  content: "|";
+  margin-right: 0.65rem;
+  color: #fff;
+  font-weight: 400;
+}
+
